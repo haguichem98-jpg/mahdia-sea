@@ -30,6 +30,7 @@ It remembers the fish already found on the visitor's own device. Nothing is sent
 | `index.html` | The list of things in the scene |
 | `names.js` | All the names |
 | `style.css` | Colours, positions and movement |
-| `script.js` | The cards |
+| `script.js` | The cards, the counter and the buttons |
+| `sounds.js` | The sounds, all made in code |
 | `drawings/` | One file per thing, and the backgrounds |
 | `fonts/` | Playpen Sans Arabic, under the SIL Open Font License (`fonts/OFL.txt`). The Tunisian letter ڨ was added to it, made from its own shapes |

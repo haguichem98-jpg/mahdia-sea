@@ -163,12 +163,13 @@ header p {
 /* Wide screens: the coast moves right and the boats get the open sea. */
 @media (min-aspect-ratio: 1/1) {
   :root {
-    --u: min(100vh / 900, 100vw / 700);
-    --u: min(100svh / 900, 100vw / 700);
+    /* The second limit keeps Borj el Kebir whole in almost square windows. */
+    --u: min(100vh / 900, 64vw / 685);
+    --u: min(100svh / 900, 64vw / 685);
     --coast-left: max(36vw, 100vw - 1390 * var(--u));
   }
   header { width: min(21vw, 21rem); }
-  h1 { white-space: nowrap; }
+  h1 { white-space: nowrap; font-size: clamp(1.2rem, 3.4vw, 3.6rem); }
   .sun { left: 26vw; right: auto; top: 4svh; }
   .boat-far  { --w: 150; --down: -75; left: 21vw; right: auto; }
   .boat-big  { --w: 380; --down: 5; left: 5vw; }
@@ -255,25 +256,26 @@ header p {
 }
 
 .floor {
-  height: max(66vh, 550px);
+  --lift: 50px;  /* room for the buttons at the bottom of a phone */
+  height: calc(max(66vh, 550px) + var(--lift));
   background: var(--deep);
 }
 .sand {
   position: absolute;
   inset: auto 0 0;
-  height: 330px;
+  height: calc(330px + var(--lift));
   background: url("drawings/background-sand.svg") 50% 0 repeat-x;
 }
 .floor .thing { width: calc(var(--ground) * var(--size)); }
 .weed img { transform-origin: 50% 100%; }
-.rock-big   { --size: 1;   left: -4vw;  bottom: 252px; }
-.weed-1     { --size: .42; left: 35vw;  bottom: 252px; }
-.weed-2     { --size: .62; right: -1vw; bottom: 248px; }
-.rock-small { --size: .5;  right: 5vw;  bottom: 172px; }
-.weed-3     { --size: .28; left: 8vw;   bottom: 120px; }
-.star-1     { --size: .3;  left: 41vw;  bottom: 182px; }
-.star-2     { --size: .2;  left: 83vw;  bottom: 100px; }
-.sole       { --size: .72; left: 33vw;  bottom: 76px; }
+.rock-big   { --size: 1;   left: -4vw;  bottom: calc(252px + var(--lift)); }
+.weed-1     { --size: .42; left: 35vw;  bottom: calc(252px + var(--lift)); }
+.weed-2     { --size: .62; right: -1vw; bottom: calc(248px + var(--lift)); }
+.rock-small { --size: .5;  right: 5vw;  bottom: calc(172px + var(--lift)); }
+.weed-3     { --size: .28; left: 8vw;   bottom: calc(120px + var(--lift)); }
+.star-1     { --size: .3;  left: 41vw;  bottom: calc(182px + var(--lift)); }
+.star-2     { --size: .2;  left: 83vw;  bottom: calc(100px + var(--lift)); }
+.sole       { --size: .72; left: 33vw;  bottom: calc(76px + var(--lift)); }
 
 @media (min-aspect-ratio: 1/1) {
   :root { --ground: clamp(230px, 27vw, 480px); }
@@ -283,8 +285,8 @@ header p {
   .rock-small { right: 25vw; }
   .weed-3     { left: 22vw; }
   .star-1     { left: 47vw; }
-  .star-2     { left: 58vw; bottom: 100px; }
-  .sole       { --size: .55; left: 34vw; bottom: 78px; }
+  .star-2     { left: 58vw; bottom: calc(100px + var(--lift)); }
+  .sole       { --size: .55; left: 34vw; bottom: calc(78px + var(--lift)); }
 }
 
 /* Wider screens: a group side by side, at uneven heights. */
@@ -295,11 +297,12 @@ header p {
   .place:nth-child(even) { padding-top: 90px; }
   .trio .place:nth-child(3) { padding-top: 30px; }
   .sole { --size: .5; }
+  .floor { --lift: 0px; }
 }
 
 /* A phone held sideways. */
 @media (min-aspect-ratio: 1/1) and (max-height: 500px) {
-  h1 { font-size: 1.6rem; }
+  h1 { font-size: min(1.6rem, 3.8vw); }
   header p { font-size: .85rem; }
 }
 
@@ -345,7 +348,7 @@ header p {
 }
 h1:focus { outline: none; }
 
-#counter, #surface, #party button {
+#counter, #sound, #surface, #party button {
   font: 700 1rem/1.2 "Playpen Sans Arabic", "Comic Sans MS", cursive;
   color: var(--chalk);
   background: #17415be6;
@@ -356,20 +359,35 @@ h1:focus { outline: none; }
   cursor: pointer;
   touch-action: manipulation;
 }
-#counter:focus-visible, #surface:focus-visible, #party button:focus-visible {
+#counter:focus-visible, #sound:focus-visible, #surface:focus-visible, #party button:focus-visible {
   outline: 4px dashed var(--chalk);
   outline-offset: 2px;
 }
-#counter, #surface {
+.corner, #surface {
   position: fixed;
   z-index: 8;
   bottom: calc(12px + env(safe-area-inset-bottom));
+}
+/* Phone: the sound button sits on top of the counter. */
+.corner {
+  left: calc(12px + env(safe-area-inset-left));
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 6px;
+  pointer-events: none;
+}
+@media (min-width: 640px) {
+  .corner { flex-direction: row; align-items: center; gap: 10px; }
+}
+#sound { pointer-events: auto; font-size: .88rem; }
+#counter, #sound, #surface {
   display: flex;
   align-items: center;
   gap: .5rem;
 }
-#counter { left: calc(12px + env(safe-area-inset-left)); min-height: 38px; font-size: .92rem; }
-#counter:disabled { pointer-events: none; }
+#counter { min-height: 38px; font-size: .92rem; }
+#counter:enabled { pointer-events: auto; }
 #counter svg { fill: var(--chalk); }
 #counter circle { fill: #17415b; }
 #counter.plus { animation: pop .5s ease-out; }
@@ -379,7 +397,11 @@ h1:focus { outline: none; }
 @media (max-width: 420px) {
   #surface { font-size: .88rem; padding: .4rem .7rem; gap: .35rem; }
 }
-#surface[hidden], #party[hidden] { display: none; }
+#sound[hidden], #surface[hidden], #party[hidden] { display: none; }
+#sound svg { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+#sound .speaker { fill: currentColor; }
+#sound .waves-on, #sound.on .waves-off { display: none; }
+#sound.on .waves-on { display: inline; }
 #surface svg { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 
 #party {

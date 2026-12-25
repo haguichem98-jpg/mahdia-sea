@@ -85,6 +85,7 @@ for (const thing of things) {
     if (event.pointerType === "mouse" && selected === thing && !pinned) close();
   });
   thing.addEventListener("click", () => {
+    playSoundOf(thing.dataset.item);
     if (selected === thing && pinned) {
       close();
     } else {
