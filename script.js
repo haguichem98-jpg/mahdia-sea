@@ -1,6 +1,5 @@
 const card = document.getElementById("card");
 const things = [...document.querySelectorAll(".thing")];
-const lessMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 let selected = null;  // the thing whose card is open
 let pinned = false;   // true after a click or tap: the card stays when the mouse leaves
@@ -9,15 +8,26 @@ let pinned = false;   // true after a click or tap: the card stays when the mous
 function showDrawings() {
   for (const thing of things) {
     const file = `drawings/${thing.dataset.item}.svg`;
-    thing.querySelector("img").src = lessMotion.matches ? `${file}#still` : file;
+    const address = lessMotion.matches ? `${file}#still` : file;
+    const drawing = thing.querySelector(".drawing");
+    if (drawing.tagName === "OBJECT") drawing.data = address;
+    else drawing.src = address;
   }
 }
 
 for (const thing of things) {
-  const image = document.createElement("img");
-  image.alt = "";
-  image.draggable = false;
-  thing.append(image);
+  // The cat is an <object>, so that animations.js can reach inside and move its eyes.
+  const drawing = document.createElement(thing.dataset.item === "cat" ? "object" : "img");
+  drawing.className = "drawing";
+  if (drawing.tagName === "OBJECT") {
+    drawing.type = "image/svg+xml";
+    drawing.tabIndex = -1;
+    drawing.setAttribute("aria-hidden", "true");
+  } else {
+    drawing.alt = "";
+    drawing.draggable = false;
+  }
+  thing.append(drawing);
   thing.type = "button";
   thing.lang = "fr";
   thing.setAttribute("aria-label", NAMES[thing.dataset.item].french);
@@ -86,6 +96,7 @@ for (const thing of things) {
   });
   thing.addEventListener("click", () => {
     playSoundOf(thing.dataset.item);
+    animateTapped(thing);
     if (selected === thing && pinned) {
       close();
     } else {
@@ -121,7 +132,9 @@ const allFish = Object.keys(NAMES).filter((item) => NAMES[item].fish);
 const counter = document.getElementById("counter");
 const party = document.getElementById("party");
 const MEMORY = "mahdia-sea-fish";
-let found = new Set(remembered());
+// "?fete" at the end of the site address previews the end, without touching what is saved.
+const previewParty = new URLSearchParams(location.search).has("fete");
+let found = new Set(previewParty ? allFish : remembered());
 
 // What this device remembers. Some private windows refuse to remember: that is fine.
 function remembered() {
@@ -132,6 +145,7 @@ function remembered() {
   }
 }
 function remember() {
+  if (previewParty) return;
   try {
     localStorage.setItem(MEMORY, JSON.stringify([...found]));
   } catch { /* the counter still works until the page is closed */ }
@@ -162,24 +176,17 @@ function celebrate() {
   party.classList.toggle("high", !card.hidden && box.top + box.height / 2 > window.innerHeight / 2);
   party.classList.toggle("on-left", !card.hidden && box.left + box.width / 2 > window.innerWidth / 2);
   party.hidden = false;
-  if (lessMotion.matches) return;
-  for (let i = 0; i < 22; i++) {
-    const bubble = document.createElement("div");
-    const size = 14 + Math.random() * 42;
-    bubble.className = "party-bubble";
-    bubble.style.cssText = `left: ${Math.random() * 94}vw; width: ${size}px; height: ${size}px;
-      animation-duration: ${4 + Math.random() * 3}s; animation-delay: ${Math.random() * 2}s`;
-    bubble.addEventListener("animationend", () => bubble.remove());
-    document.body.append(bubble);
-  }
+  dance();
 }
 
 counter.addEventListener("click", celebrate);
 document.getElementById("go-on").addEventListener("click", () => {
   party.hidden = true;
+  stopDancing();
 });
 document.getElementById("again").addEventListener("click", () => {
   party.hidden = true;
+  stopDancing();
   found = new Set();
   remember();
   showCount();
@@ -217,3 +224,4 @@ window.addEventListener("scroll", showSurfaceButton, { passive: true });
 document.getElementById("total").textContent = allFish.length;
 showCount();
 showSurfaceButton();
+if (previewParty) setTimeout(celebrate, 600);

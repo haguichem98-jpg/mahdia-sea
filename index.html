@@ -9,6 +9,7 @@
   <link rel="icon" href="drawings/sun.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/playpen-sans-arabic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <script src="sky.js"></script>
 </head>
 <body>
   <main>
@@ -23,6 +24,7 @@
       <!-- Each data-item is a name in names.js and a file in the drawings folder.
            The order here goes from the back of the picture to the front. -->
       <button class="thing sun" data-item="sun"></button>
+      <img class="moon" src="drawings/moon.svg" alt="">
 
       <div class="sea">
         <div class="waves" style="--row: 0"></div>
@@ -154,6 +156,7 @@
   <noscript>Ce dessin a besoin de JavaScript pour apparaître.</noscript>
   <script src="names.js"></script>
   <script src="sounds.js"></script>
+  <script src="animations.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
