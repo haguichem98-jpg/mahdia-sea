@@ -17,8 +17,9 @@ const gameSound = document.getElementById("game-sound");
 let playing = null;       // the game on the screen
 let gameTimers = [];
 
-/* A game is: { id, title, picture, short, how, start, stop }
+/* A game is: { id, title, picture, short, how, points, start, stop }
    short: one line for the menu.   how: the instructions.
+   points(number): the score in words.   fewerIsBetter: true if a small score wins.
    start(): called when the visitor clicks "Jouer" or "Rejouer".
    stop(): optional, called when the visitor leaves the game. */
 function addGame(game) {
@@ -73,9 +74,10 @@ function bestScores() {
   }
 }
 // Remembers the score and answers true if it beats the last best one.
-function keepScore(id, points) {
+function keepScore({ id, fewerIsBetter }, points) {
   const best = bestScores();
-  if (points <= (best[id] ?? 0)) return false;
+  const last = best[id] ?? (fewerIsBetter ? Infinity : 0);
+  if (fewerIsBetter ? points >= last : points <= last) return false;
   const first = best[id] === undefined;
   best[id] = points;
   try {
@@ -145,7 +147,7 @@ function startGame(game) {
 // Every game ends here, always with a kind word.
 function endGame(points, message, happy) {
   const game = playing;
-  const record = keepScore(game.id, points);
+  const record = keepScore(game, points);
   const choices = make("div", "choices");
   choices.append(button("Rejouer", () => startGame(game)), button("Tous les jeux", showMenu, "plain"));
   showPanel(heading(happy ? "Bravo !" : "Bien joué !"), make("p", "points", game.points(points)),

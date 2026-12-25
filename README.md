@@ -50,6 +50,7 @@ Add one of these to the end of the site address:
 | `game-ou-est-il.js` | The game « Où est-il ? » |
 | `game-le-pecheur.js` | The game « Le pêcheur » |
 | `game-nourrir.js` | The game « Nourrir les poissons » |
+| `game-memory.js` | The game « Memory » |
 | `sounds.js` | The sounds, all made in code |
 | `drawings/` | One file per thing, and the backgrounds |
 | `fonts/` | Playpen Sans Arabic, under the SIL Open Font License (`fonts/OFL.txt`). The Tunisian letter ڨ was added to it, made from its own shapes |
