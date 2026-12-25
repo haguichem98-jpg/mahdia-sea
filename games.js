@@ -124,7 +124,7 @@ function showMenu() {
   for (const game of GAMES) {
     const choice = button("", () => showInstructions(game), "game-choice");
     choice.append(fishPicture(game.picture), make("strong", "", game.title), make("span", "", game.short));
-    if (best[game.id] !== undefined) choice.append(make("span", "best", `Meilleur score : ${game.points(best[game.id])}`));
+    if (best[game.id] !== undefined) choice.append(make("span", "best", `Record : ${game.points(best[game.id])}`));
     list.append(choice);
   }
   showPanel(heading("Jeux"), make("p", "", "Choisissez un jeu."), list);
