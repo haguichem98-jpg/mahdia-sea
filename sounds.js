@@ -174,7 +174,14 @@ function makeSounds(audio, output) {
     tone("sawtooth", start, 4.4, [[0, 50], [4.4, 47]], [[0, 0], [0.3, 0.25], [4, 0.2], [4.4, 0]], beat);
   }
 
-  return { setDepth, startWaves, gulls, bloop, meow, horn, purr };
+  // Three little notes: well done!
+  function chime(start = audio.currentTime) {
+    [523, 659, 784].forEach((note, i) => {
+      tone("triangle", start + i * 0.11, 0.5, [[0, note], [0.5, note]], [[0, 0], [0.015, 0.3], [0.5, 0]], output);
+    });
+  }
+
+  return { setDepth, startWaves, gulls, bloop, meow, horn, purr, chime };
 }
 
 /* ---------- The button and the page ---------- */
@@ -235,6 +242,11 @@ function playSoundOf(item) {
 // Called by personalities.js when the cat is happy.
 function playPurr() {
   if (soundOn) sounds.purr();
+}
+
+// Called by the games for a good answer.
+function playChime() {
+  if (soundOn) sounds.chime();
 }
 
 if (window.AudioContext || window.webkitAudioContext) {

@@ -198,7 +198,7 @@ function celebrate() {
   dance();
 }
 
-counter.addEventListener("click", celebrate);
+counter.addEventListener("click", () => celebrate());
 document.getElementById("go-on").addEventListener("click", () => {
   party.hidden = true;
   stopDancing();

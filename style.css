@@ -429,7 +429,7 @@ header p {
 }
 h1:focus { outline: none; }
 
-#counter, #sound, #surface, #party button {
+#counter, #sound, #surface, #play, #to-sea, #game-sound, #game-panel button, #party button {
   font: 700 1rem/1.2 "Playpen Sans Arabic", "Comic Sans MS", cursive;
   color: var(--chalk);
   background: #17415be6;
@@ -440,7 +440,8 @@ h1:focus { outline: none; }
   cursor: pointer;
   touch-action: manipulation;
 }
-#counter:focus-visible, #sound:focus-visible, #surface:focus-visible, #party button:focus-visible {
+#counter:focus-visible, #sound:focus-visible, #surface:focus-visible, #party button:focus-visible,
+#play:focus-visible, .game-bar button:focus-visible, #game-panel button:focus-visible {
   outline: 4px dashed var(--chalk);
   outline-offset: 2px;
 }

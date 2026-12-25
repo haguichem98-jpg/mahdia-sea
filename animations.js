@@ -186,7 +186,8 @@ window.addEventListener("pointerdown", look, { passive: true });
 const DANCERS = ["daurade", "rouget", "pataclet", "sar", "saupe"];
 let dancing;
 
-function dance() {
+// "place" is where it happens: the page, or the window of the games.
+function dance(place = document.body) {
   if (lessMotion.matches) return;
   stopDancing();
   const show = document.createElement("div");
@@ -211,7 +212,7 @@ function dance() {
     parade.append(fish);
   });
   show.append(parade);
-  document.body.append(show);
+  place.append(show);
   document.body.classList.add("dancing");  // the fish in the sea dance too
   dancing = setTimeout(stopDancing, 9500);
 }
