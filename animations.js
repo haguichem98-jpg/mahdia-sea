@@ -1,5 +1,5 @@
 /*
-  THE LITTLE ANIMATIONS. None of them run when the visitor asked for less motion.
+  THE LITTLE ANIMATIONS. Nothing moves when the visitor asked for less motion.
   Only the drawing moves: the button and the name card stay where they are.
 */
 
@@ -64,10 +64,22 @@ function scatter(thing) {
   }, 2900 + 5 * 90 + 40);
 }
 
+/* ---------- The octopus changes colour ---------- */
+
+// How far each colour is from the drawing's own: orange, green, blue, purple, then back.
+const OCTOPUS = [0, 38, 105, 200, 270];
+let colour = 0;
+
+function changeColour(thing) {
+  colour = (colour + 1) % OCTOPUS.length;
+  thing.querySelector(".drawing").style.filter = colour ? `hue-rotate(${OCTOPUS[colour]}deg) saturate(1.15)` : "none";
+}
+
 // Called by script.js when something is clicked or tapped.
 function animateTapped(thing) {
-  if (lessMotion.matches) return;
   const item = thing.dataset.item;
+  if (item === "poulpe") changeColour(thing);  // not a movement, so it always works
+  if (lessMotion.matches) return;
   if (item === "sardine") scatter(thing);
   else if (NAMES[item].fish) dart(thing);
 }

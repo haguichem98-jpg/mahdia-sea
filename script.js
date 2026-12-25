@@ -4,10 +4,15 @@ const things = [...document.querySelectorAll(".thing")];
 let selected = null;  // the thing whose card is open
 let pinned = false;   // true after a click or tap: the card stays when the mouse leaves
 
+// The treasure chest has two drawings: closed, and open once every fish is found.
+function drawingOf(item) {
+  return item === "coffre" && foundAll() ? "coffre-ouvert" : item;
+}
+
 // Put each drawing in its place.
 function showDrawings() {
   for (const thing of things) {
-    const file = `drawings/${thing.dataset.item}.svg`;
+    const file = `drawings/${drawingOf(thing.dataset.item)}.svg`;
     const address = lessMotion.matches ? `${file}#still` : file;
     const drawing = thing.querySelector(".drawing");
     if (drawing.tagName === "OBJECT") drawing.data = address;
@@ -32,7 +37,6 @@ for (const thing of things) {
   thing.lang = "fr";
   thing.setAttribute("aria-label", NAMES[thing.dataset.item].french);
 }
-showDrawings();
 lessMotion.addEventListener("change", showDrawings);
 
 function addLine(className, text, lang, dir) {
@@ -54,6 +58,7 @@ function open(thing) {
   addLine("french", name.french, "fr");
   addLine("arabic", name.arabic, "ar-TN", "rtl");
   if (!name.confirmed) addLine("to-check", "à vérifier");
+  if (thing === chest && !foundAll()) addLine("hint", `Trouvez les ${allFish.length} poissons pour l’ouvrir.`);
   card.hidden = false;
   placeCard();
   discover(thing.dataset.item);
@@ -129,6 +134,7 @@ window.addEventListener("resize", close);
 /* ---------- Discovery counter ---------- */
 
 const allFish = Object.keys(NAMES).filter((item) => NAMES[item].fish);
+const chest = document.querySelector('[data-item="coffre"]');
 const counter = document.getElementById("counter");
 const party = document.getElementById("party");
 const MEMORY = "mahdia-sea-fish";
@@ -151,6 +157,10 @@ function remember() {
   } catch { /* the counter still works until the page is closed */ }
 }
 
+function foundAll() {
+  return found.size === allFish.length;
+}
+
 function discover(item) {
   if (!allFish.includes(item) || found.has(item)) return;
   found.add(item);
@@ -159,13 +169,19 @@ function discover(item) {
   counter.classList.remove("plus");
   void counter.offsetWidth;  // lets the little "pop" play again
   counter.classList.add("plus");
-  if (found.size === allFish.length) celebrate();
+  if (foundAll()) {
+    chest.classList.add("opening");
+    celebrate();
+  }
 }
 
 function showCount() {
   document.getElementById("count").textContent = `${found.size} / ${allFish.length}`;
-  const complete = found.size === allFish.length;
+  const complete = foundAll();
   counter.classList.toggle("complete", complete);
+  chest.classList.toggle("open", complete);
+  if (!complete) chest.classList.remove("opening");
+  showDrawings();
   counter.disabled = !complete;  // at the end it opens the message again
   showInvitation(found.size === 0);
 }

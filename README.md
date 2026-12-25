@@ -18,6 +18,8 @@ Upload an SVG with the same file name (**Add file → Upload files**, inside the
 - Keep the background transparent and about the same proportions.
 - Your drawing will bob or wiggle as a whole. The cat's tail flicks because `cat.svg` contains its own small animation for the part called `tail`. Its eyes follow the pointer if the drawing has a part called `pupils`.
 
+The treasure chest has two files: `coffre.svg` (closed) and `coffre-ouvert.svg` (open, once the 24 fish are found).
+
 ## The counter
 
 The counter at the bottom of the screen counts the names marked `fish: true` in `names.js`.
@@ -40,7 +42,7 @@ Add one of these to the end of the site address:
 | `style.css` | Colours, positions and movement |
 | `script.js` | The cards, the counter and the buttons |
 | `sky.js` | Day, sunset and night |
-| `animations.js` | Darting fish, the cat's eyes and the celebration |
+| `animations.js` | Darting fish, the cat's eyes, the octopus's colours and the celebration |
 | `sounds.js` | The sounds, all made in code |
 | `drawings/` | One file per thing, and the backgrounds |
 | `fonts/` | Playpen Sans Arabic, under the SIL Open Font License (`fonts/OFL.txt`). The Tunisian letter ڨ was added to it, made from its own shapes |
