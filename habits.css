@@ -1,0 +1,237 @@
+/*
+  THE HABITS OF THE FISH. Each fish swims from side to side (style.css);
+  here its drawing gets a little habit of its own.
+*/
+
+/* In a hurry: swims in bursts. */
+[data-item="maquereau"].swims { animation-name: swim-in-bursts; animation-timing-function: cubic-bezier(.3, .1, .2, 1); }
+/* Very serious: perfectly straight. */
+[data-item="sar"] .drawing { animation: none; }
+[data-item="sar"].swims { animation-timing-function: linear; }
+/* Shy: they huddle when the visitor comes near. */
+[data-item="sardine"] .drawing { transition: scale .5s ease-out; }
+[data-item="sardine"].near .drawing { scale: .78; animation: tremble .32s ease-in-out infinite alternate; }
+
+[data-item="chinchard"] .drawing     { animation: startle 6s ease-in-out infinite; }
+[data-item="serre"] .drawing         { animation: snap 7s ease-in-out infinite; }
+[data-item="mulet-jaune"] .drawing   { animation: proud 6s ease-in-out infinite; }
+[data-item="mulet-sauteur"] .drawing { animation: jump 4.6s linear infinite; }
+[data-item="loup"] .drawing          { animation: cool 7s ease-in-out infinite alternate; }
+[data-item="saupe"] .drawing         { animation: chew 2.6s ease-in-out infinite; }
+[data-item="daurade"] .drawing       { animation: elegant 5.5s ease-in-out infinite; }
+[data-item="marbre"] .drawing        { animation: dizzy 4.4s linear infinite; }
+[data-item="pataclet"] .drawing      { animation: giggle 4s ease-in-out infinite; }
+[data-item="rouget"] .drawing        { animation: tickle 5s ease-in-out infinite; }
+[data-item="serran"] .drawing        { animation: curious 6s ease-in-out infinite; }
+[data-item="pageot"] .drawing        { animation: heartbeat 2.8s ease-in-out infinite; }
+[data-item="seriole"] .drawing       { animation: loop 9s ease-in-out infinite; }
+[data-item="denti"] .drawing         { animation: show-off 6s ease-in-out infinite; }
+[data-item="merou"] .drawing         { animation: turn-away 10s ease-in-out infinite; }
+[data-item="merlan"] .drawing        { animation: doze 6s ease-in-out infinite; }
+[data-item="requin"] .drawing        { animation: too-friendly 7s ease-in-out infinite; }
+[data-item="espadon"] .drawing       { animation: fence 6s ease-in-out infinite; }
+
+/* Little chalk shapes that float up from a fish: hearts, sleepy bubbles, a sparkle. */
+.puff {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: clamp(18px, 12%, 34px);
+  aspect-ratio: 1;
+  margin-left: -4%;
+  background: url("drawings/background-hearts.svg") calc(var(--shape) * 50%) 0 / 300% 100% no-repeat;
+  opacity: 0;
+  pointer-events: none;
+  animation: puff 4.8s ease-out infinite;
+  animation-delay: var(--wait, 0s);
+}
+.sleepy { animation: sleepy-bubble 6s ease-in-out infinite; transform-origin: 20% 90%; }
+.shine  { animation: shine 6s ease-in-out infinite; }
+.darting .puff { visibility: hidden; }
+
+@keyframes swim-in-bursts {
+  0%   { transform: translateX(0); }
+  15%  { transform: translateX(calc(.34 * (100cqw - 100%))); }
+  31%  { transform: translateX(calc(.67 * (100cqw - 100%))); }
+  47%  { transform: translateX(calc(100cqw - 100%)); }
+  50%  { transform: translateX(calc(100cqw - 100%)) scaleX(-1); }
+  65%  { transform: translateX(calc(.66 * (100cqw - 100%))) scaleX(-1); }
+  81%  { transform: translateX(calc(.33 * (100cqw - 100%))) scaleX(-1); }
+  97%  { transform: translateX(0) scaleX(-1); }
+  100% { transform: translateX(0); }
+}
+@keyframes tremble { from { transform: translateX(-1.5px); } to { transform: translateX(1.5px); } }
+@keyframes startle {
+  0%, 62%, 100% { transform: rotate(-1.5deg); }
+  30% { transform: rotate(1.5deg); }
+  66% { transform: translate(-5%, -9px) rotate(-7deg); }
+  78% { transform: translate(-5%, -7px) rotate(-6deg); }
+}
+@keyframes snap {
+  0%, 60%, 100% { transform: rotate(-2deg); }
+  30% { transform: rotate(2deg); }
+  66% { transform: translateX(-4%) rotate(2deg); }
+  71% { transform: translateX(9%) rotate(-3deg); }
+  84% { transform: translateX(6%); }
+}
+@keyframes proud {
+  0%, 100% { transform: rotate(-1deg); }
+  35%, 65% { transform: translateY(-5px) rotate(-8deg) scale(1.03); }
+}
+@keyframes jump {
+  0%, 48%, 100% { transform: none; animation-timing-function: ease-in; }
+  54% { transform: translateY(5px) rotate(5deg); animation-timing-function: ease-out; }
+  70% { transform: translateY(-34px) rotate(-13deg); animation-timing-function: ease-in; }
+  88% { transform: translateY(4px) rotate(11deg); animation-timing-function: ease-out; }
+}
+@keyframes cool { from { transform: translateY(-4px) rotate(-3deg); } to { transform: translateY(4px) rotate(0deg); } }
+@keyframes chew {
+  0%, 50%, 100% { transform: rotate(3deg); }
+  12%, 37% { transform: rotate(3deg) scale(.975, 1.045); }
+  25% { transform: rotate(3deg) scale(1.02, .97); }
+  75% { transform: rotate(0deg); }
+}
+@keyframes elegant {
+  0%, 100% { transform: translateY(6px) rotate(3deg); }
+  50% { transform: translateY(-9px) rotate(-5deg); }
+}
+@keyframes dizzy {
+  0%, 100% { transform: translate(0, 5px) rotate(0deg); }
+  25% { transform: translate(5px, 0) rotate(6deg); }
+  50% { transform: translate(0, -5px) rotate(0deg); }
+  75% { transform: translate(-5px, 0) rotate(-6deg); }
+}
+@keyframes giggle {
+  0%, 50%, 100% { transform: none; }
+  56%, 68%, 80% { transform: translateY(-4px) rotate(-5deg); }
+  62%, 74%, 86% { transform: translateY(1px) rotate(5deg); }
+}
+@keyframes tickle {
+  0%, 100% { transform: rotate(2deg); }
+  30%, 42%, 54%, 66% { transform: translateY(5px) rotate(11deg); }
+  36%, 48%, 60% { transform: translateY(3px) rotate(8deg); }
+}
+@keyframes curious {
+  0%, 30%, 100% { transform: rotate(-1deg); }
+  50%, 75% { transform: scale(1.17) rotate(-6deg); }
+}
+@keyframes heartbeat {
+  0%, 40%, 100% { transform: rotate(-2deg); }
+  10%, 28% { transform: rotate(-2deg) scale(1.05); }
+  19% { transform: rotate(-2deg) scale(1); }
+}
+@keyframes loop {
+  0%, 60% { transform: rotate(0deg); }
+  30% { transform: rotate(2deg); }
+  80%, 100% { transform: rotate(-360deg); }
+}
+@keyframes show-off {
+  0%, 45%, 100% { transform: rotate(1.5deg); }
+  58%, 82% { transform: rotate(-7deg) scale(1.04); }
+}
+@keyframes turn-away {
+  0%, 58%, 100% { transform: rotate(1deg); }
+  30% { transform: translateY(3px) rotate(-1deg); }
+  63%, 90% { transform: scaleX(-1); }
+  95% { transform: none; }
+}
+@keyframes doze {
+  0%, 100% { transform: rotate(0deg); }
+  70% { transform: translateY(11px) rotate(8deg); }
+  80% { transform: translateY(-2px) rotate(-3deg); }
+}
+@keyframes too-friendly {
+  0%, 40%, 100% { transform: rotate(-1deg); }
+  60%, 80% { transform: translateX(3%) scale(1.07) rotate(1deg); }
+}
+@keyframes fence {
+  0%, 45%, 100% { transform: rotate(-1deg); }
+  50% { transform: translateX(-3%) rotate(-5deg); }
+  55% { transform: translateX(6%) rotate(2deg); }
+  62% { transform: translateX(-3%) rotate(5deg); }
+  67% { transform: translateX(6%) rotate(-2deg); }
+  78% { transform: none; }
+}
+@keyframes puff {
+  0%, 30% { opacity: 0; transform: scale(.3); }
+  42% { opacity: 1; transform: translate(4px, -8px) scale(1); }
+  80% { opacity: .9; }
+  100% { opacity: 0; transform: translate(-4px, -58px) scale(1.1); }
+}
+@keyframes sleepy-bubble {
+  0% { opacity: 0; transform: scale(.1); }
+  12% { opacity: 1; }
+  30% { transform: scale(1.1); }
+  45% { transform: scale(.7); }
+  70% { opacity: 1; transform: scale(1.6); }
+  73%, 100% { opacity: 0; transform: scale(2); }
+}
+@keyframes shine {
+  0%, 56%, 84%, 100% { opacity: 0; transform: scale(.2) rotate(-30deg); }
+  66%, 74% { opacity: 1; transform: scale(1) rotate(10deg); }
+}
+
+/* ---------- The cat's dream ---------- */
+
+.dream {
+  position: absolute;
+  z-index: 2;
+  right: 62%;
+  bottom: 88%;
+  width: calc(230 * var(--u));
+  min-width: 104px;
+  aspect-ratio: 230 / 176;
+  background: url("drawings/background-dream.svg") center / contain no-repeat;
+  transform-origin: 96% 100%;
+  animation: dream-in .9s ease-out both, dream-float 4s ease-in-out .9s infinite alternate;
+}
+.dream img {
+  position: absolute;
+  left: 17%;
+  top: 14%;
+  width: 66%;
+  height: 48%;
+  object-fit: contain;
+}
+@keyframes dream-in { from { opacity: 0; transform: scale(.2); } }
+@keyframes dream-float { to { transform: translateY(-5px) rotate(-1.5deg); } }
+
+/* The happy cat, when its fish is found. */
+#purr {
+  position: fixed;
+  z-index: 8;
+  left: 50%;
+  bottom: calc(118px + env(safe-area-inset-bottom));
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  width: max-content;
+  max-width: calc(100vw - 24px);
+  padding: .6rem 1.3rem .7rem .9rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  background: var(--chalk);
+  border: 3px solid var(--ink);
+  border-radius: 28px 18px 30px 16px / 18px 28px 16px 30px;
+  pointer-events: none;
+}
+#purr[hidden] { display: none; }
+#purr p { margin: 0; }
+#purr .cat-face { position: relative; flex: none; width: 84px; }
+#purr .cat-face img { display: block; width: 100%; height: auto; animation: purr .16s ease-in-out infinite alternate; }
+#purr .puff { width: 24px; animation-duration: 2.4s; }
+#purr.high { top: calc(16px + env(safe-area-inset-top)); bottom: auto; }
+@media (min-width: 640px) { #purr { bottom: 76px; } }
+@media (min-aspect-ratio: 1/1) and (max-height: 500px) {
+  #purr { left: auto; right: 12px; translate: none; }
+  #purr.on-left { left: 12px; right: auto; }
+}
+@keyframes purr { from { transform: translateX(-.7px); } to { transform: translateX(.7px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  /* No movement: the hearts simply sit next to the happy cat. */
+  .place .puff { display: none; }
+  #purr .puff { opacity: 1; }
+}

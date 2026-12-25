@@ -18,6 +18,19 @@
       <feComposite in="shape" operator="in"/>
     </filter>
   </defs>
+  <style>
+    /* only its eyes move */
+    #pupils { animation: look 9s steps(1) infinite; }
+    @keyframes look {
+      0%, 100% { transform: none; }
+      30% { transform: translate(-6px, -3px); }
+      48% { transform: translate(-6px, 3px); }
+      62% { transform: translate(3px, 4px); }
+      80% { transform: translate(1px, -5px); }
+    }
+    svg:target #pupils { animation: none; }
+    @media (prefers-reduced-motion: reduce) { #pupils { animation: none; } }
+  </style>
   <g filter="url(#fill)">
     <path d="M66 78C44 66 26 66 14 72Q22 92 14 112C28 118 46 116 66 106Z" fill="#a5835a"/>
     <path d="M60 92C70 26 160 8 224 12C296 16 346 44 350 88C340 142 284 166 222 168C160 172 78 158 60 92Z" fill="#a5835a"/>
@@ -30,10 +43,16 @@
     <path d="M58 92C70 44 150 26 220 30C290 34 330 60 336 92C330 122 286 148 216 150C146 152 72 136 58 92Z" stroke-width="3.5"/>
     <path d="M100 41l-4 -9M100 140l-4 9M120 38l-4 -9M120 143l-4 9M140 36l-4 -9M140 145l-4 9M160 33l-4 -9M160 147l-4 9M180 31l-4 -9M180 150l-4 9M200 28l-4 -9M200 152l-4 9M220 27l-4 -9M220 153l-4 9M240 29l-4 -9M240 151l-4 9M260 32l-4 -9M260 149l-4 9M280 34l-4 -9M280 146l-4 9M300 37l-4 -9M300 144l-4 9M320 40l-4 -9M320 141l-4 9" stroke-width="3" opacity=".75"/>
     <path d="M76 92H250" stroke-width="3" opacity=".75"/>
-    <path d="M336 96q-14 14 -26 6" stroke="#2f4a5c" stroke-width="4"/>
-    <circle cx="296" cy="64" r="10" fill="#fffaf0" stroke="#fbf3df" stroke-width="2"/>
-    <circle cx="298" cy="64" r="5.5" fill="#1d3341" stroke="none"/>
-    <circle cx="300" cy="90" r="10" fill="#fffaf0" stroke="#fbf3df" stroke-width="2"/>
-    <circle cx="302" cy="90" r="5.5" fill="#1d3341" stroke="none"/>
+  </g>
+  <g id="face" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="290" cy="60" r="14" fill="#fffaf0" stroke="#22343d" stroke-width="2.5"/>
+    <circle cx="296" cy="92" r="14" fill="#fffaf0" stroke="#22343d" stroke-width="2.5"/>
+    <g id="pupils">
+    <circle cx="292" cy="60" r="7" fill="#22343d" stroke="none"/>
+    <circle cx="294.5" cy="57.5" r="2.3" fill="#fffaf0" stroke="none"/>
+    <circle cx="298" cy="92" r="7" fill="#22343d" stroke="none"/>
+    <circle cx="300.5" cy="89.5" r="2.3" fill="#fffaf0" stroke="none"/>
+    </g>
+    <path d="M334 100q-8 6 -16 2" stroke="#22343d" stroke-width="4.5"/>
   </g>
 </svg>

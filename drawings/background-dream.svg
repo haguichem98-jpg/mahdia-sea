@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="176" viewBox="0 0 230 176">
+  <title>The cat's thought bubble</title>
+  <filter id="chalk" filterUnits="userSpaceOnUse" x="0" y="0" width="230" height="176">
+    <feTurbulence type="fractalNoise" baseFrequency=".45" numOctaves="2" seed="2"/>
+    <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 0 0 0 -1.3"/>
+    <feComposite in="SourceGraphic" operator="in"/>
+  </filter>
+  <path d="M52 112C20 114 8 90 22 72C10 48 34 26 58 32C70 8 112 4 128 22C152 4 188 16 190 40C218 46 224 80 204 94C202 116 174 124 158 114C142 130 108 130 96 116C82 126 60 124 52 112Z" fill="#fbf3df"/>
+  <ellipse cx="188" cy="138" rx="13" ry="10" fill="#fbf3df"/>
+  <ellipse cx="211" cy="161" rx="8" ry="6.5" fill="#fbf3df"/>
+  <g filter="url(#chalk)" fill="none" stroke="#23404f" stroke-width="4" stroke-linejoin="round">
+    <path d="M52 112C20 114 8 90 22 72C10 48 34 26 58 32C70 8 112 4 128 22C152 4 188 16 190 40C218 46 224 80 204 94C202 116 174 124 158 114C142 130 108 130 96 116C82 126 60 124 52 112Z"/>
+    <ellipse cx="188" cy="138" rx="13" ry="10"/>
+    <ellipse cx="211" cy="161" rx="8" ry="6.5"/>
+  </g>
+</svg>

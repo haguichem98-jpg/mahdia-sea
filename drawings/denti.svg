@@ -40,9 +40,13 @@
     <path d="M296 57Q276 124 298 169" stroke-width="3" opacity=".75"/>
     <path d="M273 132Q245 124 227 144Q254 154 273 132Z" stroke-width="3"/>
     <path d="M150 86h.1M176 70h.1M200 88h.1M226 64h.1M172 102h.1M228 92h.1M254 74h.1M140 108h.1M204 112h.1M258 100h.1" stroke="#3b5f8a" stroke-width="9"/>
-    <path d="M374 134Q350 146 330 138" stroke="#2f4a5c" stroke-width="4"/>
-    <path d="M368 135l-3 9l-5 -7M352 141l-4 8l-4 -8" stroke="#fffaf0" stroke-width="3.5"/>
-    <circle cx="330" cy="102" r="11" fill="#fffaf0" stroke="#fbf3df" stroke-width="2"/>
-    <circle cx="332" cy="102" r="6.050000000000001" fill="#1d3341" stroke="none"/>
+  </g>
+  <g id="face" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="324" cy="96" r="15" fill="#fffaf0" stroke="#22343d" stroke-width="2.5"/>
+    <circle cx="327" cy="97" r="7.8" fill="#22343d" stroke="none"/>
+    <circle cx="329.7" cy="94.0" r="2.5" fill="#fffaf0" stroke="none"/>
+    <path d="M375 130Q346 134 314 124Q322 152 346 154Q368 150 375 130Z" stroke="#22343d" stroke-width="2" fill="#fffaf0"/>
+    <path d="M326 128l4 18M338 131l2 22M350 132l1 21M362 131l-1 17" stroke="#22343d" stroke-width="2"/>
+    <path d="M306 74Q320 67 336 74" stroke="#22343d" stroke-width="4"/>
   </g>
 </svg>

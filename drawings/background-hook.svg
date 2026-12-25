@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="44" height="60" viewBox="0 0 44 60">
+  <title>Fishing hook</title>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M24 10V38C24 52 6 52 6 38L6 32M6 32L13 38" stroke="#23404f" stroke-width="8"/>
+    <path d="M24 10V38C24 52 6 52 6 38L6 32M6 32L13 38" stroke="#fbf3df" stroke-width="4"/>
+    <circle cx="24" cy="7" r="4.5" fill="#d9584f" stroke="#fbf3df" stroke-width="2.5"/>
+  </g>
+</svg>
