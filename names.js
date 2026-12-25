@@ -16,17 +16,17 @@ const NAMES = {
   cat:       { french: "Le chat errant",       arabic: "قطوس",          confirmed: true },
 
   // The dive, from shallow to deep
-  daurade:    { french: "La daurade royale",  arabic: "وراطة",         confirmed: false },
-  mulet:      { french: "Le mulet",           arabic: "بوري",          confirmed: false },
-  sardine:    { french: "La sardine",         arabic: "سردينة",        confirmed: false },
-  loup:       { french: "Le loup de mer",     arabic: "قاروص",         confirmed: false },
-  rouget:     { french: "Le rouget",          arabic: "تريلية",        confirmed: false },
-  hippocampe: { french: "L'hippocampe",       arabic: "حصان البحر",    confirmed: false },
-  merou:      { french: "Le mérou",           arabic: "مناني",         confirmed: false },
-  poulpe:     { french: "Le poulpe",          arabic: "قرنيط",         confirmed: false },
+  daurade:    { french: "La daurade royale",  arabic: "وراطة",         confirmed: true },
+  mulet:      { french: "Le mulet",           arabic: "بوري",          confirmed: true },
+  sardine:    { french: "La sardine",         arabic: "سردينة",        confirmed: true },
+  loup:       { french: "Le loup de mer",     arabic: "قاروص",         confirmed: true },
+  rouget:     { french: "Le rouget",          arabic: "تريلية",        confirmed: true },
+  hippocampe: { french: "L'hippocampe",       arabic: "حصان البحر",    confirmed: true },
+  merou:      { french: "Le mérou",           arabic: "مناني",         confirmed: true },
+  poulpe:     { french: "Le poulpe",          arabic: "قرنيط",         confirmed: true },
 
   // The sea floor
-  algue:      { french: "L'algue",            arabic: "حشيش البحر",    confirmed: false },
+  algue:      { french: "L'algue",            arabic: "حشيش البحر",    confirmed: true },
   rocher:     { french: "Le rocher",          arabic: "حجرة",          confirmed: true },
-  etoile:     { french: "L'étoile de mer",    arabic: "نجمة البحر",    confirmed: false },
+  etoile:     { french: "L'étoile de mer",    arabic: "نجمة البحر",    confirmed: true },
 };
