@@ -9,21 +9,91 @@ const lessMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 const darting = new WeakSet();
 
+// Most fish simply dart away. These ones first do something of their own.
+// "far" is the distance, always "to the right": the button itself is turned over when the fish swims left.
+const REACTIONS = {
+  // Turns its back, then leaves without hurrying.
+  merou: () => ({ time: 4600, steps: [
+    { transform: "none" },
+    { transform: "scaleX(-1)", offset: 0.07 },
+    { transform: "scaleX(-1) rotate(2deg)", offset: 0.3, easing: "ease-in-out" },
+    { transform: "translate(-45%, 0) scaleX(-1)", offset: 0.6 },
+    { transform: "translate(-45%, 0)", offset: 0.66, easing: "ease-in-out" },
+    { transform: "none" },
+  ] }),
+  // Comes closer to look, and only then runs away.
+  serran: (far) => ({ time: 3600, steps: [
+    { transform: "none", easing: "ease-out" },
+    { transform: "scale(1.4) rotate(-6deg)", offset: 0.14 },
+    { transform: "scale(1.4) rotate(5deg)", offset: 0.3, easing: "ease-in" },
+    ...away(far, 0.5),
+  ] }),
+  // A loop on the way.
+  seriole: (far) => ({ time: 3400, steps: [
+    { transform: "none", easing: "ease-in-out" },
+    { transform: `translate(${far / 2}px, -40px) rotate(-180deg)`, offset: 0.2, easing: "linear" },
+    { transform: `translate(${far}px, -14px) rotate(-360deg)`, offset: 0.4, easing: "linear" },
+    { transform: `translate(${far}px, -14px) rotate(-360deg) scaleX(-1)`, offset: 0.47, easing: "ease-in-out" },
+    { transform: "rotate(-360deg) scaleX(-1)", offset: 0.93 },
+    { transform: "rotate(-360deg)" },
+  ] }),
+  // Blushes first.
+  pagre: (far) => ({ time: 3600, steps: [
+    { transform: "none", filter: "none" },
+    { transform: "translate(-3%, 3px) rotate(4deg)", filter: "saturate(2.6) brightness(.88)", offset: 0.24, easing: "ease-in" },
+    ...away(far, 0.45, "saturate(2.2) brightness(.9)"),
+  ] }),
+  // Two leaps instead of a straight line.
+  "mulet-sauteur": (far) => ({ time: 3200, steps: [
+    { transform: "none", easing: "ease-out" },
+    { transform: `translate(${far * 0.25}px, -52px) rotate(-14deg)`, offset: 0.12, easing: "ease-in" },
+    { transform: `translate(${far * 0.5}px, 4px) rotate(12deg)`, offset: 0.24, easing: "ease-out" },
+    { transform: `translate(${far * 0.75}px, -46px) rotate(-12deg)`, offset: 0.36, easing: "ease-in" },
+    ...away(far, 0.48),
+  ] }),
+  // Three thrusts with its sword.
+  espadon: (far) => ({ time: 3500, steps: [
+    { transform: "none" },
+    ...[0.06, 0.16, 0.26].flatMap((offset) => [
+      { transform: "translate(14%, 0) rotate(-3deg)", offset },
+      { transform: "translate(-4%, 0) rotate(3deg)", offset: offset + 0.05 },
+    ]),
+    ...away(far, 0.5),
+  ] }),
+  // Wakes up slowly.
+  merlan: (far) => ({ time: 3900, steps: [
+    { transform: "none", easing: "ease-in-out" },
+    { transform: "translate(0, 8px) rotate(7deg)", offset: 0.22, easing: "ease-out" },
+    { transform: "translate(-6%, -10px) rotate(-7deg)", offset: 0.28, easing: "ease-in" },
+    ...away(far, 0.5),
+  ] }),
+};
+
+// The end of every flight: far away, turn, swim back, turn.
+function away(far, offset, filter = "none") {
+  return [
+    { transform: `translate(${far}px, -14px) rotate(-5deg)`, filter, offset, easing: "linear" },
+    { transform: `translate(${far}px, -14px) scaleX(-1)`, filter, offset: offset + 0.07, easing: "ease-in-out" },
+    { transform: "translate(0, 0) scaleX(-1)", filter: "none", offset: 0.93, easing: "linear" },
+    { transform: "translate(0, 0)", filter: "none" },
+  ];
+}
+
 function dart(thing) {
-  const image = thing.querySelector("img");
   if (darting.has(thing)) return;
   darting.add(thing);
-  // Forward is always "to the right" here: the button itself is turned over when the fish swims left.
+  thing.classList.add("darting");
   const far = Math.min(thing.offsetWidth * 1.15, window.innerWidth * 0.62);
-  const move = image.animate([
+  const { time, steps } = REACTIONS[thing.dataset.item]?.(far) ?? { time: 2800, steps: [
     { transform: "translate(0, 0)", easing: "ease-out" },
     { transform: "translate(-7%, 2px) rotate(2deg)", offset: 0.09, easing: "cubic-bezier(.5, 0, .6, 1)" },
-    { transform: `translate(${far}px, -14px) rotate(-5deg)`, offset: 0.34, easing: "linear" },
-    { transform: `translate(${far}px, -14px) scaleX(-1)`, offset: 0.42, easing: "ease-in-out" },
-    { transform: "translate(0, 0) scaleX(-1)", offset: 0.92, easing: "linear" },
-    { transform: "translate(0, 0)" },
-  ], { duration: 2800 });
-  move.onfinish = move.oncancel = () => darting.delete(thing);
+    ...away(far, 0.35),
+  ] };
+  const move = thing.querySelector("img").animate(steps, { duration: time });
+  move.onfinish = move.oncancel = () => {
+    darting.delete(thing);
+    thing.classList.remove("darting");
+  };
 }
 
 /* ---------- The sardines scatter, then regroup ---------- */
@@ -34,6 +104,7 @@ const SARDINES = [[8, 9, 32, 28], [46, 2, 32, 28], [26, 36, 32, 27], [64, 32, 32
 function scatter(thing) {
   if (darting.has(thing)) return;
   darting.add(thing);
+  thing.classList.remove("near");
   const image = thing.querySelector("img");
   const pieces = SARDINES.map(([left, top, width, height], i) => {
     const piece = image.cloneNode();

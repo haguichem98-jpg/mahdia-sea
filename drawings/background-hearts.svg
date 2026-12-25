@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="180" height="60" viewBox="0 0 180 60">
+  <title>A heart, a bubble and a sparkle</title>
+  <filter id="chalk" filterUnits="userSpaceOnUse" x="0" y="0" width="180" height="60">
+    <feTurbulence type="fractalNoise" baseFrequency=".45" numOctaves="2" seed="2"/>
+    <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 0 0 0 -1.3"/>
+    <feComposite in="SourceGraphic" operator="in"/>
+  </filter>
+  <g filter="url(#chalk)" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M30 50C10 36 6 26 10 17C15 8 26 9 30 19C34 9 45 8 50 17C54 26 50 36 30 50Z" fill="#ef7f7a" stroke="#fbf3df" stroke-width="3"/>
+    <circle cx="90" cy="30" r="21" fill="#fbf3df" fill-opacity=".25" stroke="#fbf3df" stroke-width="4"/>
+    <path d="M79 24q4 -8 12 -8" fill="none" stroke="#fbf3df" stroke-width="4"/>
+    <path d="M150 6Q153 27 174 30Q153 33 150 54Q147 33 126 30Q147 27 150 6Z" fill="#ffeaa6"/>
+  </g>
+</svg>

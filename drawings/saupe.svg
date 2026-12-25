@@ -39,8 +39,13 @@
     <path d="M80 93C129 56 183 48 231 48C298 48 329 75 350 102L350 106C326 140 285 156 226 156C172 156 123 140 80 111Z"/>
     <path d="M293 66Q273 102 295 138" stroke-width="3" opacity=".75"/>
     <path d="M269 110Q247 102 233 122Q255 132 269 110Z" stroke-width="3"/>
-    <path d="M349 105q-9 9 -20 4" stroke="#2f4a5c" stroke-width="4"/>
-    <circle cx="312" cy="90" r="10" fill="#fffaf0" stroke="#fbf3df" stroke-width="2"/>
-    <circle cx="314" cy="90" r="5.5" fill="#1d3341" stroke="none"/>
+  </g>
+  <g id="face" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="308" cy="86" r="14" fill="#fffaf0" stroke="#22343d" stroke-width="2.5"/>
+    <circle cx="311" cy="88" r="7.3" fill="#22343d" stroke="none"/>
+    <circle cx="313.5" cy="85.2" r="2.3" fill="#fffaf0" stroke="none"/>
+    <circle cx="322" cy="111" r="11" fill="#e8a36a" stroke="none" opacity=".6"/>
+    <path d="M348 103Q340 113 330 108Q322 104 318 112" stroke="#22343d" stroke-width="4.5"/>
+    <path d="M344 108q8 8 4 18M338 110q-2 9 4 16" stroke="#7fae62" stroke-width="5"/>
   </g>
 </svg>

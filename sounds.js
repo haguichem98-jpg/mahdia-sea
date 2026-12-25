@@ -146,7 +146,35 @@ function makeSounds(audio, output) {
     }
   }
 
-  return { setDepth, startWaves, gulls, bloop, meow, horn };
+  // A happy cat: soft noise that beats quickly, breathing in and out.
+  function purr(start = audio.currentTime) {
+    const chest = audio.createBiquadFilter();
+    chest.type = "lowpass";
+    chest.frequency.value = 420;
+    const breath = audio.createGain();
+    curve(breath.gain, start, [[0, 0], [0.3, 0.9], [1.1, 0.8], [1.3, 0.25], [1.6, 1], [2.6, 0.9], [2.8, 0.25], [3.1, 0.9], [3.9, 0.7], [4.4, 0]]);
+    chest.connect(breath).connect(output);
+    const beat = audio.createGain();
+    beat.gain.value = 0.5;
+    beat.connect(chest);
+    const speed = audio.createOscillator();
+    speed.type = "sawtooth";
+    speed.frequency.value = 25;
+    const beatSize = audio.createGain();
+    beatSize.gain.value = 0.5;
+    speed.connect(beatSize).connect(beat.gain);
+    const noise = audio.createBufferSource();
+    noise.buffer = makeNoise(2);
+    noise.loop = true;
+    noise.connect(beat);
+    for (const source of [speed, noise]) {
+      source.start(start);
+      source.stop(start + 4.5);
+    }
+    tone("sawtooth", start, 4.4, [[0, 50], [4.4, 47]], [[0, 0], [0.3, 0.25], [4, 0.2], [4.4, 0]], beat);
+  }
+
+  return { setDepth, startWaves, gulls, bloop, meow, horn, purr };
 }
 
 /* ---------- The button and the page ---------- */
@@ -202,6 +230,11 @@ function playSoundOf(item) {
   if (item === "cat") sounds.meow();
   else if (item === "chalutier") sounds.horn();
   else if (NAMES[item].fish) sounds.bloop();
+}
+
+// Called by personalities.js when the cat is happy.
+function playPurr() {
+  if (soundOn) sounds.purr();
 }
 
 if (window.AudioContext || window.webkitAudioContext) {

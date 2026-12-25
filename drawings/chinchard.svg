@@ -40,10 +40,14 @@
     <path d="M78 80C133 54 194 48 248 48C309 48 352 67 382 86L382 90C355 113 309 124 242 124C181 124 127 113 78 92Z"/>
     <path d="M315 65Q295 86 317 110" stroke-width="3" opacity=".75"/>
     <path d="M294 92Q267 84 250 104Q276 114 294 92Z" stroke-width="3"/>
-    <path d="M381 89q-11 9 -23 4" stroke="#2f4a5c" stroke-width="4"/>
     <path d="M84 87Q170 90 214 80Q270 66 306 70" stroke-width="4"/>
     <path d="M96 81l-5 12M106 81l-5 12M116 81l-5 12M126 81l-5 12M136 81l-5 12M146 81l-5 12M156 81l-5 12M166 81l-5 12M176 81l-5 12M186 81l-5 12M196 81l-5 12" stroke-width="3.5"/>
-    <circle cx="344" cy="76" r="13" fill="#fffaf0" stroke="#fbf3df" stroke-width="2"/>
-    <circle cx="346" cy="76" r="7.15" fill="#1d3341" stroke="none"/>
+  </g>
+  <g id="face" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="342" cy="74" r="19" fill="#fffaf0" stroke="#22343d" stroke-width="2.5"/>
+    <circle cx="343" cy="74" r="6.8" fill="#22343d" stroke="none"/>
+    <circle cx="345.4" cy="71.4" r="2.2" fill="#fffaf0" stroke="none"/>
+    <ellipse cx="374" cy="94" rx="6" ry="7.5" fill="#7a3b3b" stroke="#22343d" stroke-width="3"/>
+    <path d="M332 47Q344 40 356 47" stroke="#22343d" stroke-width="4"/>
   </g>
 </svg>

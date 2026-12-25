@@ -42,7 +42,14 @@
     <path d="M82 103C130 73 183 66 231 66C288 66 324 89 348 112L348 116C324 141 284 154 226 154C172 154 125 141 82 121Z"/>
     <path d="M258 76Q238 112 260 145" stroke-width="3" opacity=".75"/>
     <path d="M350 108Q420 106 480 105" stroke-width="2.5" opacity=".7"/>
-    <circle cx="302" cy="100" r="11" fill="#fffaf0" stroke="#fbf3df" stroke-width="2"/>
-    <circle cx="304" cy="100" r="6.050000000000001" fill="#1d3341" stroke="none"/>
+  </g>
+  <g id="face" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="296" cy="98" r="15" fill="#fffaf0" stroke="#22343d" stroke-width="2.5"/>
+    <circle cx="300" cy="98" r="7.8" fill="#22343d" stroke="none"/>
+    <circle cx="302.7" cy="95.0" r="2.5" fill="#fffaf0" stroke="none"/>
+    <path transform="translate(296 98) rotate(16)" d="M-14.8 -7.3A16.5 16.5 0 0 1 14.8 -7.3Z" fill="#5d7a94" stroke="none"/>
+    <path transform="translate(296 98) rotate(16)" d="M-15.8 -7.3H15.8" stroke="#22343d" stroke-width="4"/>
+    <path d="M278 74L314 86" stroke="#2c4258" stroke-width="7"/>
+    <path d="M340 119Q326 128 312 121" stroke="#22343d" stroke-width="4.5"/>
   </g>
 </svg>

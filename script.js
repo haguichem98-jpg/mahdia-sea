@@ -59,9 +59,11 @@ function open(thing) {
   addLine("arabic", name.arabic, "ar-TN", "rtl");
   if (!name.confirmed) addLine("to-check", "à vérifier");
   if (thing === chest && !foundAll()) addLine("hint", `Trouvez les ${allFish.length} poissons pour l’ouvrir.`);
+  if (thing === cat && favourite) addLine("hint", "Il rêve d’un poisson.\nTrouvez-le dans la mer !");
   card.hidden = false;
   placeCard();
   discover(thing.dataset.item);
+  catSees(thing.dataset.item);
 }
 
 function close() {
@@ -85,7 +87,8 @@ function placeCard() {
   const left = Math.min(Math.max(middle - width / 2, gap), screenWidth - width - gap);
 
   let top = box.top - height - gap;
-  if (top < gap) top = box.bottom + gap;
+  // Below the cat when it dreams, so that the dream stays visible.
+  if (top < gap || (selected === cat && favourite)) top = box.bottom + gap;
   top = Math.min(Math.max(top, gap), screenHeight - height - gap);
 
   card.style.left = `${left + window.scrollX}px`;
@@ -199,10 +202,12 @@ counter.addEventListener("click", celebrate);
 document.getElementById("go-on").addEventListener("click", () => {
   party.hidden = true;
   stopDancing();
+  afterParty();
 });
 document.getElementById("again").addEventListener("click", () => {
   party.hidden = true;
   stopDancing();
+  afterParty();
   found = new Set();
   remember();
   showCount();

@@ -41,8 +41,12 @@
     <path d="M253 60Q233 92 255 123" stroke-width="3" opacity=".75"/>
     <path d="M233 98Q211 90 197 110Q218 120 233 98Z" stroke-width="3"/>
     <path d="M268 104Q288 112 306 106M262 116Q280 124 296 118M270 66Q284 58 294 72" stroke="#4d8fb0" stroke-width="4"/>
-    <path d="M320 96Q300 108 282 102" stroke="#2f4a5c" stroke-width="4"/>
-    <circle cx="286" cy="80" r="11" fill="#fffaf0" stroke="#fbf3df" stroke-width="2"/>
-    <circle cx="288" cy="80" r="6.050000000000001" fill="#1d3341" stroke="none"/>
+  </g>
+  <g id="face" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="284" cy="78" r="18" fill="#fffaf0" stroke="#22343d" stroke-width="2.5"/>
+    <circle cx="289" cy="76" r="9.9" fill="#22343d" stroke="none"/>
+    <circle cx="292.5" cy="72.2" r="3.2" fill="#fffaf0" stroke="none"/>
+    <path d="M318 97Q304 107 288 103" stroke="#22343d" stroke-width="4.5"/>
+    <path d="M272 52Q286 42 300 54" stroke="#22343d" stroke-width="4.5"/>
   </g>
 </svg>

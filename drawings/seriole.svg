@@ -43,8 +43,13 @@
     <path d="M84 95C144 62 212 54 272 54C353 54 393 79 420 104L420 108C390 138 339 152 265 152C198 152 138 138 84 113Z"/>
     <path d="M333 68Q313 104 335 139" stroke-width="3" opacity=".75"/>
     <path d="M306 116Q278 108 260 128Q287 138 306 116Z" stroke-width="3"/>
-    <path d="M419 107q-12 9 -25 4" stroke="#2f4a5c" stroke-width="4"/>
-    <circle cx="374" cy="90" r="10" fill="#fffaf0" stroke="#fbf3df" stroke-width="2"/>
-    <circle cx="376" cy="90" r="5.5" fill="#1d3341" stroke="none"/>
+  </g>
+  <g id="face" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="370" cy="86" r="14" fill="#fffaf0" stroke="#22343d" stroke-width="2.5"/>
+    <circle cx="374" cy="86" r="7.3" fill="#22343d" stroke="none"/>
+    <circle cx="376.5" cy="83.2" r="2.3" fill="#fffaf0" stroke="none"/>
+    <path d="M417 106Q400 122 382 112" stroke="#22343d" stroke-width="4.5"/>
+    <path d="M340 63Q364 58 388 73" stroke="#d9414a" stroke-width="8"/>
+    <path d="M356 67l24 4" stroke="#22343d" stroke-width="3"/>
   </g>
 </svg>
