@@ -270,3 +270,33 @@
   .sign:has(.wanted) .feedback { font-size: .82rem; line-height: 1.3; min-height: 1.1rem; }
   .fisherman { top: 12px; width: 105px; }
 }
+
+/* ---------- Game 3: Nourrir les poissons ---------- */
+
+.feeding {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-top: 6px;
+  overflow: hidden;
+  outline: none;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.feeding:focus-visible { outline: 3px dashed #fbf3df80; outline-offset: -5px; }
+.crumb {
+  position: absolute;
+  z-index: 1;
+  left: -7px;
+  top: -6px;
+  width: 14px;
+  height: 12px;
+  background: #f0c987;
+  border: 2px solid #fff3d6;
+  border-radius: 45% 60% 40% 65% / 60% 45% 65% 40%;
+  pointer-events: none;
+}
+.thanks { animation: puff 1.8s ease-out both; }

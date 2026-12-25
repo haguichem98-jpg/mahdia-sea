@@ -79,7 +79,9 @@
     if (catching) return;
     const box = sea.getBoundingClientRect();
     aimX = event.clientX - box.left;
-    aimY = event.clientY - box.top - (event.pointerType === "mouse" ? 0 : FINGER);
+    aimY = event.clientY - box.top;
+    // Near the bottom the hook comes down to the finger, so it can reach the lowest fish.
+    if (event.pointerType !== "mouse") aimY -= FINGER * Math.min(Math.max((height - aimY) / (FINGER * 2), 0), 1);
     lastMove = performance.now();
   }
 
