@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 400 195" width="400" height="195">
+  <title>Leaping mullet</title>
+  <defs>
+    <!-- Chalk effect: "fill" = coloured areas, "line" = grainy outlines -->
+    <filter id="fill" filterUnits="userSpaceOnUse" x="0" y="0" width="400" height="195" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="6" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".09 0.55" numOctaves="3" seed="8"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .88  2.6 0 0 0 -1.15"/>
+      <feComposite in2="shape" operator="in" result="dust"/>
+      <feMerge><feMergeNode in="shape"/><feMergeNode in="dust"/></feMerge>
+    </filter>
+    <filter id="line" filterUnits="userSpaceOnUse" x="0" y="0" width="400" height="195" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="6" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="2"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 0 0 0 -1.5"/>
+      <feComposite in="shape" operator="in"/>
+    </filter>
+  </defs>
+  <g filter="url(#fill)">
+    <clipPath id="body"><path d="M66 128C100 78 170 40 250 40C320 40 364 66 382 100C362 118 320 118 280 112C200 104 130 116 74 144Z"/></clipPath>
+    <path d="M70 134Q40 118 14 122Q34 144 30 184Q52 172 78 140" fill="#6f8a96"/>
+    <path d="M262 40L236 10L214 44" fill="#6f8a96"/>
+    <path d="M158 62L128 40L128 78" fill="#6f8a96"/>
+    <path d="M160 114L142 142L190 108" fill="#6f8a96"/>
+    <path d="M262 110L240 136L290 113" fill="#6f8a96"/>
+    <path d="M66 128C100 78 170 40 250 40C320 40 364 66 382 100C362 118 320 118 280 112C200 104 130 116 74 144Z" fill="#9db4bb"/>
+    <g clip-path="url(#body)">
+    <path d="M70 142C130 100 210 84 390 104V160H60Z" fill="#e8ece2"/>
+    <path d="M92 112C150 70 220 54 306 58M96 120C160 80 230 66 304 70M110 122C170 92 230 80 300 82" fill="none" stroke="#4a6674" stroke-width="4" stroke-linecap="round" opacity=".75"/>
+    </g>
+  </g>
+  <g filter="url(#line)" fill="none" stroke="#fbf3df" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M70 134Q40 118 14 122Q34 144 30 184Q52 172 78 140"/>
+    <path d="M262 40L236 10L214 44"/>
+    <path d="M158 62L128 40L128 78"/>
+    <path d="M160 114L142 142L190 108"/>
+    <path d="M262 110L240 136L290 113"/>
+    <path d="M66 128C100 78 170 40 250 40C320 40 364 66 382 100C362 118 320 118 280 112C200 104 130 116 74 144Z"/>
+    <path d="M318 54C304 72 304 96 318 114" stroke-width="3" opacity=".75"/>
+    <path d="M296 88C274 80 258 86 246 98C268 106 284 102 296 88Z" stroke-width="3" opacity=".75"/>
+    <path d="M326 78h.1M332 92h.1M320 90h.1" stroke="#f3bf3f" stroke-width="10"/>
+    <path d="M379 101q-12 5 -20 0" stroke="#2f4a5c" stroke-width="4"/>
+    <circle cx="352" cy="82" r="9" fill="#fffaf0" stroke="#fbf3df" stroke-width="2"/>
+    <circle cx="354" cy="82" r="4.95" fill="#1d3341" stroke="none"/>
+  </g>
+</svg>
