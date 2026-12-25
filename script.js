@@ -43,9 +43,10 @@ function open(thing) {
   const name = NAMES[thing.dataset.item];
   addLine("french", name.french, "fr");
   addLine("arabic", name.arabic, "ar-TN", "rtl");
-  if (!name.confirmed) addLine("to-check", "to check");
+  if (!name.confirmed) addLine("to-check", "à vérifier");
   card.hidden = false;
   placeCard();
+  discover(thing.dataset.item);
 }
 
 function close() {
@@ -112,3 +113,106 @@ document.addEventListener("keydown", (event) => {
   if (event.key === "Escape") close();
 });
 window.addEventListener("resize", close);
+
+/* ---------- Discovery counter ---------- */
+
+const allFish = Object.keys(NAMES).filter((item) => NAMES[item].fish);
+const counter = document.getElementById("counter");
+const party = document.getElementById("party");
+const MEMORY = "mahdia-sea-fish";
+let found = new Set(remembered());
+
+// What this device remembers. Some private windows refuse to remember: that is fine.
+function remembered() {
+  try {
+    return JSON.parse(localStorage.getItem(MEMORY) || "[]").filter((item) => allFish.includes(item));
+  } catch {
+    return [];
+  }
+}
+function remember() {
+  try {
+    localStorage.setItem(MEMORY, JSON.stringify([...found]));
+  } catch { /* the counter still works until the page is closed */ }
+}
+
+function discover(item) {
+  if (!allFish.includes(item) || found.has(item)) return;
+  found.add(item);
+  remember();
+  showCount();
+  counter.classList.remove("plus");
+  void counter.offsetWidth;  // lets the little "pop" play again
+  counter.classList.add("plus");
+  if (found.size === allFish.length) celebrate();
+}
+
+function showCount() {
+  document.getElementById("count").textContent = `${found.size} / ${allFish.length}`;
+  const complete = found.size === allFish.length;
+  counter.classList.toggle("complete", complete);
+  counter.disabled = !complete;  // at the end it opens the message again
+  showInvitation(found.size === 0);
+}
+
+function celebrate() {
+  // Away from the open card, so both can be read.
+  const box = card.getBoundingClientRect();
+  party.classList.toggle("high", !card.hidden && box.top + box.height / 2 > window.innerHeight / 2);
+  party.classList.toggle("on-left", !card.hidden && box.left + box.width / 2 > window.innerWidth / 2);
+  party.hidden = false;
+  if (lessMotion.matches) return;
+  for (let i = 0; i < 22; i++) {
+    const bubble = document.createElement("div");
+    const size = 14 + Math.random() * 42;
+    bubble.className = "party-bubble";
+    bubble.style.cssText = `left: ${Math.random() * 94}vw; width: ${size}px; height: ${size}px;
+      animation-duration: ${4 + Math.random() * 3}s; animation-delay: ${Math.random() * 2}s`;
+    bubble.addEventListener("animationend", () => bubble.remove());
+    document.body.append(bubble);
+  }
+}
+
+counter.addEventListener("click", celebrate);
+document.getElementById("go-on").addEventListener("click", () => {
+  party.hidden = true;
+});
+document.getElementById("again").addEventListener("click", () => {
+  party.hidden = true;
+  found = new Set();
+  remember();
+  showCount();
+  goToSurface();
+});
+
+/* ---------- "Touche-moi !" on the first fish ---------- */
+
+function showInvitation(visible) {
+  const first = document.querySelector(".dive .thing");
+  first.classList.toggle("invite", visible);
+  first.querySelector(".invite-bubble")?.remove();
+  if (!visible) return;
+  const bubble = document.createElement("span");
+  bubble.className = "invite-bubble";
+  bubble.textContent = "Touche-moi !";
+  first.append(bubble);
+}
+
+/* ---------- Back to the surface ---------- */
+
+const surface = document.getElementById("surface");
+
+function goToSurface() {
+  close();
+  document.querySelector("h1").focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: lessMotion.matches ? "auto" : "smooth" });
+}
+function showSurfaceButton() {
+  surface.hidden = window.scrollY < window.innerHeight * 1.6;
+}
+surface.addEventListener("click", goToSurface);
+window.addEventListener("scroll", showSurfaceButton, { passive: true });
+
+document.getElementById("total").textContent = allFish.length;
+showCount();
+showSurfaceButton();

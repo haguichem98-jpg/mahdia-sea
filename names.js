@@ -3,7 +3,7 @@
 
   To correct a name: change the text between the quotes.
   To confirm an Arabic name: change  confirmed: false  to  confirmed: true
-  and the "to check" label disappears from its card.
+  and the "à vérifier" label disappears from its card.
 */
 const NAMES = {
   sun:       { french: "Le soleil",            arabic: "الشمس",         confirmed: true },
@@ -15,14 +15,35 @@ const NAMES = {
   nets:      { french: "Les filets de pêche",  arabic: "شبك",          confirmed: true },
   cat:       { french: "Le chat errant",       arabic: "قطوس",          confirmed: true },
 
-  // The dive, from shallow to deep
-  daurade:    { french: "La daurade royale",  arabic: "وراطة",         confirmed: true },
-  mulet:      { french: "Le mulet",           arabic: "بوري",          confirmed: true },
-  sardine:    { french: "La sardine",         arabic: "سردينة",        confirmed: true },
-  loup:       { french: "Le loup de mer",     arabic: "قاروص",         confirmed: true },
-  rouget:     { french: "Le rouget",          arabic: "تريلية",        confirmed: true },
+  // The fish, from shallow to deep.
+  // "fish: true" means that it counts in the discovery counter.
+  sardine:         { french: "Sardine",                 arabic: "سردينة",        confirmed: true, fish: true },
+  maquereau:       { french: "Maquereau",               arabic: "بوڨة",          confirmed: true, fish: true },
+  chinchard:       { french: "Chinchard",               arabic: "شورو",          confirmed: true, fish: true },
+  serre:           { french: "Serre",                   arabic: "قرّاض",         confirmed: true, fish: true },
+  "mulet-jaune":   { french: "Mulet jaune",             arabic: "ميلة",          confirmed: true, fish: true },
+  "mulet-sauteur": { french: "Mulet sauteur",           arabic: "كرشو",          confirmed: true, fish: true },
+  mulet:           { french: "Mulet à grosses lèvres",  arabic: "بوري",          confirmed: true, fish: true },
+  loup:            { french: "Loup",                    arabic: "قاروص",         confirmed: true, fish: true },
+  saupe:           { french: "Saupe",                   arabic: "شلبة",          confirmed: true, fish: true },
+  sar:             { french: "Sar",                     arabic: "سرڨي",          confirmed: true, fish: true },
+  daurade:         { french: "Daurade",                 arabic: "ورقة / وراطة",  confirmed: true, fish: true },
+  marbre:          { french: "Marbré",                  arabic: "منكوس",         confirmed: true, fish: true },
+  pataclet:        { french: "Pataclet",                arabic: "سبارس",         confirmed: true, fish: true },
+  rouget:          { french: "Rouget",                  arabic: "تريلية",        confirmed: true, fish: true },
+  serran:          { french: "Serran",                  arabic: "بورقاش",        confirmed: true, fish: true },
+  pageot:          { french: "Pageot",                  arabic: "مرجان",         confirmed: true, fish: true },
+  pagre:           { french: "Pagre",                   arabic: "جغالي",         confirmed: true, fish: true },
+  seriole:         { french: "Sériole",                 arabic: "بشيليموني",     confirmed: true, fish: true },
+  denti:           { french: "Denti",                   arabic: "دنديك",         confirmed: true, fish: true },
+  merou:           { french: "Mérou",                   arabic: "مناني",         confirmed: true, fish: true },
+  merlan:          { french: "Merlan",                  arabic: "نازلي",         confirmed: true, fish: true },
+  requin:          { french: "Requin",                  arabic: "كلب البحر",     confirmed: true, fish: true },
+  espadon:         { french: "Espadon",                 arabic: "بوسيف",         confirmed: true, fish: true },
+  sole:            { french: "Sole",                    arabic: "مداس",          confirmed: true, fish: true },
+
+  // Other sea life
   hippocampe: { french: "L'hippocampe",       arabic: "حصان البحر",    confirmed: true },
-  merou:      { french: "Le mérou",           arabic: "مناني",         confirmed: true },
   poulpe:     { french: "Le poulpe",          arabic: "قرنيط",         confirmed: true },
 
   // The sea floor

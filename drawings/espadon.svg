@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 525 215" width="525" height="215">
+  <title>Swordfish</title>
+  <defs>
+    <!-- Chalk effect: "fill" = coloured areas, "line" = grainy outlines -->
+    <filter id="fill" filterUnits="userSpaceOnUse" x="0" y="0" width="525" height="215" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="6" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".09 0.55" numOctaves="3" seed="8"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .88  2.6 0 0 0 -1.15"/>
+      <feComposite in2="shape" operator="in" result="dust"/>
+      <feMerge><feMergeNode in="shape"/><feMergeNode in="dust"/></feMerge>
+    </filter>
+    <filter id="line" filterUnits="userSpaceOnUse" x="0" y="0" width="525" height="215" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="6" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="2"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 0 0 0 -1.5"/>
+      <feComposite in="shape" operator="in"/>
+    </filter>
+  </defs>
+  <g filter="url(#fill)">
+    <clipPath id="body"><path d="M82 103C130 73 183 66 231 66C288 66 324 89 348 112L348 116C324 141 284 154 226 154C172 154 125 141 82 121Z"/></clipPath>
+    <path d="M88 104Q48 82 26 26Q30 84 56 112Q30 140 26 198Q48 142 88 120" fill="#4f6b86"/>
+    <path d="M338 98C380 96 440 98 506 104C440 112 390 116 340 118" fill="#6d87a0"/>
+    <path d="M300 72Q276 40 262 12Q252 46 238 68" fill="#4f6b86"/>
+    <path d="M117 87Q115 74 112 69Q105 85 97 89L98 96" fill="#4f6b86"/>
+    <path d="M178 149Q174 174 167 185Q152 153 133 148L135 139" fill="#4f6b86"/>
+    <path d="M282 144Q262 166 236 180Q246 160 252 150" fill="#4f6b86"/>
+    <path d="M82 103C130 73 183 66 231 66C288 66 324 89 348 112L348 116C324 141 284 154 226 154C172 154 125 141 82 121Z" fill="#7f98ad"/>
+    <g clip-path="url(#body)">
+    <path d="M82 109Q215 103 353 108V46H82Z" fill="#46627f"/>
+    <path d="M82 117Q215 133 353 116V174H82Z" fill="#e3e8e6"/>
+    </g>
+  </g>
+  <g filter="url(#line)" fill="none" stroke="#fbf3df" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M88 104Q48 82 26 26Q30 84 56 112Q30 140 26 198Q48 142 88 120"/>
+    <path d="M338 98C380 96 440 98 506 104C440 112 390 116 340 118"/>
+    <path d="M300 72Q276 40 262 12Q252 46 238 68"/>
+    <path d="M117 87Q115 74 112 69Q105 85 97 89L98 96"/>
+    <path d="M178 149Q174 174 167 185Q152 153 133 148L135 139"/>
+    <path d="M282 144Q262 166 236 180Q246 160 252 150"/>
+    <path d="M82 103C130 73 183 66 231 66C288 66 324 89 348 112L348 116C324 141 284 154 226 154C172 154 125 141 82 121Z"/>
+    <path d="M258 76Q238 112 260 145" stroke-width="3" opacity=".75"/>
+    <path d="M350 108Q420 106 480 105" stroke-width="2.5" opacity=".7"/>
+    <circle cx="302" cy="100" r="11" fill="#fffaf0" stroke="#fbf3df" stroke-width="2"/>
+    <circle cx="304" cy="100" r="6.050000000000001" fill="#1d3341" stroke="none"/>
+  </g>
+</svg>

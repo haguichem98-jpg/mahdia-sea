@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 415 165" width="415" height="165">
+  <title>Mackerel</title>
+  <defs>
+    <!-- Chalk effect: "fill" = coloured areas, "line" = grainy outlines -->
+    <filter id="fill" filterUnits="userSpaceOnUse" x="0" y="0" width="415" height="165" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="6" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".09 0.55" numOctaves="3" seed="8"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .88  2.6 0 0 0 -1.15"/>
+      <feComposite in2="shape" operator="in" result="dust"/>
+      <feMerge><feMergeNode in="shape"/><feMergeNode in="dust"/></feMerge>
+    </filter>
+    <filter id="line" filterUnits="userSpaceOnUse" x="0" y="0" width="415" height="165" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="6" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="2"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 0 0 0 -1.5"/>
+      <feComposite in="shape" operator="in"/>
+    </filter>
+  </defs>
+  <g filter="url(#fill)">
+    <clipPath id="body"><path d="M76 78C133 50 196 44 253 44C316 44 360 64 392 84L392 88C364 109 316 120 247 120C183 120 127 109 76 90Z"/></clipPath>
+    <path d="M82 77Q54 63 20 32Q54 68 58 84Q54 100 20 136Q54 105 82 91" fill="#5f93a0"/>
+    <path d="M310 52L294 28L291 35L279 22L276 31L264 22L261 30L249 26L250 46" fill="#5f93a0"/>
+    <path d="M209 47Q204 31 196 25Q178 40 155 44L158 54" fill="#5f93a0"/>
+    <path d="M202 116Q198 132 191 138Q174 123 152 120L155 110" fill="#5f93a0"/>
+    <path d="M98 68.160248l-12 -10l-2 9M116 61.97672800000001l-12 -10l-2 9M134 56.89240799999999l-12 -10l-2 9" fill="#5f93a0"/>
+    <path d="M98 97.56349440000001l-12 10l-2 -9M116 103.2302976l-12 10l-2 -9M134 107.7405528l-12 10l-2 -9" fill="#5f93a0"/>
+    <path d="M76 78C133 50 196 44 253 44C316 44 360 64 392 84L392 88C364 109 316 120 247 120C183 120 127 109 76 90Z" fill="#a9cfc9"/>
+    <g clip-path="url(#body)">
+    <path d="M76 81Q234 80 397 80V24H76Z" fill="#3f8a93"/>
+    <path d="M76 89Q234 95 397 88V140H76Z" fill="#eef0e4"/>
+    <path d="M112 38q10 12 0 22t4 18M131 38q10 12 0 22t4 18M150 38q10 12 0 22t4 18M169 38q10 12 0 22t4 18M188 38q10 12 0 22t4 18M207 38q10 12 0 22t4 18M226 38q10 12 0 22t4 18M245 38q10 12 0 22t4 18M264 38q10 12 0 22t4 18M283 38q10 12 0 22t4 18M302 38q10 12 0 22t4 18M321 38q10 12 0 22t4 18" fill="none" stroke="#1f4a5c" stroke-width="6" stroke-linecap="round" opacity=".9"/>
+    </g>
+    <path d="M297 88Q277 80 263 100Q284 110 297 88Z" fill="#5f93a0"/>
+  </g>
+  <g filter="url(#line)" fill="none" stroke="#fbf3df" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M82 77Q54 63 20 32Q54 68 58 84Q54 100 20 136Q54 105 82 91"/>
+    <path d="M310 52L294 28L291 35L279 22L276 31L264 22L261 30L249 26L250 46"/>
+    <path d="M209 47Q204 31 196 25Q178 40 155 44L158 54"/>
+    <path d="M202 116Q198 132 191 138Q174 123 152 120L155 110"/>
+    <path d="M98 68.160248l-12 -10l-2 9M116 61.97672800000001l-12 -10l-2 9M134 56.89240799999999l-12 -10l-2 9"/>
+    <path d="M98 97.56349440000001l-12 10l-2 -9M116 103.2302976l-12 10l-2 -9M134 107.7405528l-12 10l-2 -9"/>
+    <path d="M76 78C133 50 196 44 253 44C316 44 360 64 392 84L392 88C364 109 316 120 247 120C183 120 127 109 76 90Z"/>
+    <path d="M322 61Q302 84 324 106" stroke-width="3" opacity=".75"/>
+    <path d="M297 88Q277 80 263 100Q284 110 297 88Z" stroke-width="3"/>
+    <path d="M391 87q-11 9 -24 4" stroke="#2f4a5c" stroke-width="4"/>
+    <circle cx="350" cy="73" r="10" fill="#fffaf0" stroke="#fbf3df" stroke-width="2"/>
+    <circle cx="352" cy="73" r="5.5" fill="#1d3341" stroke="none"/>
+  </g>
+</svg>

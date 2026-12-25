@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 380 190" width="380" height="190">
+  <title>Striped sea bream</title>
+  <defs>
+    <!-- Chalk effect: "fill" = coloured areas, "line" = grainy outlines -->
+    <filter id="fill" filterUnits="userSpaceOnUse" x="0" y="0" width="380" height="190" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="6" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".09 0.55" numOctaves="3" seed="8"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .88  2.6 0 0 0 -1.15"/>
+      <feComposite in2="shape" operator="in" result="dust"/>
+      <feMerge><feMergeNode in="shape"/><feMergeNode in="dust"/></feMerge>
+    </filter>
+    <filter id="line" filterUnits="userSpaceOnUse" x="0" y="0" width="380" height="190" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="6" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="2"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 0 0 0 -1.5"/>
+      <feComposite in="shape" operator="in"/>
+    </filter>
+  </defs>
+  <g filter="url(#fill)">
+    <clipPath id="body"><path d="M80 91C130 52 185 44 235 44C290 44 328 72 356 100L356 104C331 132 290 146 229 146C174 146 124 132 80 109Z"/></clipPath>
+    <path d="M86 93Q58 80 24 50Q49 85 55 100Q49 115 24 150Q58 120 86 107" fill="#9aa9a9"/>
+    <path d="M284 54L270 35L265 38L253 26L248 32L237 22L232 30L220 22L215 31L204 24L198 33L187 26L182 35L171 30L165 38L154 34L149 43L137 40L135 62" fill="#9aa9a9"/>
+    <path d="M190 142Q185 159 177 166Q157 149 132 143L135 130" fill="#9aa9a9"/>
+    <path d="M251 143Q248 162 244 169Q235 153 222 153L224 144" fill="#9aa9a9"/>
+    <path d="M80 91C130 52 185 44 235 44C290 44 328 72 356 100L356 104C331 132 290 146 229 146C174 146 124 132 80 109Z" fill="#d8ddd6"/>
+    <g clip-path="url(#body)">
+    <path d="M80 105Q218 137 361 104V166H80Z" fill="#f4f2e8"/>
+    <path d="M108 30Q116 90 108 160M146 30Q154 90 146 160M184 30Q192 90 184 160M222 30Q230 90 222 160M260 30Q268 90 260 160" fill="none" stroke="#3d4f58" stroke-width="11" stroke-linecap="round" opacity=".85"/>
+    <path d="M127 30Q135 90 127 160M165 30Q173 90 165 160M203 30Q211 90 203 160M241 30Q249 90 241 160M279 30Q287 90 279 160" fill="none" stroke="#3d4f58" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    </g>
+    <path d="M268 108Q245 100 230 120Q252 130 268 108Z" fill="#9aa9a9"/>
+  </g>
+  <g filter="url(#line)" fill="none" stroke="#fbf3df" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M86 93Q58 80 24 50Q49 85 55 100Q49 115 24 150Q58 120 86 107"/>
+    <path d="M284 54L270 35L265 38L253 26L248 32L237 22L232 30L220 22L215 31L204 24L198 33L187 26L182 35L171 30L165 38L154 34L149 43L137 40L135 62"/>
+    <path d="M190 142Q185 159 177 166Q157 149 132 143L135 130"/>
+    <path d="M251 143Q248 162 244 169Q235 153 222 153L224 144"/>
+    <path d="M80 91C130 52 185 44 235 44C290 44 328 72 356 100L356 104C331 132 290 146 229 146C174 146 124 132 80 109Z"/>
+    <path d="M295 65Q275 100 297 131" stroke-width="3" opacity=".75"/>
+    <path d="M268 108Q245 100 230 120Q252 130 268 108Z" stroke-width="3"/>
+    <path d="M355 103q-10 9 -21 4" stroke="#2f4a5c" stroke-width="4"/>
+    <circle cx="306" cy="82" r="10" fill="#fffaf0" stroke="#fbf3df" stroke-width="2"/>
+    <circle cx="308" cy="82" r="5.5" fill="#1d3341" stroke="none"/>
+  </g>
+</svg>
