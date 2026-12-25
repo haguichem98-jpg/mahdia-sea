@@ -133,6 +133,17 @@ header p {
 .cat  { --w: 118;  --x: 330; --y: 44; }
 .nets { --w: 185;  --x: 470; --y: 46; }
 
+/* Only the houses and the quay react, not the empty sky above the roofs,
+   so that Borj el Kebir can be reached behind them. */
+.port { pointer-events: none; }
+.port::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: auto;
+  clip-path: polygon(0 57%, 14% 57%, 14% 25%, 27.5% 25%, 27.5% 34%, 36.3% 34%, 36.3% 5%, 100% 5%, 100% 100%, 0 100%);
+}
+
 /* Boats: --down is how far below the horizon they float. */
 .floats {
   top: calc(50% + var(--down) * var(--u));
