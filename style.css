@@ -18,6 +18,8 @@
   --u: min(100svh / 1300, 100vw / 700);
   --coast-left: 2vw;
   /* The dive */
+  --dive-1: #1a506b;
+  --dive-2: #123c57;
   --deep: #0c2a40;
   --fish: min(62vw, 400px);      /* usual width of a fish */
   --ground: min(64vw, 400px);    /* the same, for things on the sea floor */
@@ -81,6 +83,7 @@ header {
 }
 h1 {
   margin: 0;
+  text-shadow: 0 2px 0 #23404f8c, 0 0 14px #23404f73;
   font-size: clamp(1.9rem, 1.1rem + 3.4vmin, 3.6rem);
   font-weight: 800;
   line-height: 1.05;
@@ -92,6 +95,54 @@ header p {
   font-weight: 600;
   line-height: 1.35;
   color: var(--ink);
+}
+
+/* ---------- Sunset and night (sky.js chooses) ---------- */
+
+[data-sky="coucher"] {
+  --sea-top: #6d7f97;
+  --sea-low: #235a75;
+}
+[data-sky="coucher"] .sky { background: linear-gradient(#46568a, #57608f 42%, #c27f87 70%, #f2ad72); }
+[data-sky="coucher"] .sea { background: linear-gradient(#b98a86, var(--sea-top) 14%, #3c6d88 50%, var(--sea-low)); }
+
+[data-sky="nuit"] {
+  --sea-top: #1d4560;
+  --sea-low: #143d57;
+  --dive-1: #12384f;
+  --dive-2: #0f3047;
+}
+[data-sky="nuit"] .sky { background: linear-gradient(#101f3b, #1b3357 60%, #2f5073); }
+
+[data-sky="coucher"] .sky::after { opacity: .26; }
+[data-sky="nuit"] .sky::after { opacity: .12; }
+[data-sky="nuit"] .sea::after { opacity: .16; }
+[data-sky="coucher"] header p, [data-sky="nuit"] header p { color: var(--chalk); }
+
+/* The drawings of the port are a little darker, the cat less so. */
+[data-sky="coucher"] .surface .thing:not(.sun) .drawing { filter: brightness(.92) sepia(.14); }
+[data-sky="nuit"] .surface .thing .drawing { filter: brightness(.66) saturate(.85); }
+[data-sky="nuit"] .surface .cat .drawing { filter: brightness(.86); }
+[data-sky="nuit"] .waves { filter: brightness(.8); }
+
+[data-sky="nuit"] .sun { display: none; }
+[data-sky="nuit"] .moon { display: block; }
+[data-sky="nuit"] .sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("drawings/background-stars.svg");
+  /* no stars behind the title and the text */
+  -webkit-mask-image: radial-gradient(25rem 14rem at 0 0, #0000 90%, #000);
+  mask-image: radial-gradient(25rem 14rem at 0 0, #0000 90%, #000);
+  animation: twinkle 5s ease-in-out infinite alternate;
+}
+
+/* At sunset the sun goes down: behind the fort on a phone, into the sea on a computer. */
+[data-sky="coucher"] .sun { top: calc(50% - 470 * var(--u)); }
+[data-sky="coucher"] .sun img { filter: hue-rotate(-16deg) saturate(1.25); }
+@media (min-aspect-ratio: 1/1) {
+  [data-sky="coucher"] .sun { left: 5vw; top: calc(50% - 158 * var(--u)); }
 }
 
 /* ---------- Things you can point at ---------- */
@@ -106,7 +157,7 @@ header p {
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
-.thing img {
+.thing .drawing {
   display: block;
   width: 100%;
   height: auto;
@@ -122,6 +173,13 @@ header p {
 
 .sun { --w: 190; right: 3vw; top: 2svh; }
 .sun img { transform-origin: center; }
+.moon {
+  display: none;
+  position: absolute;
+  width: calc(170 * var(--u));
+  right: 5vw;
+  top: 2.5svh;
+}
 
 /* The coast: its corner is the left end of the quay, at the horizon.
    --x goes right and --y goes up, in drawing units. */
@@ -170,7 +228,7 @@ header p {
   }
   header { width: min(21vw, 21rem); }
   h1 { white-space: nowrap; font-size: clamp(1.2rem, 3.4vw, 3.6rem); }
-  .sun { left: 26vw; right: auto; top: 4svh; }
+  .sun, .moon { left: 26vw; right: auto; top: 4svh; }
   .boat-far  { --w: 150; --down: -75; left: 21vw; right: auto; }
   .boat-big  { --w: 380; --down: 5; left: 5vw; }
   .boat-near { --w: 310; --down: 185; left: 47vw; right: auto; }
@@ -189,7 +247,7 @@ header p {
 }
 .dive {
   padding: 90px 0 40px;
-  background: linear-gradient(var(--sea-low), #1a506b 35%, #123c57 70%, var(--deep));
+  background: linear-gradient(var(--sea-low), var(--dive-1) 35%, var(--dive-2) 70%, var(--deep));
 }
 
 /* Phone: one fish under the other. */
@@ -408,7 +466,7 @@ h1:focus { outline: none; }
   position: fixed;
   z-index: 9;
   left: 50%;
-  bottom: calc(76px + env(safe-area-inset-bottom));
+  bottom: calc(118px + env(safe-area-inset-bottom));
   translate: -50% 0;
   width: min(22rem, calc(100vw - 24px));
   padding: 1rem 1.2rem 1.2rem;
@@ -420,6 +478,7 @@ h1:focus { outline: none; }
   border: 3px solid var(--ink);
   border-radius: 28px 18px 30px 16px / 18px 28px 16px 30px;
 }
+@media (min-width: 640px) { #party { bottom: 76px; } }
 #party.high { top: calc(16px + env(safe-area-inset-top)); bottom: auto; }
 /* A phone held sideways: beside the card instead of above or below it. */
 @media (min-aspect-ratio: 1/1) and (max-height: 500px) {
@@ -431,19 +490,44 @@ h1:focus { outline: none; }
 #party .choices { display: flex; justify-content: center; gap: .7rem; margin-top: .8rem; }
 #party #again { color: var(--ink); background: none; border-color: var(--ink); }
 
-.party-bubble {
+/* Confetti and dancing fish (animations.js) */
+.show {
   position: fixed;
+  inset: 0;
   z-index: 7;
-  bottom: -70px;
-  border: 4px solid var(--chalk);
-  border-radius: 50%;
+  overflow: hidden;
   pointer-events: none;
-  animation: party-rise linear both;
 }
+.confetti {
+  position: absolute;
+  top: -40px;
+  width: 26px;
+  height: 26px;
+  background: url("drawings/background-confetti.svg") calc(var(--shape) * -26px) 0 / 156px 26px;
+  animation: confetti linear both;
+}
+.parade {
+  position: absolute;
+  top: 40%;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  animation: parade 8.4s linear .4s both;
+}
+.parade img { width: clamp(84px, 13vw, 170px); height: auto; animation: dance .8s ease-in-out infinite alternate; }
 
 /* ---------- Movement ---------- */
 
-.thing.selected img { animation: wiggle .5s ease-in-out 3; }
+.thing.selected .drawing { animation: wiggle .5s ease-in-out 3; }
+.dancing .place .drawing, .dancing .sole .drawing { animation: dance .8s ease-in-out infinite alternate; }
+.piece {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  animation: none !important;
+}
 .rock-big, .rock-small { --wiggle: .8deg; }
 
 @keyframes bob {
@@ -468,10 +552,12 @@ h1:focus { outline: none; }
 }
 @keyframes glow { from { opacity: .35; } to { opacity: 1; } }
 @keyframes pop { 40% { transform: scale(1.14) rotate(-2deg); } }
-@keyframes party-rise {
-  from { transform: translate(0, 0); opacity: .9; }
-  50%  { transform: translate(24px, -60vh); }
-  to   { transform: translate(-10px, -118vh); opacity: 0; }
+@keyframes twinkle { from { opacity: .55; } to { opacity: 1; } }
+@keyframes confetti { to { transform: translate(var(--drift), 112vh) rotate(var(--turn)); } }
+@keyframes parade { from { transform: translateX(-105%); } to { transform: translateX(105vw); } }
+@keyframes dance {
+  from { transform: translateY(9px) rotate(-9deg); }
+  to   { transform: translateY(-13px) rotate(9deg); }
 }
 @keyframes sway {
   from { transform: rotate(-2.5deg); }

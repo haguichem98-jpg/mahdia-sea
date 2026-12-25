@@ -16,12 +16,20 @@ Each thing is one SVG file in the `drawings` folder. For example, the cat is `dr
 Upload an SVG with the same file name (**Add file → Upload files**, inside the `drawings` folder) to replace it.
 
 - Keep the background transparent and about the same proportions.
-- Your drawing will bob or wiggle as a whole. The cat's tail flicks because `cat.svg` contains its own small animation for the part called `tail`.
+- Your drawing will bob or wiggle as a whole. The cat's tail flicks because `cat.svg` contains its own small animation for the part called `tail`. Its eyes follow the pointer if the drawing has a part called `pupils`.
 
 ## The counter
 
 The counter at the bottom of the screen counts the names marked `fish: true` in `names.js`.
 It remembers the fish already found on the visitor's own device. Nothing is sent anywhere.
+
+## Previews
+
+Add one of these to the end of the site address:
+
+- `?ciel=jour`, `?ciel=coucher` or `?ciel=nuit` to see the day, sunset or night sky
+- `?fete` to see the 24 / 24 celebration, without changing the saved progress
+- Both together: `?ciel=nuit&fete`
 
 ## Files
 
@@ -31,6 +39,8 @@ It remembers the fish already found on the visitor's own device. Nothing is sent
 | `names.js` | All the names |
 | `style.css` | Colours, positions and movement |
 | `script.js` | The cards, the counter and the buttons |
+| `sky.js` | Day, sunset and night |
+| `animations.js` | Darting fish, the cat's eyes and the celebration |
 | `sounds.js` | The sounds, all made in code |
 | `drawings/` | One file per thing, and the backgrounds |
 | `fonts/` | Playpen Sans Arabic, under the SIL Open Font License (`fonts/OFL.txt`). The Tunisian letter ڨ was added to it, made from its own shapes |
