@@ -27,6 +27,6 @@ const NAMES = {
 
   // The sea floor
   algue:      { french: "L'algue",            arabic: "حشيش البحر",    confirmed: false },
-  rocher:     { french: "Le rocher",          arabic: "صخرة",          confirmed: false },
+  rocher:     { french: "Le rocher",          arabic: "حجرة",          confirmed: true },
   etoile:     { french: "L'étoile de mer",    arabic: "نجمة البحر",    confirmed: false },
 };
