@@ -6,12 +6,12 @@
   and the "to check" label disappears from its card.
 */
 const NAMES = {
-  sun:       { french: "Le soleil",            arabic: "الشمس",         confirmed: false },
-  flag:      { french: "Le drapeau tunisien",  arabic: "علم تونس",      confirmed: false },
-  borj:      { french: "Borj el Kebir",        arabic: "البرج الكبير",  confirmed: false },
+  sun:       { french: "Le soleil",            arabic: "الشمس",         confirmed: true },
+  flag:      { french: "Le drapeau tunisien",  arabic: "علم تونس",      confirmed: true },
+  borj:      { french: "Borj el Kebir",        arabic: "البرج الكبير",  confirmed: true },
   port:      { french: "Le port de Mahdia",    arabic: "البرط",  confirmed: true },
-  barque:    { french: "La barque de pêche",   arabic: "فلوكة",         confirmed: false },
+  barque:    { french: "La barque de pêche",   arabic: "فلوكة",         confirmed: true },
   chalutier: { french: "Le chalutier",         arabic: "فلوكة",        confirmed: true },
   nets:      { french: "Les filets de pêche",  arabic: "شبك",          confirmed: true },
-  cat:       { french: "Le chat errant",       arabic: "قطوس",          confirmed: false },
+  cat:       { french: "Le chat errant",       arabic: "قطوس",          confirmed: true },
 };
