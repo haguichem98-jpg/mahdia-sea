@@ -26,18 +26,9 @@
   border: 0;
   overflow: hidden;
   color: var(--chalk);
-  background: linear-gradient(var(--sea-low), var(--dive-1) 45%, var(--dive-2));
+  background: #1b526d;  /* plain and calm */
 }
 #games[open] { display: flex; flex-direction: column; }
-#games::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: url("drawings/background-chalk.svg");
-  opacity: .5;
-  pointer-events: none;
-}
-
 .game-bar {
   position: relative;
   z-index: 2;
@@ -113,7 +104,7 @@
 #game-panel button:focus-visible { outline-color: #a8323c; }
 #games .show { z-index: 7; }
 
-/* ---------- Game 1: Où est-il ? ---------- */
+/* ---------- The sign above a game ---------- */
 
 .sign {
   position: relative;
@@ -130,58 +121,7 @@
 }
 .sign p { margin: 0; }
 .sign .ask { font-size: 1rem; font-weight: 700; }
-.sign > .arabic { font-size: 2rem; font-weight: 700; line-height: 1.5; color: #a8323c; }
 .sign .feedback { min-height: 1.7rem; font-size: .98rem; font-weight: 700; line-height: 1.7; }
-
-.water {
-  flex: 1;
-  min-height: 0;
-  display: grid;
-  grid-template: repeat(6, 1fr) / 1fr;
-  gap: 2px;
-  padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
-}
-@media (min-width: 640px) { .water { grid-template: repeat(3, 1fr) / 1fr 1fr; gap: 6px 30px; padding-inline: 24px; } }
-@media (min-aspect-ratio: 1/1) and (max-height: 500px) {
-  .sign { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 1rem; width: min(34rem, calc(100vw - 24px)); padding: .1rem 1rem; }
-  .sign > .arabic { font-size: 1.5rem; }
-  .sign .feedback { grid-column: 1 / -1; line-height: 1.5; min-height: 1.5rem; }
-}
-.lane { container-type: size; display: flex; align-items: center; min-width: 0; }
-.swimmer {
-  position: relative;
-  flex: none;
-  min-width: 60px;
-  min-height: 44px;
-  padding: 0;
-  background: none;
-  border: 0;
-  border-radius: 30px;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-  transform: translateX(calc(var(--at) * (100cqw - 100%)));
-}
-.swimmer .drawing { display: block; width: auto; height: auto; max-width: min(58cqw, 330px); max-height: 92cqh; transform-origin: center; }
-.swimmer:focus-visible { outline: 4px solid #ffe08a; outline-offset: 2px; }
-.swimmer.no .drawing { animation: say-no .55s ease-in-out; }
-.swimmer.hint::before, .swimmer.right::before {
-  content: "";
-  position: absolute;
-  inset: -20% -12%;
-  background: radial-gradient(closest-side, #ffe99ccc, #ffe99c00);
-  animation: glow 1.1s ease-in-out infinite alternate;
-}
-.swimmer.hint .drawing, .swimmer.right .drawing { position: relative; }
-.swimmer.right { animation-play-state: paused; }
-.swimmer.right .drawing { animation: dance .4s ease-in-out infinite alternate; }
-/* The others step back, so the right one is easy to see. */
-.swimmer { transition: opacity .3s; }
-.water.found .swimmer:not(.right) { opacity: .25; }
-@keyframes say-no {
-  20%, 60% { transform: translateX(-8px) rotate(-3deg); }
-  40%, 80% { transform: translateX(8px) rotate(3deg); }
-}
 
 /* ---------- Game 2: Le pêcheur ---------- */
 
@@ -271,27 +211,165 @@
   .fisherman { top: 12px; width: 105px; }
 }
 
-/* ---------- Game 3: Nourrir les poissons ---------- */
+.wanted .arabic { margin: 0; font-size: 1.8rem; }
+.sign .arabic { display: inline-block; color: #a8323c; }
 
-.feeding {
-  position: relative;
+/* The name each fish carries. */
+.tag {
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 2px);
+  translate: -50% 0;
+  margin: 0;
+  padding: 0 .7rem .1rem;
+  white-space: nowrap;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.7;
+  color: var(--ink);
+  background: var(--chalk);
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+}
+.tag.arabic { font-size: 1.25rem; color: #a8323c; }
+
+/* The choice of the language asked. */
+.direction { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-top: .7rem; }
+#game-panel .direction button { color: var(--ink); background: none; border: 2px solid var(--ink); }
+#game-panel .direction button[aria-pressed="true"] { color: var(--chalk); background: #1f5a74; }
+
+/* ---------- Au marché de Mahdia ---------- */
+
+.market {
   flex: 1;
   min-height: 0;
-  margin-top: 6px;
-  overflow: hidden;
-  outline: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 10px 12px calc(14px + env(safe-area-inset-bottom));
+}
+.awning {
+  flex: none;
+  height: 26px;
+  background: repeating-linear-gradient(90deg, #a8323c 0 40px, var(--chalk) 40px 80px);
+  border-radius: 14px 14px 50% 50% / 8px 8px 12px 12px;
+}
+.stall { flex: 1; min-height: 0; max-height: 360px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.crate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  min-width: 0;
+  min-height: 0;
+  padding: 10px 8px;
+  font: inherit;
+  color: var(--ink);
+  background: linear-gradient(#e7f3f4, #bddbe0);  /* ice */
+  border: 6px solid #a8784e;
+  border-radius: 18px;
   cursor: pointer;
+}
+.crate .drawing { flex: 1; min-height: 0; width: 100%; object-fit: contain; animation: none; }
+.crate .given { margin: 0; font-size: 1.15rem; font-weight: 800; line-height: 1.5; text-align: center; }
+.crate .given.arabic { font-size: 1.5rem; color: #a8323c; }
+.crate .slot {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 44px;
+  font-size: 1.15rem;
+  font-weight: 800;
+  text-align: center;
+  border: 2px dashed var(--ink);
+  border-radius: 12px;
+}
+.slot .arabic, .label .arabic { margin: 0; font-size: 1.45rem; color: #a8323c; }
+.crate.sold { border-color: #f6c65b; cursor: default; animation: pop .5s ease-out; }
+.crate.sold .slot { background: var(--chalk); border-style: solid; }
+.tray { flex: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; min-height: 64px; }
+.label {
+  position: relative;
+  min-width: 96px;
+  min-height: 52px;
+  padding: .2rem 1rem;
+  font: 800 1.15rem/1.5 "Playpen Sans Arabic", "Comic Sans MS", cursive;
+  color: var(--ink);
+  background: var(--chalk);
+  border: 3px solid var(--ink);
+  border-radius: 14px 10px 16px 8px;
+  cursor: grab;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
-  -webkit-tap-highlight-color: transparent;
 }
-.feeding:focus-visible { outline: 3px dashed #fbf3df80; outline-offset: -5px; }
-.crumb {
+.label p, .label span { margin: 0; pointer-events: none; }
+.label[aria-pressed="true"] { background: #ffd873; }
+.label.dragging { z-index: 9; cursor: grabbing; rotate: -3deg; }
+.no { animation: say-no .5s ease-in-out; }
+.crate:focus-visible, .label:focus-visible { outline: 4px dashed #ffe08a; outline-offset: 2px; }
+@keyframes say-no {
+  20%, 60% { transform: translateX(-8px) rotate(-3deg); }
+  40%, 80% { transform: translateX(8px) rotate(3deg); }
+}
+#game-stage .approves { width: 34px; height: 34px; margin-right: .3rem; vertical-align: middle; object-fit: contain; animation: pop .5s ease-out; }
+/* Upright phone: one stall under the other. */
+@media (max-width: 639px) {
+  .stall { grid-template-columns: 1fr; grid-template-rows: repeat(3, 1fr); max-height: none; gap: 8px; }
+  .crate { display: grid; grid-template: "fish given" "fish slot" / 45% 1fr; grid-template-rows: 1fr auto; padding: 6px 8px; border-width: 5px; }
+  .crate .drawing { grid-area: fish; height: 100%; }
+  .crate .given { grid-area: given; align-self: center; }
+  .crate .slot { grid-area: slot; min-height: 38px; }
+  .tray { gap: 8px; }
+  .label { min-width: 0; padding: .1rem .8rem; }
+}
+@media (min-aspect-ratio: 1/1) and (max-height: 500px) {
+  .sign .ask { font-size: .85rem; }
+  .awning { display: none; }
+  .market { gap: 6px; padding-top: 6px; }
+  .stall { grid-template-columns: repeat(3, 1fr); grid-template-rows: 1fr; }
+  .crate { display: flex; padding: 4px; gap: 2px; }
+  .crate .slot { min-height: 32px; }
+  .tray { min-height: 46px; }
+  .label { min-height: 42px; }
+  .catchable .tag { top: calc(100% - 12px); font-size: .8rem; line-height: 1.5; }
+  .catchable .tag.arabic { font-size: 1rem; }
+}
+@media (max-width: 639px) {
+  #food { bottom: calc(128px + env(safe-area-inset-bottom)); }
+}
+
+/* ---------- The bag of food (food.js) ---------- */
+
+#food {
+  position: fixed;
+  z-index: 6;
+  right: calc(12px + env(safe-area-inset-right));
+  bottom: calc(76px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 64px;
+  padding: .4rem .5rem;
+  font: 700 .85rem/1.3 "Playpen Sans Arabic", "Comic Sans MS", cursive;
+  color: var(--ink);
+  background: var(--chalk);
+  border: 3px solid var(--ink);
+  border-radius: 22px 16px 24px 14px;
+  cursor: pointer;
+}
+#food svg { fill: #c99a5b; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
+#food[aria-pressed="true"] { background: #ffd873; }
+.feeding-mode main, .feeding-mode main .thing { cursor: crosshair; }
+#food-hand { position: fixed; z-index: 11; left: 0; top: 0; pointer-events: none; }
+#food-hand[hidden] { display: none; }
+#food-hand i, .crumb {
   position: absolute;
-  z-index: 1;
-  left: -7px;
-  top: -6px;
   width: 14px;
   height: 12px;
   background: #f0c987;
@@ -299,102 +377,13 @@
   border-radius: 45% 60% 40% 65% / 60% 45% 65% 40%;
   pointer-events: none;
 }
-.thanks { animation: puff 1.8s ease-out both; }
+#food-hand i:nth-child(1) { left: 12px; top: 10px; }
+#food-hand i:nth-child(2) { left: 26px; top: 16px; }
+.crumb { z-index: 5; }
+#food-hand i:nth-child(3) { left: 14px; top: 25px; }
+.thing.eating { z-index: 2; animation-play-state: paused; }
 
-/* ---------- Game 4: Memory ---------- */
-
-.memory {
-  flex: 1;
-  min-height: 0;
-  width: 100%;
-  max-width: 900px;
-  margin: 0 auto;
-  display: grid;
-  grid-template: repeat(4, 1fr) / repeat(3, 1fr);
-  gap: 8px;
-  padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
-}
-@media (min-width: 640px) { .memory { grid-template: repeat(3, 1fr) / repeat(4, 1fr); gap: 14px; padding: 16px 20px 20px; max-height: 720px; } }
-@media (min-aspect-ratio: 1/1) and (max-height: 500px) { .memory { grid-template: repeat(2, 1fr) / repeat(6, 1fr); gap: 8px; padding-top: 22px; } }
-.memory-card {
-  min-width: 0;
-  min-height: 0;
-  padding: 0;
-  background: none;
-  border: 0;
-  cursor: pointer;
-  font: inherit;
-  color: var(--ink);
-  perspective: 700px;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-.memory-card .inside { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .45s ease-in-out; }
-.memory-card .back, .memory-card .front {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 6px;
-  overflow: hidden;
-  border: 3px solid var(--ink);
-  border-radius: 24px 16px 26px 14px / 16px 24px 14px 26px;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-}
-.memory-card .back { background: #e9d3a3; }
-.memory-card .front { background: #2b7288; transform: rotateY(180deg); }
-.memory-card[data-side="name"] .front { background: var(--chalk); }
-.memory-card img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
-/* No habits here: a moving back would tell which fish is on the other side. */
-.memory-card .drawing { animation: none !important; }
-.memory-card .back img { width: 46%; height: 60%; opacity: .75; }
-.memory-card .arabic { font-size: clamp(1.15rem, 2.8vw, 2.3rem); font-weight: 700; line-height: 1.5; color: #a8323c; }
-.memory-card.seen .inside { transform: rotateY(180deg); }
-.memory-card.matched { cursor: default; }
-.memory-card.matched .front { border-color: #ffd873; }
-.memory-card.matched { animation: pop .5s ease-out .35s; }
-.memory-card:focus-visible { outline: 4px dashed var(--chalk); outline-offset: 1px; border-radius: 24px; }
-
-/* ---------- Game 5: Quel est son nom ? ---------- */
-
-.portrait {
-  flex: 1;
-  min-height: 0;
-  container-type: size;
-  display: grid;
-  place-items: center;
-  padding: 10px 16px;
-}
-.model .drawing { display: block; width: auto; height: auto; max-width: min(78cqw, 560px); max-height: 80cqh; transform-origin: center; }
-.portrait.happy .drawing { animation: dance .4s ease-in-out infinite alternate; }
-.answers {
-  flex: none;
-  display: grid;
-  gap: 10px;
-  width: min(30rem, 100%);
-  margin: 0 auto;
-  padding: 0 16px calc(18px + env(safe-area-inset-bottom));
-}
-@media (min-width: 640px) { .answers { grid-template-columns: repeat(3, 1fr); gap: 16px; width: min(56rem, 100%); padding-bottom: 36px; } }
-@media (min-aspect-ratio: 1/1) and (max-height: 500px) { .answers { padding-bottom: 14px; } }
-.answer {
-  min-height: 60px;
-  padding: .3rem .8rem;
-  font: 700 1.6rem/1.5 "Playpen Sans Arabic", "Comic Sans MS", cursive;
-  color: #a8323c;
-  background: var(--chalk);
-  border: 3px solid var(--ink);
-  border-radius: 24px 16px 26px 14px / 16px 24px 14px 26px;
-  cursor: pointer;
-  touch-action: manipulation;
-  -webkit-tap-highlight-color: transparent;
-}
-.answer:focus-visible { outline: 4px dashed var(--chalk); outline-offset: 2px; }
-.answer.wrong { color: var(--ink); background: #b9c4c0; cursor: default; animation: say-no .5s ease-in-out; }
-.answer.right { background: #ffd873; animation: pop .5s ease-out; }
-
-/* All five games fit on a phone without scrolling. */
+/* The games fit on a phone without scrolling. */
 @media (max-width: 639px) {
   #game-panel:has(.game-list) { top: calc(50% + 28px); max-height: calc(100% - 76px); padding: .6rem 1rem 1rem; }
   #game-panel:has(.game-list) h2 { margin: 0; font-size: 1.5rem; }

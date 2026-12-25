@@ -4,11 +4,12 @@
   Each game has its own file (game-….js) and adds itself with addGame().
 
   To open the menu at once, add ?jeux to the end of the site address.
-  To open one game, add ?jeu= and its name, for example ?jeu=ou-est-il
+  To open one game, add ?jeu= and its name, for example ?jeu=marche
 */
 
 const GAMES = [];
-const SCORES = "mahdia-sea-scores";
+const SCORES = "mahdia-sea-scores-2";
+let direction = "french";  // the language of the question; the answer is in the other one
 const gameWindow = document.getElementById("games");
 const gameStage = document.getElementById("game-stage");
 const gamePanel = document.getElementById("game-panel");
@@ -40,6 +41,35 @@ function arabicName(item, tag = "p") {
   name.lang = "ar-TN";
   name.dir = "rtl";
   return name;
+}
+const askedSide = () => direction;
+const answerSide = () => (direction === "french" ? "arabic" : "french");
+// A fish's name in one of the two languages.
+function nameOf(item, side, tag = "span", className = "") {
+  if (side === "arabic") {
+    const name = arabicName(item, tag);
+    if (className) name.classList.add(className);
+    return name;
+  }
+  const name = make(tag, `french ${className}`.trim(), NAMES[item].french);
+  name.lang = "fr";
+  return name;
+}
+// The two buttons that choose which language is asked.
+function directionSwitch() {
+  const group = make("div", "direction");
+  group.setAttribute("role", "group");
+  group.setAttribute("aria-label", "Sens du jeu");
+  for (const [side, text] of [["french", "Français → تونسي"], ["arabic", "تونسي → Français"]]) {
+    const choice = button(text, () => {
+      direction = side;
+      for (const other of group.children) other.setAttribute("aria-pressed", String(other === choice));
+    });
+    choice.dir = "ltr";
+    choice.setAttribute("aria-pressed", String(direction === side));
+    group.append(choice);
+  }
+  return group;
 }
 function fishPicture(item) {
   const image = make("img", "drawing");
@@ -135,7 +165,7 @@ function showInstructions(game) {
   playing = game;
   const choices = make("div", "choices");
   choices.append(button("Jouer", () => startGame(game)), button("Tous les jeux", showMenu, "plain"));
-  showPanel(heading(game.title), make("p", "", game.how), choices);
+  showPanel(heading(game.title), make("p", "", game.how), ...(game.bilingual ? [directionSwitch()] : []), choices);
 }
 
 function startGame(game) {
@@ -159,6 +189,7 @@ function endGame(points, message, happy) {
 
 function openGames() {
   close();
+  stopFeeding();
   showGameSound();
   gameWindow.showModal();
   document.documentElement.classList.add("in-games");

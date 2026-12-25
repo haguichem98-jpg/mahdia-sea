@@ -32,7 +32,7 @@ Add one of these to the end of the site address:
 - `?ciel=jour`, `?ciel=coucher` or `?ciel=nuit` to see the day, sunset or night sky
 - `?fete` to see the 24 / 24 celebration, without changing the saved progress
 - `?reve` to see the cat dream of a fish at once
-- `?jeux` to open the games menu, or `?jeu=ou-est-il` to open one game
+- `?jeux` to open the games menu, or `?jeu=marche` to open one game
 - Sky and party together: `?ciel=nuit&fete`
 
 ## Files
@@ -47,11 +47,9 @@ Add one of these to the end of the site address:
 | `animations.js` | Darting fish, the cat's eyes, the octopus's colours and the celebration |
 | `personalities.js`, `habits.css` | The character of each fish, and the cat's favourite |
 | `games.js`, `games.css` | The games menu and what all games share |
-| `game-ou-est-il.js` | The game « Où est-il ? » |
 | `game-le-pecheur.js` | The game « Le pêcheur » |
-| `game-nourrir.js` | The game « Nourrir les poissons » |
-| `game-memory.js` | The game « Memory » |
-| `game-son-nom.js` | The game « Quel est son nom ? » |
+| `game-marche.js` | The game « Au marché de Mahdia » |
+| `food.js` | The bag of food on the main page |
 | `sounds.js` | The sounds, all made in code |
 | `drawings/` | One file per thing, and the backgrounds |
 | `fonts/` | Playpen Sans Arabic, under the SIL Open Font License (`fonts/OFL.txt`). The Tunisian letter ڨ was added to it, made from its own shapes |

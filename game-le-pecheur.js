@@ -4,13 +4,13 @@
   Each fish is worth 3 points, one less for each wrong fish, but never less than 1.
 */
 {
-  const QUESTIONS = 8;
-  const POINTS = 3;
+  const QUESTIONS = 6;
+  const DWELL = 350;                    // the hook must stay on a fish this long (ms)
   const ROD = { x: 0.96, y: 0.14 };   // the end of the rod in pecheur.svg
   const FINGER = 52;                  // the hook stays above the finger, so it can be seen
 
   let sea, boat, line, hook, sign, feedback, frame, watcher;
-  let targets, question, points, mistakes, catching;
+  let low, targets, question, points, mistakes, catching, repeated;
   let rows;                           // one fish per row; the same during the whole game
   let width, height, top;             // the size of the sea; "top" is the surface of the water
   let fish, hookX, hookY, aimX, aimY, boatX, lastMove, lastTime;
@@ -19,6 +19,7 @@
   function start() {
     targets = shuffled(allFish).slice(0, QUESTIONS);
     question = points = 0;
+    repeated = new Set();
     fish = [];
     catching = null;
     lastMove = -9999;
@@ -39,7 +40,8 @@
     gameStage.append(sign, sea);
 
     measure();
-    rows = height - top < 260 ? 4 : 5;
+    rows = height - top < 420 ? 3 : 4;
+    low = height - top < 300;          // a phone on its side: the names overlap the fish a little
     boatX = (width - boat.offsetWidth) / 2;
     hookX = aimX = Math.min(boatX + boat.offsetWidth * ROD.x, width - 20);
     hookY = aimY = top + 34;
@@ -91,10 +93,10 @@
     const picture = one.picture;
     if (!picture.naturalWidth) return;
     const room = (height - top - 30) / rows;
-    const size = Math.min(Math.min(width * 0.36, 250) / picture.naturalWidth, (room * 0.86) / picture.naturalHeight);
+    const size = Math.min(Math.min(width * 0.34, 210) / picture.naturalWidth, Math.max(room - (low ? 14 : 46), 24) / picture.naturalHeight);
     one.w = picture.naturalWidth * size;
     one.h = picture.naturalHeight * size;
-    one.y = top + 24 + room * (one.lane + 0.5);
+    one.y = top + 24 + room * (one.lane + 0.5) - (low ? 4 : 16);
     one.box.style.width = `${one.w}px`;
     one.box.style.height = `${one.h}px`;
     one.x = Math.min(Math.max(one.x, -one.w), width);
@@ -104,13 +106,13 @@
     const taken = new Set(fish.map(({ lane }) => lane));
     const lane = shuffled([...Array(rows).keys()]).find((free) => !taken.has(free));
     if (lane === undefined) return;
-    const one = { item, lane, way: Math.random() < 0.5 ? 1 : -1, speed: 26 + Math.random() * 26, w: 0, h: 0, y: 0, free: 0 };
+    const one = { item, lane, way: Math.random() < 0.5 ? 1 : -1, speed: 18 + Math.random() * 16, w: 0, h: 0, y: 0, free: 0 };
     one.box = make("div", "catchable");
     one.box.dataset.item = item;
     one.turn = make("span", "turn");
     one.picture = fishPicture(item);
     one.turn.append(one.picture);
-    one.box.append(one.turn);
+    one.box.append(one.turn, nameOf(item, answerSide(), "span", "tag"));
     one.x = enter ? (one.way > 0 ? -9999 : 9999) : Math.random() * width * 0.65;
     if (enter && lessMotion.matches) one.x = Math.random() * width * 0.65;
     one.picture.addEventListener("load", () => fit(one));
@@ -129,11 +131,12 @@
   function ask() {
     const target = targets[question];
     mistakes = 0;
-    showScore(`Score : ${points}`);
+    showScore(`Score : ${points} / ${QUESTIONS}`);
     feedback.replaceChildren();
     const name = make("p", "wanted");
-    name.append(make("span", "", NAMES[target].french), " ", arabicName(target, "span"));
-    sign.replaceChildren(make("p", "ask", `Attrapez ce poisson (${question + 1} / ${QUESTIONS})`), name, feedback);
+    name.append(nameOf(target, askedSide(), "span"));
+    const count = question < QUESTIONS ? `${question + 1} / ${QUESTIONS}` : "encore une fois";
+    sign.replaceChildren(make("p", "ask", `Attrapez ce poisson (${count})`), name, feedback);
 
     // The fish asked for must be there: if the sea is full, another one leaves.
     if (!fish.some(({ item }) => item === target)) {
@@ -146,29 +149,37 @@
     }
   }
 
+  // Both names side by side: that is what the game teaches.
   function say(text, item) {
-    const words = make("p", "", text);
-    if (item) words.append(" · ", arabicName(item, "span"));
+    const words = make("p", "", `${text} `);
+    words.append(nameOf(item, "french", "span"), " = ", nameOf(item, "arabic", "span"));
     feedback.replaceChildren(words);
   }
 
   function bite(one, now) {
+    const target = targets[question];
     one.way = one.x + one.w / 2 > hookX ? -1 : 1;  // it bites with its mouth
-    if (one.item === targets[question]) {
+    one.over = 0;
+    if (one.item === target) {
       catching = { one, right: true, since: now };
       one.box.classList.remove("hint");
       one.box.classList.add("caught");
-      points += Math.max(POINTS - mistakes, 1);
-      showScore(`Score : ${points}`);
-      say(["Oui, bien pêché !", "Belle prise !", "Bravo, c’est lui !"][question % 3]);
+      if (!mistakes && question < QUESTIONS) points++;
+      showScore(`Score : ${points} / ${QUESTIONS}`);
+      say("Bien pêché !", target);
       playChime();
     } else {
       catching = { one, right: false, since: now };
       mistakes++;
+      // A missed name comes back once, at the end.
+      if (!repeated.has(target)) {
+        repeated.add(target);
+        targets.push(target);
+      }
       one.box.classList.add("wriggles");
-      say(`Oups, c’est : ${NAMES[one.item].french}`, one.item);
+      say("Oups :", one.item);
       playSoundOf(one.item);
-      if (mistakes === 2) fish.find(({ item }) => item === targets[question])?.box.classList.add("hint");
+      if (mistakes === 2) fish.find(({ item }) => item === target)?.box.classList.add("hint");
     }
   }
 
@@ -229,18 +240,17 @@
         one.x += (hookX - one.w * (one.way > 0 ? 0.9 : 0.1) - one.x) * pull;
         one.y += (hookY - one.y) * pull;
       } else {
-        const home = top + 24 + ((height - top - 30) / rows) * (one.lane + 0.5);
+        const home = top + 24 + ((height - top - 30) / rows) * (one.lane + 0.5) - (low ? 4 : 16);
         one.y += (home - one.y) * (1 - Math.exp(-time * 3));
-        if (!lessMotion.matches) one.x += one.way * one.speed * time * (one.free > now + 1200 ? 6 : 1);
+        if (!lessMotion.matches) one.x += one.way * one.speed * time * (one.x < 0 || one.x > width - one.w ? 6 : one.free > now + 1200 ? 6 : one.over ? 0.25 : 1);
         if (one.x < 4) one.way = 1;
         if (one.x > width - one.w - 4) one.way = -1;
-        if (!catching && now > one.free) {
-          const mouth = one.x + one.w * (one.way > 0 ? 0.78 : 0.22);
-          const right = one.item === targets[question];
-          // Only the fish asked for bites at a hook that is not moving.
-          const near = Math.abs(hookX - mouth) < Math.max(one.w * 0.24, 20) && Math.abs(hookY - one.y) < Math.max(one.h * 0.38, 16);
-          if (near && lastMove > 0 && (right || now - lastMove < 300)) bite(one, now);
-        }
+        // Any part of the fish or its name will do, if the hook stays there a moment.
+        const over = !catching && now > one.free && lastMove > 0 &&
+          hookX > one.x && hookX < one.x + one.w && hookY > one.y - one.h / 2 && hookY < one.y + one.h / 2 + 40;
+        if (!over) one.over = 0;
+        else if (!one.over) one.over = now;
+        else if (now - one.over > DWELL) bite(one, now);
       }
       one.box.style.transform = `translate(${one.x}px, ${one.y - one.h / 2}px)`;
       one.turn.style.transform = one.way > 0 ? "" : "scaleX(-1)";
@@ -261,11 +271,11 @@
     aimY = top + 34;
     lastMove = -9999;
     question++;
-    if (question < QUESTIONS) return ask();
+    if (question < targets.length) return ask();
     stop();
     sign.remove();
     sea.remove();
-    const all = QUESTIONS * POINTS;
+    const all = QUESTIONS;
     endGame(points, points === all ? "Une pêche parfaite !"
       : points >= all / 2 ? "Quelle belle pêche !"
       : "Le pêcheur est content de sa journée.", points >= all / 2);
@@ -275,9 +285,10 @@
     id: "le-pecheur",
     title: "Le pêcheur",
     picture: "pecheur",
-    short: "Un hameçon, un poisson à attraper.",
-    how: "Déplacez l’hameçon avec la souris ou le doigt, jusqu’à la bouche du poisson demandé. Les autres poissons s’échappent !",
-    points: (points) => `${points} / ${QUESTIONS * POINTS} points`,
+    short: "Pêchez le même poisson dans l’autre langue.",
+    how: "Lisez le nom demandé, puis posez l’hameçon sur le poisson qui porte le même nom dans l’autre langue. Restez dessus un instant.",
+    bilingual: true,
+    points: (points) => `${points} / ${QUESTIONS} du premier coup`,
     start,
     stop,
   });

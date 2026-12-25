@@ -49,7 +49,7 @@ function addLine(className, text, lang, dir) {
 }
 
 function open(thing) {
-  if (selected === thing) return;
+  if (selected === thing || document.body.classList.contains("feeding-mode")) return;
   close();
   selected = thing;
   thing.classList.add("selected");
