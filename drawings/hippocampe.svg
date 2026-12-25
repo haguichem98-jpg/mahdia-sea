@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 220 350" width="220" height="350">
+  <title>Seahorse</title>
+  <defs>
+    <!-- Chalk effect: "fill" = coloured areas, "line" = grainy outlines -->
+    <filter id="fill" filterUnits="userSpaceOnUse" x="0" y="0" width="220" height="350" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="5.0" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".09 0.55" numOctaves="3" seed="8"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .88  2.6 0 0 0 -1.15"/>
+      <feComposite in2="shape" operator="in" result="dust"/>
+      <feMerge><feMergeNode in="shape"/><feMergeNode in="dust"/></feMerge>
+    </filter>
+    <filter id="line" filterUnits="userSpaceOnUse" x="0" y="0" width="220" height="350" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="5.0" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="2"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 0 0 0 -1.5"/>
+      <feComposite in="shape" operator="in"/>
+    </filter>
+  </defs>
+  <g filter="url(#fill)">
+    <path d="M98 44L92 20L108 26L116 8L126 24L138 18L138 38Z" fill="#f0a070"/>
+    <path d="M84 156C54 146 44 176 52 206C66 208 78 206 87 208Z" fill="#f0a070"/>
+    <path d="M96 66C84 40 104 24 126 30C146 36 150 50 148 62L186 72L186 86L146 90C134 98 130 108 136 122C158 150 160 190 140 222C124 248 108 262 108 288C108 308 126 312 132 302C136 292 128 286 121 290C122 272 150 276 150 300C150 328 112 338 92 312C72 286 84 250 94 226C78 200 78 150 90 120C96 104 98 86 96 66Z" fill="#eec063"/>
+    <path d="M136 122C158 150 160 190 140 222C124 200 122 150 136 122Z" fill="#fbe6b4"/>
+  </g>
+  <g filter="url(#line)" fill="none" stroke="#fbf3df" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M98 44L92 20L108 26L116 8L126 24L138 18L138 38Z"/>
+    <path d="M84 156C54 146 44 176 52 206C66 208 78 206 87 208Z"/>
+    <path d="M96 66C84 40 104 24 126 30C146 36 150 50 148 62L186 72L186 86L146 90C134 98 130 108 136 122C158 150 160 190 140 222C124 248 108 262 108 288C108 308 126 312 132 302C136 292 128 286 121 290C122 272 150 276 150 300C150 328 112 338 92 312C72 286 84 250 94 226C78 200 78 150 90 120C96 104 98 86 96 66Z"/>
+    <path d="M88 132Q112 142 142 132M84 154Q116 164 152 154M84 176Q116 186 155 176M86 198Q114 208 152 198M92 220Q114 228 142 220M90 244Q104 252 124 246M84 268Q96 274 112 268M84 290Q96 292 108 286" stroke-width="3" opacity=".75"/>
+    <path d="M58 172L82 170M54 190L84 188" stroke-width="3" opacity=".75"/>
+    <path d="M186 79h-10" stroke="#2f4a5c" stroke-width="3"/>
+    <circle cx="126" cy="54" r="10" fill="#fffaf0" stroke="#fbf3df" stroke-width="2"/>
+    <circle cx="128" cy="54" r="5.5" fill="#1d3341" stroke="none"/>
+  </g>
+</svg>

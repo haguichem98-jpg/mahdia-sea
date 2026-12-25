@@ -1,7 +1,7 @@
 # Mahdia Sea
 
 A small chalk drawing of the port of Mahdia, Tunisia, and its sea.
-Point at things, or tap them, to learn their names in French and Tunisian Arabic.
+Scroll down to dive to the sea floor. Point at things, or tap them, to learn their names in French and Tunisian Arabic.
 
 Plain HTML, CSS and JavaScript. Nothing to install or build.
 
@@ -26,5 +26,5 @@ Upload an SVG with the same file name (**Add file → Upload files**, inside the
 | `names.js` | All the names |
 | `style.css` | Colours, positions and movement |
 | `script.js` | The cards |
-| `drawings/` | One file per thing, and two backgrounds |
+| `drawings/` | One file per thing, and the backgrounds |
 | `fonts/` | Playpen Sans Arabic, under the SIL Open Font License (`fonts/OFL.txt`) |

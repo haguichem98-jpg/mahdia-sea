@@ -14,4 +14,19 @@ const NAMES = {
   chalutier: { french: "Le chalutier",         arabic: "فلوكة",        confirmed: true },
   nets:      { french: "Les filets de pêche",  arabic: "شبك",          confirmed: true },
   cat:       { french: "Le chat errant",       arabic: "قطوس",          confirmed: true },
+
+  // The dive, from shallow to deep
+  daurade:    { french: "La daurade royale",  arabic: "وراطة",         confirmed: false },
+  mulet:      { french: "Le mulet",           arabic: "بوري",          confirmed: false },
+  sardine:    { french: "La sardine",         arabic: "سردينة",        confirmed: false },
+  loup:       { french: "Le loup de mer",     arabic: "قاروص",         confirmed: false },
+  rouget:     { french: "Le rouget",          arabic: "تريلية",        confirmed: false },
+  hippocampe: { french: "L'hippocampe",       arabic: "حصان البحر",    confirmed: false },
+  merou:      { french: "Le mérou",           arabic: "مناني",         confirmed: false },
+  poulpe:     { french: "Le poulpe",          arabic: "قرنيط",         confirmed: false },
+
+  // The sea floor
+  algue:      { french: "L'algue",            arabic: "حشيش البحر",    confirmed: false },
+  rocher:     { french: "Le rocher",          arabic: "صخرة",          confirmed: false },
+  etoile:     { french: "L'étoile de mer",    arabic: "نجمة البحر",    confirmed: false },
 };

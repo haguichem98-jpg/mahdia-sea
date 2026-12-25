@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 420 190" width="420" height="190">
+  <title>Sea bass</title>
+  <defs>
+    <!-- Chalk effect: "fill" = coloured areas, "line" = grainy outlines -->
+    <filter id="fill" filterUnits="userSpaceOnUse" x="0" y="0" width="420" height="190" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="7.0" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".09 0.55" numOctaves="3" seed="8"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .88  2.6 0 0 0 -1.15"/>
+      <feComposite in2="shape" operator="in" result="dust"/>
+      <feMerge><feMergeNode in="shape"/><feMergeNode in="dust"/></feMerge>
+    </filter>
+    <filter id="line" filterUnits="userSpaceOnUse" x="0" y="0" width="420" height="190" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="7.0" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="2"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 0 0 0 -1.5"/>
+      <feComposite in="shape" operator="in"/>
+    </filter>
+  </defs>
+  <g filter="url(#fill)">
+    <path d="M86 98L26 46Q52 98 26 152Z" fill="#8297a1"/>
+    <path d="M206 60L212 22L228 40L240 20L252 42L266 30L286 62Z" fill="#8297a1"/>
+    <path d="M128 78L138 40L190 62Z" fill="#8297a1"/>
+    <path d="M150 130L144 162L194 141Z" fill="#8297a1"/>
+    <path d="M270 141L252 168L300 141Z" fill="#8297a1"/>
+    <path d="M74 98C130 60 240 44 316 66C356 78 386 96 396 106C380 126 340 140 290 142C210 146 130 130 74 98Z" fill="#b4c3c6"/>
+    <path d="M74 98C130 60 240 44 316 66C356 78 386 96 396 106C300 84 170 84 74 98Z" fill="#5f7886"/>
+    <path d="M96 108C190 130 300 130 390 112C376 128 336 140 290 142C214 146 146 132 96 108Z" fill="#eceade"/>
+  </g>
+  <g filter="url(#line)" fill="none" stroke="#fbf3df" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M86 98L26 46Q52 98 26 152Z"/>
+    <path d="M206 60L212 22L228 40L240 20L252 42L266 30L286 62Z"/>
+    <path d="M128 78L138 40L190 62Z"/>
+    <path d="M150 130L144 162L194 141Z"/>
+    <path d="M270 141L252 168L300 141Z"/>
+    <path d="M74 98C130 60 240 44 316 66C356 78 386 96 396 106C380 126 340 140 290 142C210 146 130 130 74 98Z"/>
+    <path d="M92 100C170 88 250 88 304 96" stroke-width="3" opacity=".75"/>
+    <path d="M318 68C304 88 304 116 320 138" stroke-width="3" opacity=".75"/>
+    <path d="M396 107L362 114" stroke="#2f4a5c" stroke-width="4"/>
+    <path d="M290 106C268 106 254 112 244 122C266 128 284 122 290 106Z" stroke-width="3" opacity=".75"/>
+    <circle cx="348" cy="92" r="10" fill="#fffaf0" stroke="#fbf3df" stroke-width="2"/>
+    <circle cx="350" cy="92" r="5.5" fill="#1d3341" stroke="none"/>
+  </g>
+</svg>

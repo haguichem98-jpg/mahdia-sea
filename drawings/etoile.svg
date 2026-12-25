@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 224 215" width="224" height="215">
+  <title>Starfish</title>
+  <defs>
+    <!-- Chalk effect: "fill" = coloured areas, "line" = grainy outlines -->
+    <filter id="fill" filterUnits="userSpaceOnUse" x="0" y="0" width="224" height="215" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="6" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".09 0.55" numOctaves="3" seed="8"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .88  2.6 0 0 0 -1.15"/>
+      <feComposite in2="shape" operator="in" result="dust"/>
+      <feMerge><feMergeNode in="shape"/><feMergeNode in="dust"/></feMerge>
+    </filter>
+    <filter id="line" filterUnits="userSpaceOnUse" x="0" y="0" width="224" height="215" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="6" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="2"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 0 0 0 -1.5"/>
+      <feComposite in="shape" operator="in"/>
+    </filter>
+  </defs>
+  <g filter="url(#fill)">
+    <path d="M107 43Q123 15 133 46Q142 78 174 85Q206 91 179 110Q152 129 155 161Q159 194 133 174Q107 154 77 167Q47 180 58 149Q69 118 47 94Q25 70 58 71Q91 72 107 43Z" fill="#ec8a5e"/>
+    <circle cx="92" cy="122" r="7" fill="#f6b08e"/>
+    <circle cx="134" cy="122" r="7" fill="#f6b08e"/>
+  </g>
+  <g filter="url(#line)" fill="none" stroke="#fbf3df" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M107 43Q123 15 133 46Q142 78 174 85Q206 91 179 110Q152 129 155 161Q159 194 133 174Q107 154 77 167Q47 180 58 149Q69 118 47 94Q25 70 58 71Q91 72 107 43Z"/>
+    <path d="M117 70h.1M118 56h.1M151 102h.1M165 100h.1M131 145h.1M138 157h.1M85 139h.1M75 150h.1M76 93h.1M63 87h.1" stroke="#fbd9a8" stroke-width="8"/>
+    <path d="M100 106v7M126 106v7M104 122q9 9 18 0" stroke="#2f4a5c" stroke-width="5"/>
+  </g>
+</svg>

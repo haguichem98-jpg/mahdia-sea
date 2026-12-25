@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 420 230" width="420" height="230">
+  <title>Rock</title>
+  <defs>
+    <!-- Chalk effect: "fill" = coloured areas, "line" = grainy outlines -->
+    <filter id="fill" filterUnits="userSpaceOnUse" x="0" y="0" width="420" height="230" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="10" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".09 0.55" numOctaves="3" seed="8"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .88  2.6 0 0 0 -1.15"/>
+      <feComposite in2="shape" operator="in" result="dust"/>
+      <feMerge><feMergeNode in="shape"/><feMergeNode in="dust"/></feMerge>
+    </filter>
+    <filter id="line" filterUnits="userSpaceOnUse" x="0" y="0" width="420" height="230" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="10" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="2"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 0 0 0 -1.5"/>
+      <feComposite in="shape" operator="in"/>
+    </filter>
+  </defs>
+  <g filter="url(#fill)">
+    <path d="M20 214C24 150 60 110 104 104C124 60 190 40 230 70C250 88 262 110 262 214Z" fill="#7d8791"/>
+    <path d="M104 104C124 60 190 40 230 70C200 84 150 80 104 104Z" fill="#9aa5a8"/>
+    <path d="M210 214C214 160 250 122 300 126C350 128 396 160 402 214Z" fill="#68747f"/>
+    <path d="M250 142C270 126 330 118 368 150C330 146 290 140 250 142Z" fill="#8a969c"/>
+    <path d="M44 214q-4 -26 14 -30q6 -20 24 -10q18 -8 22 12q18 2 14 28z" fill="#5e9f7e"/>
+  </g>
+  <g filter="url(#line)" fill="none" stroke="#fbf3df" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M20 214C24 150 60 110 104 104C124 60 190 40 230 70C250 88 262 110 262 214Z"/>
+    <path d="M210 214C214 160 250 122 300 126C350 128 396 160 402 214Z"/>
+    <path d="M44 214q-4 -26 14 -30q6 -20 24 -10q18 -8 22 12q18 2 14 28" stroke-width="3.5"/>
+    <path d="M150 110L166 140L154 166M206 104L198 126M300 160L316 180L308 200M356 170L346 188" stroke-width="3" opacity=".75"/>
+    <path d="M70 196h.1M84 190h.1M98 200h.1" stroke-width="6" opacity=".75"/>
+  </g>
+</svg>

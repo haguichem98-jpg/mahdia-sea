@@ -17,7 +17,7 @@
 
       <header>
         <h1>Mahdia Sea</h1>
-        <p>Point at things, or tap them, to learn their names.</p>
+        <p>Point at things, or tap them, to learn their names. Scroll down to dive.</p>
       </header>
 
       <!-- Each data-item is a name in names.js and a file in the drawings folder.
@@ -43,6 +43,33 @@
       <button class="thing floats boat-far" data-item="barque"></button>
       <button class="thing floats boat-big" data-item="chalutier"></button>
       <button class="thing floats boat-near" data-item="barque"></button>
+    </section>
+
+    <!-- --n is the place in the dive: 0 is the shallowest. -->
+    <section class="dive" aria-label="The dive">
+      <div class="bubbles" style="--n: .7; left: 12%"></div>
+      <div class="bubbles" style="--n: 2.8; left: 82%"></div>
+      <div class="bubbles" style="--n: 4.7; left: 14%"></div>
+      <div class="bubbles" style="--n: 6.8; left: 80%"></div>
+      <button class="thing swims daurade" data-item="daurade" style="--n: 0"></button>
+      <button class="thing swims mulet" data-item="mulet" style="--n: 1"></button>
+      <button class="thing swims sardine" data-item="sardine" style="--n: 2"></button>
+      <button class="thing swims loup" data-item="loup" style="--n: 3"></button>
+      <button class="thing swims rouget" data-item="rouget" style="--n: 4"></button>
+      <button class="thing swims hippocampe" data-item="hippocampe" style="--n: 5"></button>
+      <button class="thing swims merou" data-item="merou" style="--n: 6"></button>
+      <button class="thing swims poulpe" data-item="poulpe" style="--n: 7"></button>
+    </section>
+
+    <section class="floor" aria-label="The sea floor">
+      <button class="thing rock-big" data-item="rocher"></button>
+      <button class="thing weed weed-1" data-item="algue"></button>
+      <button class="thing weed weed-2" data-item="algue"></button>
+      <div class="sand"></div>
+      <button class="thing rock-small" data-item="rocher"></button>
+      <button class="thing weed weed-3" data-item="algue"></button>
+      <button class="thing star-1" data-item="etoile"></button>
+      <button class="thing star-2" data-item="etoile"></button>
     </section>
   </main>
 

@@ -94,6 +94,8 @@ for (const thing of things) {
   // Moving with the Tab key opens the card too.
   thing.addEventListener("focus", () => {
     if (thing.matches(":focus-visible")) {
+      const box = thing.getBoundingClientRect();
+      if (box.top < 0 || box.bottom > window.innerHeight) thing.scrollIntoView({ block: "center" });
       open(thing);
       pinned = true;
     }

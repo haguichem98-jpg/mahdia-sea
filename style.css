@@ -17,6 +17,12 @@
   --u: min(100vh / 1300, 100vw / 700);
   --u: min(100svh / 1300, 100vw / 700);
   --coast-left: 2vw;
+  /* The dive */
+  --deep: #0c2a40;
+  --step: max(56vh, 330px);      /* distance between two fish */
+  --fish: min(64vw, 400px);      /* usual width of a fish */
+  --swim: 13vw;                  /* how far it swims to each side */
+  --aside: 0vw;                  /* how far it lives from the middle */
 }
 
 * { box-sizing: border-box; }
@@ -36,6 +42,7 @@ body {
   height: 100vh;
   height: 100svh;
   overflow: hidden;
+  overflow: clip; /* also stops the section from sliding sideways */
   isolation: isolate;
 }
 
@@ -43,14 +50,16 @@ body {
 .sky { top: 0; height: 51%; background: linear-gradient(var(--sky-high), var(--sky-low)); }
 .sea { top: 50%; bottom: 0; background: linear-gradient(var(--sea-top), var(--sea-low)); }
 
-.sky::after, .sea::after {
+.sky::after, .sea::after, .dive::after, .floor::after {
   content: "";
   position: absolute;
   inset: 0;
   background: url("drawings/background-chalk.svg");
   opacity: .5;
+  pointer-events: none;
 }
 .sea::after { opacity: .28; }
+.dive::after, .floor::after { opacity: .16; z-index: -1; }
 
 .waves {
   position: absolute;
@@ -168,6 +177,84 @@ header p {
   .boat-near { --w: 310; --down: 185; left: 47vw; right: auto; }
 }
 
+/* ---------- The dive ---------- */
+
+/* Decoration never catches a tap. */
+.sand, .bubbles { pointer-events: none; }
+
+.dive, .floor {
+  position: relative;
+  overflow: hidden;
+  overflow: clip; /* also stops the section from sliding sideways */
+  isolation: isolate;
+}
+.dive {
+  height: calc(8.3 * var(--step));
+  background: linear-gradient(var(--sea-low), #1a506b 35%, #123c57 70%, var(--deep));
+}
+
+.swims {
+  width: calc(var(--fish) * var(--size, 1));
+  top: calc((var(--n) + .3) * var(--step));
+  left: calc(50% + var(--aside) * var(--side, 1) - var(--fish) * var(--size, 1) / 2);
+  animation: swim var(--time, 26s) ease-in-out infinite;
+}
+.swims:nth-of-type(even) { --side: -1; animation-delay: -9s; }
+.swims img, .weed img { animation: sway 3.4s ease-in-out infinite alternate; }
+.swims img { transform-origin: center; }
+/* The selected one waits, so its card stays next to it. */
+.swims.selected { animation-play-state: paused; }
+
+.daurade    { --size: .95; }
+.mulet      { --size: 1;   --time: 24s; }
+.sardine    { --size: 1.1; --time: 20s; }
+.loup       { --size: 1.1; --time: 22s; }
+.rouget     { --size: .85; --time: 25s; }
+.hippocampe { --size: .42; animation-name: hover-in-water; --time: 9s; }
+.merou      { --size: 1.2; --time: 34s; }
+.poulpe     { --size: .85; animation-name: hover-in-water; --time: 11s; }
+
+.bubbles {
+  position: absolute;
+  top: calc(var(--n) * var(--step));
+  width: 54px;
+  aspect-ratio: 90 / 220;
+  background: url("drawings/background-bubbles.svg") center / contain no-repeat;
+  opacity: .6;
+  animation: rise 14s linear infinite;
+}
+
+.floor {
+  height: max(80vh, 480px);
+  background: var(--deep);
+}
+.sand {
+  position: absolute;
+  inset: auto 0 0;
+  height: 250px;
+  background: url("drawings/background-sand.svg") 50% 0 repeat-x;
+}
+.floor .thing { width: calc(var(--fish) * var(--size)); }
+.weed img { transform-origin: 50% 100%; }
+.rock-big   { --size: 1;   left: -4vw;  bottom: 172px; }
+.weed-1     { --size: .42; left: 35vw;  bottom: 172px; }
+.weed-2     { --size: .62; right: -1vw; bottom: 168px; }
+.rock-small { --size: .5;  right: 5vw;  bottom: 85px; }
+.weed-3     { --size: .28; left: 8vw;   bottom: 40px; }
+.star-1     { --size: .3;  left: 42vw;  bottom: 105px; }
+.star-2     { --size: .2;  left: 34vw;  bottom: 28px; }
+
+@media (min-aspect-ratio: 1/1) {
+  :root { --step: max(58vh, 330px); --fish: clamp(230px, 27vw, 480px); --swim: 14vw; --aside: 15vw; }
+  .rock-big   { left: 7vw; }
+  .weed-1     { --size: .5; left: 31vw; }
+  .weed-2     { right: 13vw; }
+  .rock-small { right: 25vw; }
+  .weed-3     { left: 22vw; }
+  .star-1     { left: 47vw; }
+  .star-2     { left: 56vw; bottom: 40px; }
+}
+
 /* A phone held sideways. */
 @media (min-aspect-ratio: 1/1) and (max-height: 500px) {
   h1 { font-size: 1.6rem; }
@@ -208,6 +295,7 @@ header p {
 /* ---------- Movement ---------- */
 
 .thing.selected img { animation: wiggle .5s ease-in-out 3; }
+.rock-big, .rock-small { --wiggle: .8deg; }
 
 @keyframes bob {
   from { transform: translateY(-3px) rotate(-1.4deg); }
@@ -216,6 +304,27 @@ header p {
 @keyframes wiggle {
   25% { transform: rotate(calc(-1 * var(--wiggle, 3deg))); }
   75% { transform: rotate(var(--wiggle, 3deg)); }
+}
+/* Swim right, turn, swim left, turn. */
+@keyframes swim {
+  0%   { transform: translateX(calc(-1 * var(--swim))); }
+  47%  { transform: translateX(var(--swim)); }
+  50%  { transform: translateX(var(--swim)) scaleX(-1); }
+  97%  { transform: translateX(calc(-1 * var(--swim))) scaleX(-1); }
+  100% { transform: translateX(calc(-1 * var(--swim))); }
+}
+@keyframes hover-in-water {
+  0%, 100% { transform: translate(-2vw, 14px); }
+  50%      { transform: translate(2vw, -14px); }
+}
+@keyframes sway {
+  from { transform: rotate(-2.5deg); }
+  to   { transform: rotate(2.5deg); }
+}
+@keyframes rise {
+  from { transform: translateY(120px); opacity: 0; }
+  30%, 60% { opacity: .6; }
+  to   { transform: translateY(-260px); opacity: 0; }
 }
 @keyframes drift { to { transform: translateX(640px); } }
 

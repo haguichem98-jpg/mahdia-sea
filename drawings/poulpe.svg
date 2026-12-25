@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 360 335" width="360" height="335">
+  <title>Octopus</title>
+  <defs>
+    <!-- Chalk effect: "fill" = coloured areas, "line" = grainy outlines -->
+    <filter id="fill" filterUnits="userSpaceOnUse" x="0" y="0" width="360" height="335" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="10" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".09 0.55" numOctaves="3" seed="8"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .88  2.6 0 0 0 -1.15"/>
+      <feComposite in2="shape" operator="in" result="dust"/>
+      <feMerge><feMergeNode in="shape"/><feMergeNode in="dust"/></feMerge>
+    </filter>
+    <filter id="line" filterUnits="userSpaceOnUse" x="0" y="0" width="360" height="335" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="10" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="2"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 0 0 0 -1.5"/>
+      <feComposite in="shape" operator="in"/>
+    </filter>
+  </defs>
+  <g filter="url(#fill)">
+    <g fill="none" stroke-linecap="round">
+    <path d="M122 142C100 200 40 180 30 224C24 254 54 262 56 238" stroke="#fbf3df" stroke-width="30"/>
+    <path d="M122 142C100 200 40 180 30 224C24 254 54 262 56 238" stroke="#c9796f" stroke-width="21"/>
+    <path d="M238 142C260 200 320 180 330 224C336 254 306 262 304 238" stroke="#fbf3df" stroke-width="30"/>
+    <path d="M238 142C260 200 320 180 330 224C336 254 306 262 304 238" stroke="#c9796f" stroke-width="21"/>
+    <path d="M136 158C124 220 82 226 74 274C72 302 100 306 100 282" stroke="#fbf3df" stroke-width="30"/>
+    <path d="M136 158C124 220 82 226 74 274C72 302 100 306 100 282" stroke="#c9796f" stroke-width="21"/>
+    <path d="M224 158C236 220 278 226 286 274C288 302 260 306 260 282" stroke="#fbf3df" stroke-width="30"/>
+    <path d="M224 158C236 220 278 226 286 274C288 302 260 306 260 282" stroke="#c9796f" stroke-width="21"/>
+    <path d="M154 165C150 224 122 250 130 302" stroke="#fbf3df" stroke-width="30"/>
+    <path d="M154 165C150 224 122 250 130 302" stroke="#c9796f" stroke-width="21"/>
+    <path d="M206 165C210 224 238 250 230 302" stroke="#fbf3df" stroke-width="30"/>
+    <path d="M206 165C210 224 238 250 230 302" stroke="#c9796f" stroke-width="21"/>
+    <path d="M172 168C172 230 160 262 172 312" stroke="#fbf3df" stroke-width="30"/>
+    <path d="M172 168C172 230 160 262 172 312" stroke="#c9796f" stroke-width="21"/>
+    <path d="M188 168C188 230 200 262 188 312" stroke="#fbf3df" stroke-width="30"/>
+    <path d="M188 168C188 230 200 262 188 312" stroke="#c9796f" stroke-width="21"/>
+    </g>
+    <path d="M104 156C80 66 120 22 180 22S280 66 256 156C236 184 124 184 104 156Z" fill="#c9796f"/>
+    <path d="M128 60q12 -14 24 0q-10 14 -24 0zM204 46q12 -12 24 2q-12 12 -24 -2zM164 72q8 -8 18 0q-8 10 -18 0z" fill="#e6a390"/>
+    <circle cx="134" cy="138" r="10" fill="#e99a88"/>
+    <circle cx="226" cy="138" r="10" fill="#e99a88"/>
+  </g>
+  <g filter="url(#line)" fill="none" stroke="#fbf3df" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M104 156C80 66 120 22 180 22S280 66 256 156C236 184 124 184 104 156Z"/>
+    <path d="M122 142C100 200 40 180 30 224C24 254 54 262 56 238" stroke="#f6cdb4" stroke-width="6" stroke-dasharray=".1 15"/>
+    <path d="M238 142C260 200 320 180 330 224C336 254 306 262 304 238" stroke="#f6cdb4" stroke-width="6" stroke-dasharray=".1 15"/>
+    <path d="M136 158C124 220 82 226 74 274C72 302 100 306 100 282" stroke="#f6cdb4" stroke-width="6" stroke-dasharray=".1 15"/>
+    <path d="M224 158C236 220 278 226 286 274C288 302 260 306 260 282" stroke="#f6cdb4" stroke-width="6" stroke-dasharray=".1 15"/>
+    <path d="M154 165C150 224 122 250 130 302" stroke="#f6cdb4" stroke-width="6" stroke-dasharray=".1 15"/>
+    <path d="M206 165C210 224 238 250 230 302" stroke="#f6cdb4" stroke-width="6" stroke-dasharray=".1 15"/>
+    <path d="M172 168C172 230 160 262 172 312" stroke="#f6cdb4" stroke-width="6" stroke-dasharray=".1 15"/>
+    <path d="M188 168C188 230 200 262 188 312" stroke="#f6cdb4" stroke-width="6" stroke-dasharray=".1 15"/>
+    <circle cx="152" cy="114" r="14" fill="#fffaf0" stroke="#fbf3df" stroke-width="2"/>
+    <circle cx="154" cy="114" r="7.700000000000001" fill="#1d3341" stroke="none"/>
+    <circle cx="204" cy="114" r="14" fill="#fffaf0" stroke="#fbf3df" stroke-width="2"/>
+    <circle cx="206" cy="114" r="7.700000000000001" fill="#1d3341" stroke="none"/>
+    <path d="M166 142q14 13 28 0" stroke="#2f4a5c" stroke-width="4"/>
+  </g>
+</svg>
