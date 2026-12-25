@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mahdia Sea</title>
+  <meta name="description" content="A little chalk drawing of the port of Mahdia and its sea.">
+  <meta name="theme-color" content="#6fa3ba">
+  <link rel="icon" href="drawings/sun.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/playpen-sans-arabic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section class="surface" aria-label="The port of Mahdia">
+      <div class="sky"></div>
+
+      <header>
+        <h1>Mahdia Sea</h1>
+        <p>Point at things, or tap them, to learn their names.</p>
+      </header>
+
+      <!-- Each data-item is a name in names.js and a file in the drawings folder.
+           The order here goes from the back of the picture to the front. -->
+      <button class="thing sun" data-item="sun"></button>
+
+      <div class="sea">
+        <div class="waves" style="--row: 0"></div>
+        <div class="waves" style="--row: 1"></div>
+        <div class="waves" style="--row: 2"></div>
+        <div class="waves" style="--row: 3"></div>
+        <div class="waves" style="--row: 4"></div>
+      </div>
+
+      <div class="coast">
+        <button class="thing borj" data-item="borj"></button>
+        <button class="thing port" data-item="port"></button>
+        <button class="thing flag" data-item="flag"></button>
+        <button class="thing nets" data-item="nets"></button>
+        <button class="thing cat" data-item="cat"></button>
+      </div>
+
+      <button class="thing floats boat-far" data-item="barque"></button>
+      <button class="thing floats boat-big" data-item="chalutier"></button>
+      <button class="thing floats boat-near" data-item="barque"></button>
+    </section>
+  </main>
+
+  <div id="card" role="status" hidden></div>
+
+  <noscript>This drawing needs JavaScript to appear.</noscript>
+  <script src="names.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

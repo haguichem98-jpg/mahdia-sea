@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 310 470" width="310" height="470">
+  <title>Tunisian flag</title>
+  <defs>
+    <!-- Chalk effect: "fill" = coloured areas, "line" = grainy outlines -->
+    <filter id="fill" filterUnits="userSpaceOnUse" x="0" y="0" width="310" height="470" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="5.0" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".09 0.55" numOctaves="3" seed="8"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .88  2.6 0 0 0 -1.15"/>
+      <feComposite in2="shape" operator="in" result="dust"/>
+      <feMerge><feMergeNode in="shape"/><feMergeNode in="dust"/></feMerge>
+    </filter>
+    <filter id="line" filterUnits="userSpaceOnUse" x="0" y="0" width="310" height="470" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="5.0" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="2"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 0 0 0 -1.5"/>
+      <feComposite in="shape" operator="in"/>
+    </filter>
+  </defs>
+  <g filter="url(#fill)">
+    <path d="M32 22h12v440h-12z" fill="#b98d62"/>
+    <path d="M44 40C90 20 130 22 170 38S250 56 292 36L292 196C250 216 210 212 170 198S90 180 44 200Z" fill="#d9414a"/>
+    <circle cx="168" cy="118" r="43" fill="#fffaf0"/>
+    <path d="M185 92.5A31 31 0 1 0 185 143.5A25.5 25.5 0 1 1 185 92.5Z" fill="#d9414a"/>
+    <path d="M162.0 118.0L173.5 114.0L173.7 101.8L181.1 111.5L192.8 108.0L185.8 118.0L192.8 128.0L181.1 124.5L173.7 134.2L173.5 122.0Z" fill="#d9414a"/>
+  </g>
+  <g filter="url(#line)" fill="none" stroke="#fbf3df" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 40C90 20 130 22 170 38S250 56 292 36L292 196C250 216 210 212 170 198S90 180 44 200Z"/>
+    <path d="M32 24v436M44 24v436" stroke-width="4"/>
+    <circle cx="38" cy="16" r="8" fill="#f6c65b"/>
+    <path d="M86 50C92 90 80 130 88 172M248 66C254 110 244 150 250 188" stroke-width="3" opacity=".55"/>
+  </g>
+</svg>
