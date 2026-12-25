@@ -322,7 +322,8 @@ header p {
   position: absolute;
   inset: auto 0 0;
   height: calc(330px + var(--lift));
-  background: url("drawings/background-sand.svg") 50% 0 repeat-x;
+  /* the drawing, and plain sand below it */
+  background: url("drawings/background-sand.svg") 50% 0 repeat-x, linear-gradient(#a69474, #a69474) 0 100% / 100% 70px no-repeat;
 }
 .floor .thing { width: calc(var(--ground) * var(--size)); }
 .weed img { transform-origin: 50% 100%; }
@@ -331,7 +332,8 @@ header p {
 .weed-2     { --size: .62; right: -1vw; bottom: calc(248px + var(--lift)); }
 .rock-small { --size: .5;  right: 5vw;  bottom: calc(172px + var(--lift)); }
 .weed-3     { --size: .28; left: 8vw;   bottom: calc(120px + var(--lift)); }
-.star-1     { --size: .3;  left: 41vw;  bottom: calc(182px + var(--lift)); }
+.star-1     { --size: .22; left: 12vw;  bottom: calc(236px + var(--lift)); }
+.chest      { --size: .4;  left: 36vw;  bottom: calc(172px + var(--lift)); }
 .star-2     { --size: .2;  left: 83vw;  bottom: calc(100px + var(--lift)); }
 .sole       { --size: .72; left: 33vw;  bottom: calc(76px + var(--lift)); }
 
@@ -342,10 +344,24 @@ header p {
   .weed-2     { right: 13vw; }
   .rock-small { right: 25vw; }
   .weed-3     { left: 22vw; }
-  .star-1     { left: 47vw; }
+  .star-1     { --size: .3; left: 47vw; bottom: 182px; }
+  .chest      { --size: .34; left: 80vw; bottom: 120px; }
   .star-2     { left: 58vw; bottom: calc(100px + var(--lift)); }
   .sole       { --size: .55; left: 34vw; bottom: calc(78px + var(--lift)); }
 }
+
+/* The chest glows once it is open. */
+.chest .drawing { position: relative; }
+.chest.open::before {
+  content: "";
+  position: absolute;
+  inset: -25% -20% 5%;
+  background: radial-gradient(closest-side, #ffe28ab8, #ffe28a00);
+  animation: glow 2.6s ease-in-out infinite alternate;
+}
+.chest.opening:not(.selected) .drawing { animation: chest-opens .9s ease-out; }
+
+[data-item="poulpe"] .drawing { transition: filter .7s; }
 
 /* Wider screens: a group side by side, at uneven heights. */
 @media (min-width: 640px) {
@@ -356,6 +372,12 @@ header p {
   .trio .place:nth-child(3) { padding-top: 30px; }
   .sole { --size: .5; }
   .floor { --lift: 0px; }
+}
+
+/* A tablet held upright. */
+@media (min-width: 640px) and (max-aspect-ratio: 1/1) {
+  .star-1 { left: 24vw; }
+  .chest  { bottom: 184px; }
 }
 
 /* A phone held sideways. */
@@ -385,6 +407,7 @@ header p {
 #card p { margin: 0; }
 #card .french { font-size: 1.15rem; font-weight: 700; line-height: 1.3; }
 #card .arabic { font-size: 1.75rem; font-weight: 700; line-height: 1.6; color: #a8323c; }
+#card .hint { max-width: 13rem; margin-inline: auto; font-size: .92rem; font-weight: 600; line-height: 1.35; }
 #card .to-check {
   display: inline-block;
   margin-top: .25rem;
@@ -550,6 +573,13 @@ h1:focus { outline: none; }
   0%, 100% { transform: translate(calc(var(--at) * (100cqw - 100%) - 6px), 7px); }
   50%      { transform: translate(calc(var(--at) * (100cqw - 100%) + 6px), -7px); }
 }
+@keyframes chest-opens {
+  0%, 40% { transform: none; }
+  10%, 30% { transform: rotate(-3deg); }
+  20% { transform: rotate(3deg); }
+  60% { transform: scale(1.1, .92); }
+  78% { transform: scale(.96, 1.07); }
+}
 @keyframes glow { from { opacity: .35; } to { opacity: 1; } }
 @keyframes pop { 40% { transform: scale(1.14) rotate(-2deg); } }
 @keyframes twinkle { from { opacity: .55; } to { opacity: 1; } }
@@ -571,5 +601,5 @@ h1:focus { outline: none; }
 @keyframes drift { to { transform: translateX(640px); } }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }

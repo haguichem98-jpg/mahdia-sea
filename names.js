@@ -50,4 +50,5 @@ const NAMES = {
   algue:      { french: "L'algue",            arabic: "حشيش البحر",    confirmed: true },
   rocher:     { french: "Le rocher",          arabic: "حجرة",          confirmed: true },
   etoile:     { french: "L'étoile de mer",    arabic: "نجمة البحر",    confirmed: true },
+  coffre:     { french: "Le coffre au trésor", arabic: "صندوق الكنز",  confirmed: true },
 };

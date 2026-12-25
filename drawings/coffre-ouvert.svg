@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 300 250" width="300" height="250">
+  <title>Treasure chest, open</title>
+  <defs>
+    <!-- Chalk effect: "fill" = coloured areas, "line" = grainy outlines -->
+    <filter id="fill" filterUnits="userSpaceOnUse" x="0" y="0" width="300" height="250" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="6" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".09 0.55" numOctaves="3" seed="8"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .88  2.6 0 0 0 -1.15"/>
+      <feComposite in2="shape" operator="in" result="dust"/>
+      <feMerge><feMergeNode in="shape"/><feMergeNode in="dust"/></feMerge>
+    </filter>
+    <filter id="line" filterUnits="userSpaceOnUse" x="0" y="0" width="300" height="250" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="6" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="2"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 0 0 0 -1.5"/>
+      <feComposite in="shape" operator="in"/>
+    </filter>
+  </defs>
+  <g filter="url(#fill)">
+    <path d="M42 118C36 52 70 26 150 26S264 52 258 118L246 142H54Z" fill="#8a5a34"/>
+    <path d="M62 122C58 66 84 46 150 46S242 66 238 122L232 142H68Z" fill="#5b3a28"/>
+    <path d="M50 146C62 112 96 104 122 96Q150 82 178 96C206 104 238 114 250 146Z" fill="#eebb45"/>
+    <circle cx="92" cy="128" r="12" fill="#f8d873"/>
+    <circle cx="122" cy="112" r="12" fill="#f8d873"/>
+    <circle cx="156" cy="106" r="12" fill="#f8d873"/>
+    <circle cx="188" cy="118" r="12" fill="#f8d873"/>
+    <circle cx="216" cy="132" r="12" fill="#f8d873"/>
+    <circle cx="142" cy="130" r="12" fill="#f8d873"/>
+    <circle cx="172" cy="134" r="12" fill="#f8d873"/>
+    <circle cx="112" cy="138" r="12" fill="#f8d873"/>
+    <path d="M196 88l12 -12h16l12 12l-20 22z" fill="#7cc4c8"/>
+    <path d="M76 104l10 -9h12l10 9l-16 17z" fill="#e27d78"/>
+    <circle cx="128" cy="84" r="6.5" fill="#fffaf0"/>
+    <circle cx="142" cy="78" r="6.5" fill="#fffaf0"/>
+    <circle cx="156" cy="78" r="6.5" fill="#fffaf0"/>
+    <circle cx="170" cy="84" r="6.5" fill="#fffaf0"/>
+    <path d="M40 142H260L250 238H50Z" fill="#a9713f"/>
+    <path d="M66 142H90L92 238H72ZM210 142H234L228 238H208Z" fill="#eebb45"/>
+    <path d="M134 146h32v18q-16 16 -32 0z" fill="#eebb45"/>
+  </g>
+  <g filter="url(#line)" fill="none" stroke="#fbf3df" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M42 118C36 52 70 26 150 26S264 52 258 118L246 142H54Z"/>
+    <path d="M62 122C58 66 84 46 150 46S242 66 238 122L232 142H68Z" stroke-width="3.5"/>
+    <path d="M50 146C62 112 96 104 122 96Q150 82 178 96C206 104 238 114 250 146Z"/>
+    <circle cx="92" cy="128" r="12" stroke-width="3"/>
+    <circle cx="122" cy="112" r="12" stroke-width="3"/>
+    <circle cx="156" cy="106" r="12" stroke-width="3"/>
+    <circle cx="188" cy="118" r="12" stroke-width="3"/>
+    <circle cx="216" cy="132" r="12" stroke-width="3"/>
+    <circle cx="142" cy="130" r="12" stroke-width="3"/>
+    <circle cx="172" cy="134" r="12" stroke-width="3"/>
+    <circle cx="112" cy="138" r="12" stroke-width="3"/>
+    <path d="M196 88l12 -12h16l12 12l-20 22zM196 88h40M76 104l10 -9h12l10 9l-16 17zM76 104h32" stroke-width="3"/>
+    <path d="M40 142H260L250 238H50Z"/>
+    <path d="M66 142H90L92 238H72ZM210 142H234L228 238H208Z" stroke-width="3.5"/>
+    <path d="M46 174H254M49 206H251" stroke-width="3" opacity=".6"/>
+    <path d="M134 146h32v18q-16 16 -32 0z" stroke-width="4"/>
+    <path d="M150 150v8" stroke="#2f4a5c" stroke-width="6"/>
+    <path d="M28 60v20M18 70h20M272 34v20M262 44h20M150 4v14M143 11h14M280 100v12M274 106h12" stroke="#ffe9a0" stroke-width="4.5"/>
+  </g>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 300 250" width="300" height="250">
+  <title>Treasure chest, closed</title>
+  <defs>
+    <!-- Chalk effect: "fill" = coloured areas, "line" = grainy outlines -->
+    <filter id="fill" filterUnits="userSpaceOnUse" x="0" y="0" width="300" height="250" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="6" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".09 0.55" numOctaves="3" seed="8"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .88  2.6 0 0 0 -1.15"/>
+      <feComposite in2="shape" operator="in" result="dust"/>
+      <feMerge><feMergeNode in="shape"/><feMergeNode in="dust"/></feMerge>
+    </filter>
+    <filter id="line" filterUnits="userSpaceOnUse" x="0" y="0" width="300" height="250" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="6" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="2"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 0 0 0 -1.5"/>
+      <feComposite in="shape" operator="in"/>
+    </filter>
+  </defs>
+  <g filter="url(#fill)">
+    <path d="M40 142H260L250 238H50Z" fill="#a9713f"/>
+    <path d="M66 142H90L92 238H72ZM210 142H234L228 238H208Z" fill="#eebb45"/>
+    <path d="M34 142C34 88 66 70 150 70S266 88 266 142Z" fill="#8a5a34"/>
+    <path d="M62 142C62 104 68 88 82 80L104 74C92 92 90 110 90 142ZM238 142C238 104 232 88 218 80L196 74C208 92 210 110 210 142Z" fill="#eebb45"/>
+    <path d="M134 128h32v26q-16 16 -32 0z" fill="#eebb45"/>
+  </g>
+  <g filter="url(#line)" fill="none" stroke="#fbf3df" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 142H260L250 238H50Z"/>
+    <path d="M66 142H90L92 238H72ZM210 142H234L228 238H208Z" stroke-width="3.5"/>
+    <path d="M46 174H254M49 206H251" stroke-width="3" opacity=".6"/>
+    <path d="M34 142C34 88 66 70 150 70S266 88 266 142Z"/>
+    <path d="M62 142C62 104 68 88 82 80M90 142C90 110 92 92 104 74M238 142C238 104 232 88 218 80M210 142C210 110 208 92 196 74" stroke-width="3.5"/>
+    <path d="M134 128h32v26q-16 16 -32 0z" stroke-width="4"/>
+    <path d="M150 138v8" stroke="#2f4a5c" stroke-width="7"/>
+    <path d="M104 110Q150 98 196 110" stroke-width="3" opacity=".6"/>
+  </g>
+</svg>
