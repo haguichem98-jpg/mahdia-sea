@@ -300,3 +300,58 @@
   pointer-events: none;
 }
 .thanks { animation: puff 1.8s ease-out both; }
+
+/* ---------- Game 4: Memory ---------- */
+
+.memory {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  display: grid;
+  grid-template: repeat(4, 1fr) / repeat(3, 1fr);
+  gap: 8px;
+  padding: 10px 12px calc(12px + env(safe-area-inset-bottom));
+}
+@media (min-width: 640px) { .memory { grid-template: repeat(3, 1fr) / repeat(4, 1fr); gap: 14px; padding: 16px 20px 20px; max-height: 720px; } }
+@media (min-aspect-ratio: 1/1) and (max-height: 500px) { .memory { grid-template: repeat(2, 1fr) / repeat(6, 1fr); gap: 8px; padding-top: 22px; } }
+.memory-card {
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  color: var(--ink);
+  perspective: 700px;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+.memory-card .inside { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .45s ease-in-out; }
+.memory-card .back, .memory-card .front {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  overflow: hidden;
+  border: 3px solid var(--ink);
+  border-radius: 24px 16px 26px 14px / 16px 24px 14px 26px;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+.memory-card .back { background: #e9d3a3; }
+.memory-card .front { background: #2b7288; transform: rotateY(180deg); }
+.memory-card[data-side="name"] .front { background: var(--chalk); }
+.memory-card img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+/* No habits here: a moving back would tell which fish is on the other side. */
+.memory-card .drawing { animation: none !important; }
+.memory-card .back img { width: 46%; height: 60%; opacity: .75; }
+.memory-card .arabic { font-size: clamp(1.15rem, 2.8vw, 2.3rem); font-weight: 700; line-height: 1.5; color: #a8323c; }
+.memory-card.seen .inside { transform: rotateY(180deg); }
+.memory-card.matched { cursor: default; }
+.memory-card.matched .front { border-color: #ffd873; }
+.memory-card.matched { animation: pop .5s ease-out .35s; }
+.memory-card:focus-visible { outline: 4px dashed var(--chalk); outline-offset: 1px; border-radius: 24px; }
