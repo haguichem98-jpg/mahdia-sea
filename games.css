@@ -328,6 +328,22 @@
   .tray { gap: 8px; }
   .label { min-width: 0; padding: .1rem .8rem; }
 }
+/* Small phones: everything on the stall a size down, so that the fish stay whole. */
+@media (max-width: 639px) and (max-height: 700px) {
+  .sign:has(+ .market) { padding-top: .2rem; }
+  .sign:has(+ .market) .ask { font-size: .82rem; line-height: 1.3; }
+  .sign:has(+ .market) .feedback { font-size: .82rem; line-height: 1.4; min-height: 1.3rem; }
+  .awning { display: none; }
+  .market { gap: 6px; padding-top: 6px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
+  .stall { gap: 6px; }
+  .crate { padding: 2px 6px; border-width: 4px; column-gap: 6px; row-gap: 2px; }
+  .crate .given { font-size: .95rem; line-height: 1.25; }
+  .crate .given.arabic { font-size: 1.15rem; }
+  .crate .slot { min-height: 30px; font-size: .95rem; }
+  .slot .arabic, .label .arabic { font-size: 1.15rem; }
+  .tray { gap: 6px; min-height: 44px; }
+  .label { min-height: 44px; font-size: .95rem; }
+}
 @media (min-aspect-ratio: 1/1) and (max-height: 500px) {
   .sign .ask { font-size: .85rem; }
   .awning { display: none; }
@@ -339,9 +355,6 @@
   .label { min-height: 42px; }
   .catchable .tag { top: calc(100% - 12px); font-size: .8rem; line-height: 1.5; }
   .catchable .tag.arabic { font-size: 1rem; }
-}
-@media (max-width: 639px) {
-  #food { bottom: calc(128px + env(safe-area-inset-bottom)); }
 }
 
 /* ---------- The bag of food (food.js) ---------- */
@@ -362,6 +375,31 @@
   border: 3px solid var(--ink);
   border-radius: 22px 16px 24px 14px;
   cursor: pointer;
+}
+@media (max-width: 639px) {
+  #food { bottom: calc(128px + env(safe-area-inset-bottom)); }
+}
+#food-hint {
+  position: fixed;
+  z-index: 6;
+  right: calc(88px + env(safe-area-inset-right));
+  bottom: calc(76px + env(safe-area-inset-bottom));
+  max-width: min(15rem, calc(100vw - 112px));
+  margin: 0;
+  padding: .4rem .9rem .5rem;
+  font-size: .9rem;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+  color: var(--ink);
+  background: var(--chalk);
+  border: 3px solid var(--ink);
+  border-radius: 22px 16px 24px 14px;
+  pointer-events: none;
+}
+#food-hint[hidden] { display: none; }
+@media (max-width: 639px) {
+  #food-hint { bottom: calc(128px + env(safe-area-inset-bottom)); }
 }
 #food svg { fill: #c99a5b; stroke: var(--ink); stroke-width: 1.5; stroke-linejoin: round; }
 #food[aria-pressed="true"] { background: #ffd873; }
@@ -403,4 +441,18 @@
 /* A very small phone: the record takes the place of the description. */
 @media (max-width: 639px) and (max-height: 620px) {
   .game-choice:has(.best) span:not(.best) { display: none; }
+}
+
+/* The top bar on a phone: "Retour à la mer" on one line. */
+#to-sea { white-space: nowrap; }
+@media (max-width: 420px) {
+  #to-sea { font-size: .85rem; padding: .4rem .6rem; }
+  #game-score { font-size: 1rem; white-space: nowrap; }
+}
+@media (max-width: 359px) {
+  .game-bar { padding-inline: 8px; gap: 6px; }
+  #to-sea { font-size: .76rem; padding: .3rem .5rem; }
+  #to-sea svg { width: 14px; }
+  #game-score { font-size: .88rem; }
+  #game-sound { padding-inline: .55rem; }
 }
