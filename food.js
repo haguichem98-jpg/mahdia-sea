@@ -6,6 +6,7 @@
 
 const foodButton = document.getElementById("food");
 const foodInHand = document.getElementById("food-hand");
+const foodHint = document.getElementById("food-hint");
 let lastMeal = 0;
 
 const isFeeding = () => document.body.classList.contains("feeding-mode");
@@ -16,7 +17,13 @@ function setFeeding(on) {
   foodButton.setAttribute("aria-pressed", String(on));
   foodButton.querySelector("span").textContent = on ? "Ranger" : "Nourrir";
   foodInHand.hidden = true;
+  showFoodHint();
 }
+// At the port there is nobody to feed yet.
+function showFoodHint() {
+  foodHint.hidden = !isFeeding() || window.scrollY > window.innerHeight * 0.6;
+}
+window.addEventListener("scroll", showFoodHint, { passive: true });
 const stopFeeding = () => setFeeding(false);
 
 foodButton.addEventListener("click", () => setFeeding(!isFeeding()));
@@ -51,6 +58,8 @@ function feed(x, y) {
   const now = performance.now();
   if (now - lastMeal < 250) return;
   lastMeal = now;
+  // Crumbs next to the edge must not make the page wider.
+  x = Math.min(Math.max(x, 32), document.documentElement.clientWidth - 32);
 
   const crumbs = [-22, 0, 22].map((side, i) => {
     const crumb = document.createElement("i");
