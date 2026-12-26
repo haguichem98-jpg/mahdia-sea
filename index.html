@@ -42,6 +42,7 @@
         <button class="thing flag" data-item="flag"></button>
         <button class="thing nets" data-item="nets"></button>
         <button class="thing cat" data-item="cat"></button>
+        <div id="bones" aria-hidden="true"></div>
       </div>
 
       <button class="thing floats boat-far" data-item="barque"></button>
@@ -168,11 +169,14 @@
     </div>
   </div>
 
-  <!-- When the visitor finds the fish the cat was dreaming of -->
-  <div id="purr" role="status" hidden>
-    <div class="cat-face"><img src="drawings/cat-happy.svg" alt=""></div>
-    <p>C’était lui !<br>Le chat ronronne.</p>
-  </div>
+  <!-- When the visitor finds the fish the cat was dreaming of (catch.js) -->
+  <dialog id="catch" aria-label="La grande prise">
+    <div id="catch-scene" tabindex="-1" autofocus>
+      <div id="catch-words" role="status"></div>
+      <div id="catch-stage"></div>
+      <button id="catch-close" type="button">Continuer</button>
+    </div>
+  </dialog>
 
   <!-- The games (games.js) -->
   <dialog id="games" aria-label="Jeux">
@@ -194,6 +198,7 @@
   <script src="animations.js"></script>
   <script src="script.js"></script>
   <script src="personalities.js"></script>
+  <script src="catch.js"></script>
   <script src="games.js"></script>
   <script src="food.js"></script>
   <script src="game-le-pecheur.js"></script>

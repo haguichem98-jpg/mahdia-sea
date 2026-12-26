@@ -196,42 +196,72 @@
 @keyframes dream-in { from { opacity: 0; transform: scale(.2); } }
 @keyframes dream-float { to { transform: translateY(-5px) rotate(-1.5deg); } }
 
-/* The happy cat, when its fish is found. */
-#purr {
-  position: fixed;
-  z-index: 8;
-  left: 50%;
-  bottom: calc(118px + env(safe-area-inset-bottom));
-  translate: -50% 0;
+/* ---------- The big catch (catch.js) ---------- */
+
+/* The fish bones it leaves on the quay. */
+#bones { position: absolute; left: calc(205 * var(--u)); bottom: calc(38 * var(--u)); width: calc(122 * var(--u)); display: flex; flex-wrap: wrap-reverse; align-items: center; gap: calc(4 * var(--u)); pointer-events: none; }
+#bones img { width: calc(58 * var(--u)); }
+#bones[data-more]::after { content: attr(data-more); padding: 0 .3em; border-radius: 8px; background: var(--chalk); font-weight: 800; font-size: max(.8rem, calc(26 * var(--u))); color: var(--ink); }
+
+#catch { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; padding: 12px; border: 0; background: #0c2a40b3; }
+#catch[open] { display: grid; place-items: center; }
+#catch-scene {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: .8rem;
-  width: max-content;
-  max-width: calc(100vw - 24px);
-  padding: .6rem 1.3rem .7rem .9rem;
-  font-weight: 700;
-  line-height: 1.35;
+  gap: .5rem;
+  /* narrower on low screens, so that it all fits */
+  width: min(100%, 34rem, (100vh - 190px) * 4 / 3);
+  width: min(100%, 34rem, (100svh - 190px) * 4 / 3);
+  min-width: 17rem;
+  padding: .7rem;
   color: var(--ink);
   background: var(--chalk);
   border: 3px solid var(--ink);
   border-radius: 28px 18px 30px 16px / 18px 28px 16px 30px;
-  pointer-events: none;
 }
-#purr[hidden] { display: none; }
-#purr p { margin: 0; }
-#purr .cat-face { position: relative; flex: none; width: 84px; }
-#purr .cat-face img { display: block; width: 100%; height: auto; animation: purr .16s ease-in-out infinite alternate; }
-#purr .puff { width: 24px; animation-duration: 2.4s; }
-#purr.high { top: calc(16px + env(safe-area-inset-top)); bottom: auto; }
-@media (min-width: 640px) { #purr { bottom: 76px; } }
+#catch-scene:focus { outline: none; }
+#catch-words { min-height: 5.2rem; text-align: center; font-weight: 700; line-height: 1.5; }
+#catch-words p { margin: 0; visibility: hidden; }
+#catch-words .miam { visibility: visible; }
+#catch-words .miam { font-size: 1.7rem; font-weight: 800; line-height: 1.2; color: #a8323c; }
+#catch-words.eating .miam { animation: pop .45s ease-out 3; }
+#catch-words.shown p { visibility: visible; }
+#catch-words .arabic { display: inline-block; margin: 0; font-size: 1.35rem; color: #a8323c; }
+#catch-words p:not(.miam) .french, #catch-words p:not(.miam) span { display: inline; }
+#catch-words .count { font-size: .9rem; }
+#catch-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  isolation: isolate;
+  border-radius: 18px;
+  background: linear-gradient(#6fa3ba, #a8c8c4 70%);
+}
+#catch-stage > * { position: absolute; }
+.catch-sea { left: 0; right: 0; bottom: 0; height: 24%; background: url("drawings/background-waves.svg") 0 -14px repeat-x, linear-gradient(#3f8b9c, #22647c); }
+.catch-quay { left: 0; bottom: 0; width: 62%; height: 28%; background: repeating-linear-gradient(90deg, #0000 0 44px, #fbf3df66 44px 47px), #a89174; border-top: 9px solid #dccba6; border-right: 4px solid var(--chalk); border-radius: 0 12px 0 0; }
+.catch-cat { width: 36%; transform-origin: 50% 94%; z-index: 1; }
+.catch-cat img { display: block; width: 100%; }
+.catch-fish { width: 30%; max-height: 24%; object-fit: contain; translate: -50% -50%; scale: 1; transform: scaleX(-1); z-index: 2; }
+#catch-stage > .catch-fish[hidden] { display: none; }
+.tongue { position: absolute; left: 45%; top: 45.5%; width: 9%; height: 8%; background: #ef7f7a; border: 2px solid #2f4a5c; border-radius: 20% 20% 50% 50%; visibility: hidden; }
+.tongue.licking { visibility: visible; animation: lick .36s ease-in-out infinite alternate; }
+.catch-drop { width: 2.4%; aspect-ratio: 1; border-radius: 50% 50% 50% 0; background: #dff3f4; z-index: 2; }
+.catch-drop.crumbs { background: #f0c987; z-index: 3; }
+.catch-bone { left: 41%; bottom: 21%; width: 19%; z-index: 2; animation: pop .5s ease-out; }
+.dancing-cat { animation: cat-dance .5s ease-in-out infinite alternate; }
+.catch-heart { top: 34%; font-size: 1.8rem; color: #d9465a; z-index: 3; opacity: 0; animation: heart-up 1.8s ease-out infinite; }
+#catch-close { min-height: 44px; padding: .4rem 1.6rem; font: 700 1rem/1.2 "Playpen Sans Arabic", "Comic Sans MS", cursive; color: var(--chalk); background: #1f5a74; border: 2px solid var(--ink); border-radius: 22px 18px 24px 16px / 18px 24px 16px 22px; cursor: pointer; }
+#catch-close:focus-visible { outline: 4px dashed var(--ink); outline-offset: 2px; }
+@keyframes lick { from { translate: -90% 20%; rotate: 30deg; } to { translate: 90% 20%; rotate: -30deg; } }
+@keyframes cat-dance { from { transform: translateY(0) rotate(-7deg); } to { transform: translateY(-6%) rotate(7deg); } }
+@keyframes heart-up { 15% { opacity: 1; } to { opacity: 0; transform: translateY(-90px); } }
+/* A phone held sideways: the words beside the scene. */
 @media (min-aspect-ratio: 1/1) and (max-height: 500px) {
-  #purr { left: auto; right: 12px; translate: none; }
-  #purr.on-left { left: 12px; right: auto; }
-}
-@keyframes purr { from { transform: translateX(-.7px); } to { transform: translateX(.7px); } }
-
-@media (prefers-reduced-motion: reduce) {
-  /* No movement: the hearts simply sit next to the happy cat. */
-  .place .puff { display: none; }
-  #purr .puff { opacity: 1; }
+  #catch-scene { display: grid; grid-template: "stage words" auto "stage button" auto / auto 14rem; align-items: center; width: auto; }
+  #catch-stage { grid-area: stage; width: min((100vh - 56px) * 4 / 3, 100vw - 18rem); }
+  #catch-words { grid-area: words; }
+  #catch-close { grid-area: button; justify-self: center; }
 }

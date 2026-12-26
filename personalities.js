@@ -58,11 +58,9 @@ if (window.matchMedia("(hover: none)").matches) {
 
 /* ---------- The cat's favourite ---------- */
 
-const purr = document.getElementById("purr");
 const previewDream = new URLSearchParams(location.search).has("reve");
 let favourite = null;      // the fish the cat dreams of
 let lastFavourite = null;
-let hidePurr;
 
 function startDream() {
   const choices = allFish.filter((item) => item !== lastFavourite);
@@ -86,27 +84,14 @@ function catSees(item) {
   cat.setAttribute("aria-label", NAMES.cat.french);
   setTimeout(startDream, 45000);
   // The 24th fish has its own party: the cat waits for its turn.
-  if (party.hidden) showHappyCat();
-  else waitingCat = true;
+  if (party.hidden) setTimeout(() => showCatch(item), 900);  // time to read the card first
+  else waitingCatch = item;
 }
 
-let waitingCat = false;
+let waitingCatch = null;
 function afterParty() {
-  if (waitingCat) showHappyCat();
-  waitingCat = false;
+  if (waitingCatch) showCatch(waitingCatch);
+  waitingCatch = null;
 }
 
-function showHappyCat() {
-  // Away from the open card, so both can be read.
-  const box = card.getBoundingClientRect();
-  purr.classList.toggle("high", !card.hidden && box.top + box.height / 2 > window.innerHeight / 2);
-  purr.classList.toggle("on-left", !card.hidden && box.left + box.width / 2 > window.innerWidth / 2);
-  purr.hidden = false;
-  playPurr();
-  clearTimeout(hidePurr);
-  hidePurr = setTimeout(() => { purr.hidden = true; }, 5500);
-}
-
-[{ shape: HEART, x: 12, y: -4 }, { shape: HEART, x: 78, y: -10, wait: -0.8 }]
-  .forEach((puff) => addPuff(purr.querySelector(".cat-face"), puff));
 setTimeout(startDream, previewDream ? 400 : 7000);

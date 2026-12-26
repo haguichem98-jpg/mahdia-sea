@@ -32,6 +32,7 @@ Add one of these to the end of the site address:
 - `?ciel=jour`, `?ciel=coucher` or `?ciel=nuit` to see the day, sunset or night sky
 - `?fete` to see the 24 / 24 celebration
 - `?reve` to see the cat dream of a fish at once
+- `?miam` to watch the big catch at once
 - `?jeux` to open the games menu, or `?jeu=marche` to open one game
 - Sky and party together: `?ciel=nuit&fete`
 
@@ -50,6 +51,7 @@ Add one of these to the end of the site address:
 | `game-le-pecheur.js` | The game « Le pêcheur » |
 | `game-marche.js` | The game « Au marché de Mahdia » |
 | `food.js` | The bag of food on the main page |
+| `catch.js` | The big catch, when the cat gets its fish |
 | `sounds.js` | The sounds, all made in code |
 | `drawings/` | One file per thing, and the backgrounds |
 | `fonts/` | Playpen Sans Arabic, under the SIL Open Font License (`fonts/OFL.txt`). The Tunisian letter ڨ was added to it, made from its own shapes |
