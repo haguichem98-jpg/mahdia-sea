@@ -8,7 +8,6 @@
 */
 
 const GAMES = [];
-const SCORES = "mahdia-sea-scores-2";
 let direction = "french";  // the language of the question; the answer is in the other one
 const gameWindow = document.getElementById("games");
 const gameStage = document.getElementById("game-stage");
@@ -96,23 +95,14 @@ function showScore(text) {
 
 /* ---------- Best scores, kept on this device only ---------- */
 
-function bestScores() {
-  try {
-    return JSON.parse(localStorage.getItem(SCORES)) || {};
-  } catch {
-    return {};
-  }
-}
+const bestScores = {};  // the records of this visit only
+
 // Remembers the score and answers true if it beats the last best one.
 function keepScore({ id, fewerIsBetter }, points) {
-  const best = bestScores();
-  const last = best[id] ?? (fewerIsBetter ? Infinity : 0);
+  const last = bestScores[id] ?? (fewerIsBetter ? Infinity : 0);
   if (fewerIsBetter ? points >= last : points <= last) return false;
-  const first = best[id] === undefined;
-  best[id] = points;
-  try {
-    localStorage.setItem(SCORES, JSON.stringify(best));
-  } catch { /* the games still work */ }
+  const first = bestScores[id] === undefined;
+  bestScores[id] = points;
   return !first;
 }
 
@@ -149,12 +139,11 @@ function button(text, action, className = "") {
 function showMenu() {
   clearGame();
   playing = null;
-  const best = bestScores();
   const list = make("div", "game-list");
   for (const game of GAMES) {
     const choice = button("", () => showInstructions(game), "game-choice");
     choice.append(fishPicture(game.picture), make("strong", "", game.title), make("span", "", game.short));
-    if (best[game.id] !== undefined) choice.append(make("span", "best", `Record : ${game.points(best[game.id])}`));
+    if (bestScores[game.id] !== undefined) choice.append(make("span", "best", `Record : ${game.points(bestScores[game.id])}`));
     list.append(choice);
   }
   showPanel(heading("Jeux"), make("p", "", "Choisissez un jeu."), list);

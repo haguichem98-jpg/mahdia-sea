@@ -214,6 +214,10 @@
 .wanted .arabic { margin: 0; font-size: 1.8rem; }
 .sign .arabic { display: inline-block; color: #a8323c; }
 
+/* A new school fades in. */
+.catchable { animation: school-in .5s ease-out; }
+@keyframes school-in { from { opacity: 0; } }
+
 /* The name each fish carries. */
 .tag {
   position: absolute;
