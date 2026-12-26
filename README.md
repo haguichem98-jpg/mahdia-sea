@@ -23,14 +23,14 @@ The treasure chest has two files: `coffre.svg` (closed) and `coffre-ouvert.svg` 
 ## The counter
 
 The counter at the bottom of the screen counts the names marked `fish: true` in `names.js`.
-It remembers the fish already found on the visitor's own device. Nothing is sent anywhere.
+Nothing is saved: refreshing the page starts again from zero. Nothing is sent anywhere.
 
 ## Previews
 
 Add one of these to the end of the site address:
 
 - `?ciel=jour`, `?ciel=coucher` or `?ciel=nuit` to see the day, sunset or night sky
-- `?fete` to see the 24 / 24 celebration, without changing the saved progress
+- `?fete` to see the 24 / 24 celebration
 - `?reve` to see the cat dream of a fish at once
 - `?jeux` to open the games menu, or `?jeu=marche` to open one game
 - Sky and party together: `?ciel=nuit&fete`

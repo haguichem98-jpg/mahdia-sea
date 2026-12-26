@@ -140,25 +140,16 @@ const allFish = Object.keys(NAMES).filter((item) => NAMES[item].fish);
 const chest = document.querySelector('[data-item="coffre"]');
 const counter = document.getElementById("counter");
 const party = document.getElementById("party");
-const MEMORY = "mahdia-sea-fish";
-// "?fete" at the end of the site address previews the end, without touching what is saved.
+// "?fete" at the end of the site address previews the end, without finding them.
 const previewParty = new URLSearchParams(location.search).has("fete");
-let found = new Set(previewParty ? allFish : remembered());
-
-// What this device remembers. Some private windows refuse to remember: that is fine.
-function remembered() {
-  try {
-    return JSON.parse(localStorage.getItem(MEMORY) || "[]").filter((item) => allFish.includes(item));
-  } catch {
-    return [];
-  }
-}
-function remember() {
-  if (previewParty) return;
-  try {
-    localStorage.setItem(MEMORY, JSON.stringify([...found]));
-  } catch { /* the counter still works until the page is closed */ }
-}
+// Nothing is saved: refreshing the page starts again from zero.
+let found = new Set(previewParty ? allFish : []);
+try {
+  localStorage.removeItem("mahdia-sea-fish");      // saved by earlier versions
+  localStorage.removeItem("mahdia-sea-scores");
+  localStorage.removeItem("mahdia-sea-scores-2");
+} catch { /* some private windows refuse: that is fine */ }
+history.scrollRestoration = "manual";              // and from the top, at the port
 
 function foundAll() {
   return found.size === allFish.length;
@@ -167,7 +158,6 @@ function foundAll() {
 function discover(item) {
   if (!allFish.includes(item) || found.has(item)) return;
   found.add(item);
-  remember();
   showCount();
   counter.classList.remove("plus");
   void counter.offsetWidth;  // lets the little "pop" play again
@@ -209,7 +199,6 @@ document.getElementById("again").addEventListener("click", () => {
   stopDancing();
   afterParty();
   found = new Set();
-  remember();
   showCount();
   goToSurface();
 });

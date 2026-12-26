@@ -102,19 +102,16 @@
     one.x = Math.min(Math.max(one.x, -one.w), width);
   }
 
-  function addFish(item, enter) {
-    const taken = new Set(fish.map(({ lane }) => lane));
-    const lane = shuffled([...Array(rows).keys()]).find((free) => !taken.has(free));
-    if (lane === undefined) return;
-    const one = { item, lane, way: Math.random() < 0.5 ? 1 : -1, speed: 18 + Math.random() * 16, w: 0, h: 0, y: 0, free: 0 };
+  function addFish(item, lane) {
+    const one = { item, lane, way: Math.random() < 0.5 ? 1 : -1, speed: 18 + Math.random() * 16, w: 0, h: 0, y: 0 };
+    one.free = performance.now() + 600;  // not caught before it has been seen
     one.box = make("div", "catchable");
     one.box.dataset.item = item;
     one.turn = make("span", "turn");
     one.picture = fishPicture(item);
     one.turn.append(one.picture);
     one.box.append(one.turn, nameOf(item, answerSide(), "span", "tag"));
-    one.x = enter ? (one.way > 0 ? -9999 : 9999) : Math.random() * width * 0.65;
-    if (enter && lessMotion.matches) one.x = Math.random() * width * 0.65;
+    one.x = Math.random() * width * 0.65;
     one.picture.addEventListener("load", () => fit(one));
     sea.insertBefore(one.box, hook);
     fish.push(one);
@@ -138,15 +135,10 @@
     const count = question < QUESTIONS ? `${question + 1} / ${QUESTIONS}` : "encore une fois";
     sign.replaceChildren(make("p", "ask", `Attrapez ce poisson (${count})`), name, feedback);
 
-    // The fish asked for must be there: if the sea is full, another one leaves.
-    if (!fish.some(({ item }) => item === target)) {
-      if (fish.length >= rows) removeFish(fish[0]);
-      addFish(target, question > 0);
-    }
-    const present = () => new Set(fish.map(({ item }) => item));
-    while (fish.length < rows) {
-      addFish(shuffled(allFish.filter((item) => !present().has(item)))[0], question > 0);
-    }
+    // A whole new school each time, in any order, so that nothing gives the answer away.
+    [...fish].forEach(removeFish);
+    const others = shuffled(allFish.filter((item) => item !== target)).slice(0, rows - 1);
+    shuffled([target, ...others]).forEach(addFish);
   }
 
   // Both names side by side: that is what the game teaches.
