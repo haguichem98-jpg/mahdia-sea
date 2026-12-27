@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Mahdia Sea</title>
   <meta name="description" content="Le port de Mahdia et ses poissons, dessinés à la craie, avec leurs noms en français et en tunisien.">
+  <!-- The picture shown when the link is shared -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mahdia Sea">
+  <meta property="og:description" content="Le port de Mahdia et ses poissons, avec leurs noms en français et en tunisien.">
+  <meta property="og:image" content="https://haguichem98-jpg.github.io/mahdia-sea/apercu.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#6fa3ba">
   <link rel="icon" href="drawings/sun.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/playpen-sans-arabic.woff2" as="font" type="font/woff2" crossorigin>
@@ -61,6 +69,7 @@
       <div class="bubbles" style="top: 82%; left: 87%"></div>
 
       <!-- Near the surface -->
+      <h2 class="group zone">Près de la surface</h2>
       <div class="group trio">
         <div class="place"><button class="thing floating" data-item="sardine" style="--size: 1; --time: 11s; --at: 0.5"></button></div>
         <div class="place"><button class="thing swims" data-item="maquereau" style="--size: 0.92; --time: 28s; --at: 0.85"></button></div>
@@ -74,6 +83,7 @@
       </div>
 
       <!-- Shallow water -->
+      <h2 class="group zone">Les eaux claires</h2>
       <div class="group trio">
         <div class="place"><button class="thing swims" data-item="loup" style="--size: 1.08; --time: 22s; --at: 0.1"></button></div>
         <div class="place"><button class="thing swims" data-item="saupe" style="--size: 0.84; --time: 30s; --at: 0.85"></button></div>
@@ -90,6 +100,7 @@
       </div>
 
       <!-- Around the rocks -->
+      <h2 class="group zone">Autour des rochers</h2>
       <div class="group trio">
         <div class="place"><button class="thing swims" data-item="serran" style="--size: 0.74; --time: 24s; --at: 0.85"></button></div>
         <div class="place"><button class="thing swims" data-item="pageot" style="--size: 0.8; --time: 28s; --at: 0.35"></button></div>
@@ -105,6 +116,7 @@
       </div>
 
       <!-- Deep water -->
+      <h2 class="group zone">Le grand large</h2>
       <div class="group trio">
         <div class="place"><button class="thing swims" data-item="merlan" style="--size: 1.04; --time: 22s; --at: 0.85"></button></div>
         <div class="place"><button class="thing swims" data-item="requin" style="--size: 1.3; --time: 30s; --at: 0.35"></button></div>
@@ -130,9 +142,9 @@
 
   <!-- Always on the screen -->
   <div class="corner">
-    <button id="counter" type="button" disabled>
+    <button id="counter" type="button" aria-haspopup="dialog">
       <svg viewBox="0 0 40 24" width="30" height="18" aria-hidden="true"><path d="M12 12C18 3 30 3 37 12C30 21 18 21 12 12L3 5V19Z"/><circle cx="30" cy="10.5" r="1.6"/></svg>
-      <span id="count">0 / 24</span><span class="only-read"> poissons découverts</span>
+      <span id="count">0 / 24</span><span class="only-read"> poissons découverts. Ouvrir mon carnet.</span>
     </button>
     <button id="sound" type="button" hidden>
       <svg viewBox="0 0 26 24" width="22" height="20" aria-hidden="true">
@@ -140,22 +152,22 @@
         <path class="waves-on" d="M17 8.5Q19.5 12 17 15.5M20.5 5.5Q25 12 20.5 18.5"/>
         <path class="waves-off" d="M17 9L23 15M23 9L17 15"/>
       </svg>
-      <span>Activer le son</span>
+      <span class="sound-words">Activer le son</span>
     </button>
     <button id="play" type="button">
       <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M12 1.5L15 8.5L22.5 9.2L16.8 14.2L18.6 21.7L12 17.7L5.4 21.7L7.2 14.2L1.5 9.2L9 8.5Z"/></svg>
       Jeux
     </button>
+  <button id="food" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 3L12 6L16 3L15 7C19 10 21 14 20 18Q19 21 12 21T4 18C3 14 5 10 9 7Z"/></svg>
+      <span>Nourrir</span>
+    </button>
   </div>
-  <button id="surface" type="button" hidden>
+  <button id="surface" type="button">
     <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21V4M5 11L12 4L19 11"/></svg>
-    Remonter à la surface
+    <span>Plonger</span>
   </button>
 
-  <button id="food" type="button" aria-pressed="false">
-    <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 3L12 6L16 3L15 7C19 10 21 14 20 18Q19 21 12 21T4 18C3 14 5 10 9 7Z"/></svg>
-    <span>Nourrir</span>
-  </button>
   <p id="food-hint" role="status" hidden>Plongez, puis touchez l’eau près des poissons.</p>
   <div id="food-hand" aria-hidden="true" hidden><i></i><i></i><i></i></div>
 
@@ -168,6 +180,19 @@
       <button id="again" type="button">Recommencer</button>
     </div>
   </div>
+
+  <!-- The notebook of fish (carnet.js) -->
+  <dialog id="carnet" aria-labelledby="carnet-title">
+    <div id="carnet-page">
+      <div class="carnet-top">
+        <h2 id="carnet-title">Mon carnet</h2>
+        <button id="carnet-close" type="button">Fermer</button>
+      </div>
+      <p id="carnet-count"></p>
+      <div id="carnet-list"></div>
+      <button id="carnet-party" type="button" hidden>Revoir la fête</button>
+    </div>
+  </dialog>
 
   <!-- When the visitor finds the fish the cat was dreaming of (catch.js) -->
   <dialog id="catch" aria-label="La grande prise">
@@ -201,6 +226,7 @@
   <script src="catch.js"></script>
   <script src="games.js"></script>
   <script src="food.js"></script>
+  <script src="carnet.js"></script>
   <script src="game-le-pecheur.js"></script>
   <script src="game-marche.js"></script>
 </body>

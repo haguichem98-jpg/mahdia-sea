@@ -244,7 +244,9 @@
 .catch-quay { left: 0; bottom: 0; width: 62%; height: 28%; background: repeating-linear-gradient(90deg, #0000 0 44px, #fbf3df66 44px 47px), #a89174; border-top: 9px solid #dccba6; border-right: 4px solid var(--chalk); border-radius: 0 12px 0 0; }
 .catch-cat { width: 36%; transform-origin: 50% 94%; z-index: 1; }
 .catch-cat img { display: block; width: 100%; }
-.catch-fish { width: 30%; max-height: 24%; object-fit: contain; translate: -50% -50%; scale: 1; transform: scaleX(-1); z-index: 2; }
+.catch-cat img[hidden] { display: none; }
+.catch-leap { width: 44%; z-index: 1; }
+.catch-fish { width: 25%; max-height: 22%; object-fit: contain; translate: -50% -50%; scale: 1; transform: scaleX(-1); z-index: 2; }
 #catch-stage > .catch-fish[hidden] { display: none; }
 .tongue { position: absolute; left: 45%; top: 45.5%; width: 9%; height: 8%; background: #ef7f7a; border: 2px solid #2f4a5c; border-radius: 20% 20% 50% 50%; visibility: hidden; }
 .tongue.licking { visibility: visible; animation: lick .36s ease-in-out infinite alternate; }

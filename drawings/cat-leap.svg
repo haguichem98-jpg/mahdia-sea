@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" id="still" viewBox="0 0 260 230" width="260" height="230">
+  <title>Stray cat, leaping</title>
+  <defs>
+    <!-- Chalk effect: "fill" = coloured areas, "line" = grainy outlines -->
+    <filter id="fill" filterUnits="userSpaceOnUse" x="0" y="0" width="260" height="230" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="5.0" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".09 0.55" numOctaves="3" seed="8"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 .97  0 0 0 0 .88  2.6 0 0 0 -1.15"/>
+      <feComposite in2="shape" operator="in" result="dust"/>
+      <feMerge><feMergeNode in="shape"/><feMergeNode in="dust"/></feMerge>
+    </filter>
+    <filter id="line" filterUnits="userSpaceOnUse" x="0" y="0" width="260" height="230" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".025" numOctaves="2" seed="4" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="5.0" xChannelSelector="R" yChannelSelector="G" result="shape"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="2" seed="2"/>
+      <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  5 0 0 0 -1.5"/>
+      <feComposite in="shape" operator="in"/>
+    </filter>
+  </defs>
+  <g filter="url(#fill)">
+    <path d="M46 170C16 164 10 130 30 108" fill="none" stroke="#fbf3df" stroke-width="25" stroke-linecap="round"/><path d="M46 170C16 164 10 130 30 108" fill="none" stroke="#e79a55" stroke-width="16" stroke-linecap="round"/>
+    <path d="M30 109l3 -4" stroke="#fff4df" stroke-width="16" stroke-linecap="round"/>
+    <path d="M62 178Q48 196 30 208" fill="none" stroke="#fbf3df" stroke-width="33" stroke-linecap="round"/><path d="M62 178Q48 196 30 208" fill="none" stroke="#e79a55" stroke-width="24" stroke-linecap="round"/>
+    <path d="M92 168Q90 194 74 212" fill="none" stroke="#fbf3df" stroke-width="33" stroke-linecap="round"/><path d="M92 168Q90 194 74 212" fill="none" stroke="#e79a55" stroke-width="24" stroke-linecap="round"/>
+    <path d="M178 98Q206 84 222 54" fill="none" stroke="#fbf3df" stroke-width="31" stroke-linecap="round"/><path d="M178 98Q206 84 222 54" fill="none" stroke="#e79a55" stroke-width="22" stroke-linecap="round"/>
+    <path d="M40 176C28 148 62 116 100 96C128 78 156 64 186 82C200 100 180 128 148 146C116 164 68 196 40 176Z" fill="#e79a55"/>
+    <path d="M66 172C76 150 112 126 146 108C164 100 182 100 178 112C160 140 100 180 66 172Z" fill="#fbe6c4"/>
+    <circle cx="30" cy="208" r="12" fill="#fbe6c4" stroke="#fbf3df" stroke-width="4"/><circle cx="74" cy="212" r="12" fill="#fbe6c4" stroke="#fbf3df" stroke-width="4"/><circle cx="222" cy="54" r="12" fill="#fbe6c4" stroke="#fbf3df" stroke-width="4"/>
+  </g>
+  <g filter="url(#line)" fill="none" stroke="#fbf3df" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M40 176C28 148 62 116 100 96C128 78 156 64 186 82C200 100 180 128 148 146C116 164 68 196 40 176Z"/>
+    <path d="M70 130l12 10M90 112l10 12M58 148l14 8" stroke="#b5652f"/>
+  </g>
+  <!-- the head is the sitting cat's, tipped up towards the fish -->
+  <g transform="translate(52 12) rotate(14 110 70) scale(.96)">
+    <g filter="url(#fill)">
+      <path d="M68 66L66 20L92 36Q110 31 128 36L154 20L152 66C154 96 134 108 110 108S66 96 68 66Z" fill="#e79a55"/>
+      <path d="M84 86q26 -18 52 0q-6 20 -26 20t-26 -20z" fill="#fbe6c4"/>
+    </g>
+    <g filter="url(#line)" fill="none" stroke="#fbf3df" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M68 66L66 20L92 36Q110 31 128 36L154 20L152 66C154 96 134 108 110 108S66 96 68 66Z"/>
+      <path d="M110 38v14M98 40v9M122 40v9" stroke="#b5652f"/>
+      <path d="M78 84l-24 -5M78 91l-24 4M142 84l24 -5M142 91l24 4" stroke-width="3"/>
+    </g>
+    <path d="M100 90q10 22 20 0z" fill="#7c2f35" stroke="#2f4a5c" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M106 82h8l-4 5z" fill="#d9665a" stroke="#d9665a" stroke-width="3"/>
+    <g fill="#fffaf0" stroke="#a65a2a" stroke-width="2"><ellipse cx="91" cy="68" rx="12" ry="12"/><ellipse cx="129" cy="68" rx="12" ry="12"/></g>
+    <g fill="#22343d"><ellipse cx="94" cy="65" rx="7" ry="8"/><ellipse cx="132" cy="65" rx="7" ry="8"/></g>
+  </g>
+  <g filter="url(#fill)">
+    <path d="M164 112Q200 116 232 90" fill="none" stroke="#fbf3df" stroke-width="31" stroke-linecap="round"/><path d="M164 112Q200 116 232 90" fill="none" stroke="#e79a55" stroke-width="22" stroke-linecap="round"/>
+    <circle cx="232" cy="90" r="12" fill="#fbe6c4" stroke="#fbf3df" stroke-width="4"/>
+  </g>
+</svg>
