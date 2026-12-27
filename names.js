@@ -11,7 +11,7 @@ const NAMES = {
   borj:      { french: "Borj el Kebir",        arabic: "البرج الكبير",  confirmed: true },
   port:      { french: "Le port de Mahdia",    arabic: "البرط",  confirmed: true },
   barque:    { french: "La barque de pêche",   arabic: "فلوكة",         confirmed: true },
-  chalutier: { french: "Le chalutier",         arabic: "فلوكة",        confirmed: true },
+  chalutier: { french: "Le chalutier",         arabic: "بابور",        confirmed: true },
   nets:      { french: "Les filets de pêche",  arabic: "شبك",          confirmed: true },
   cat:       { french: "Le chat errant",       arabic: "قطوس",          confirmed: true },
 
