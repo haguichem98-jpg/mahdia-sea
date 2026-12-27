@@ -77,6 +77,12 @@ function fishPicture(item) {
   image.draggable = false;
   return image;
 }
+// A drawing that does not move by itself: lighter for a phone when the whole fish moves.
+function stillPicture(item) {
+  const image = fishPicture(item);
+  image.src = `drawings/${item}.svg#still`;
+  return image;
+}
 function shuffled(list) {
   const mixed = [...list];
   for (let i = mixed.length - 1; i > 0; i--) {

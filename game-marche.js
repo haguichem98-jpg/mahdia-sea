@@ -7,7 +7,7 @@
   const FISH = 6;      // fish in one round, three on each stall
   const AT_ONCE = 3;
 
-  let queue, missed, repeated, points, chosen, placed, board, stall, tray, feedback;
+  let queue, missed, repeated, points, chosen, waiting, placed, board, stall, tray, feedback;
 
   function start() {
     queue = shuffled(allFish).slice(0, FISH);
@@ -38,13 +38,14 @@
     if (!queue.length) return finish();
     const items = queue.splice(0, AT_ONCE);
     placed = 0;
-    chosen = null;
+    chosen = waiting = null;
     board++;
     showScore(`Score : ${points} / ${FISH}`);
     feedback.replaceChildren(make("p", "", repeated ? "Encore une fois ceux-là !" : `Étal ${board} / ${Math.ceil(FISH / AT_ONCE)}`));
 
     stall.replaceChildren(...items.map((item) => {
-      const crate = button("", () => chosen && attempt(chosen, crate), "crate");
+      // A label chosen first: put it here. Otherwise this fish waits for its label.
+      const crate = button("", () => chosen ? attempt(chosen, crate) : wait(waiting === crate ? null : crate), "crate");
       crate.dataset.item = item;
       crate.append(fishPicture(item), nameOf(item, askedSide(), "span", "given"), make("span", "slot", "?"));
       return crate;
@@ -67,7 +68,7 @@
     label.addEventListener("pointermove", (event) => {
       if (!from) return;
       const x = event.clientX - from.x, y = event.clientY - from.y;
-      if (!dragged && Math.hypot(x, y) < 8) return;
+      if (!dragged && Math.hypot(x, y) < 12) return;   // a shaky finger is still a tap
       dragged = true;
       label.classList.add("dragging");
       label.style.translate = `${x}px ${y}px`;
@@ -85,6 +86,7 @@
     label.addEventListener("pointercancel", drop);
     label.addEventListener("click", () => {
       if (dragged) { dragged = false; return; }
+      if (waiting) return attempt(label, waiting);
       choose(chosen === label ? null : label);
     });
     return label;
@@ -96,10 +98,18 @@
     chosen?.setAttribute("aria-pressed", "true");
   }
 
+  function wait(crate) {
+    if (crate?.classList.contains("sold")) return;
+    waiting?.classList.remove("waiting");
+    waiting = crate;
+    waiting?.classList.add("waiting");
+  }
+
   function attempt(label, crate) {
     if (crate.classList.contains("sold")) return;
     const item = crate.dataset.item;
     choose(null);
+    wait(null);
     if (label.dataset.item === item) {
       crate.classList.add("sold");
       crate.setAttribute("aria-disabled", "true");
@@ -145,7 +155,7 @@
     title: "Au marché de Mahdia",
     picture: "daurade",
     short: "Posez la bonne étiquette sur chaque poisson.",
-    how: "Faites glisser chaque étiquette sur le bon poisson. Vous pouvez aussi toucher l’étiquette, puis le poisson.",
+    how: "Faites glisser chaque étiquette sur le bon poisson. Ou touchez l’étiquette et le poisson, dans l’ordre que vous voulez.",
     bilingual: true,
     points: (points) => `${points} / ${FISH} du premier coup`,
     start,
