@@ -175,7 +175,6 @@ function showCount() {
   chest.classList.toggle("open", complete);
   if (!complete) chest.classList.remove("opening");
   showDrawings();
-  counter.disabled = !complete;  // at the end it opens the message again
   showInvitation(found.size === 0);
 }
 
@@ -188,7 +187,6 @@ function celebrate() {
   dance();
 }
 
-counter.addEventListener("click", () => celebrate());
 document.getElementById("go-on").addEventListener("click", () => {
   party.hidden = true;
   stopDancing();
@@ -225,10 +223,20 @@ function goToSurface() {
   document.querySelector("h1").focus({ preventScroll: true });
   window.scrollTo({ top: 0, behavior: lessMotion.matches ? "auto" : "smooth" });
 }
+// One button: "Plonger" at the port, "Remonter" deep down, nothing in between.
+let diving = true;
 function showSurfaceButton() {
-  surface.hidden = window.scrollY < window.innerHeight * 1.6;
+  diving = window.scrollY < window.innerHeight * 0.35;
+  surface.hidden = !diving && window.scrollY < window.innerHeight * 1.6;
+  surface.classList.toggle("down", diving);
+  surface.querySelector("span").textContent = diving ? "Plonger" : "Remonter";
 }
-surface.addEventListener("click", goToSurface);
+surface.addEventListener("click", () => {
+  if (!diving) return goToSurface();
+  close();
+  const dive = document.querySelector(".dive");
+  window.scrollTo({ top: dive.getBoundingClientRect().top + window.scrollY, behavior: lessMotion.matches ? "auto" : "smooth" });
+});
 window.addEventListener("scroll", showSurfaceButton, { passive: true });
 
 document.getElementById("total").textContent = allFish.length;

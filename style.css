@@ -459,17 +459,20 @@ h1:focus { outline: none; }
   z-index: 8;
   bottom: calc(12px + env(safe-area-inset-bottom));
 }
-/* Phone: the sound button sits on top of the counter. */
+/* One row of buttons: across the bottom of a phone, in the corner on wider screens. */
 .corner {
   left: calc(12px + env(safe-area-inset-left));
   display: flex;
-  flex-direction: column-reverse;
-  align-items: flex-start;
-  gap: 6px;
+  align-items: center;
+  gap: 10px;
   pointer-events: none;
 }
-@media (min-width: 640px) {
-  .corner { flex-direction: row; align-items: center; gap: 10px; }
+@media (max-width: 639px) {
+  .corner { right: calc(12px + env(safe-area-inset-right)); justify-content: space-between; gap: 6px; }
+  #sound .sound-words { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #counter, #sound, #play, #food { min-height: 46px; padding-inline: .55rem; gap: .35rem; font-size: .88rem; white-space: nowrap; }
+  #counter svg { width: 24px; }
+  #surface { bottom: calc(70px + env(safe-area-inset-bottom)); }
 }
 #sound { pointer-events: auto; font-size: .88rem; }
 #counter, #sound, #surface {
@@ -477,8 +480,8 @@ h1:focus { outline: none; }
   align-items: center;
   gap: .5rem;
 }
-#counter { min-height: 38px; font-size: .92rem; }
-#counter:enabled { pointer-events: auto; }
+#counter { pointer-events: auto; font-size: .92rem; white-space: nowrap; }
+#play { pointer-events: auto; }
 #counter svg { fill: var(--chalk); }
 #counter circle { fill: #17415b; }
 #counter.plus { animation: pop .5s ease-out; }
@@ -494,6 +497,7 @@ h1:focus { outline: none; }
 #sound .waves-on, #sound.on .waves-off { display: none; }
 #sound.on .waves-on { display: inline; }
 #surface svg { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+#surface.down svg { transform: rotate(180deg); }
 
 #party {
   position: fixed;
@@ -614,14 +618,78 @@ h1:focus { outline: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-/* Phone: the small starfish stays clear of the food bag. */
+/* Phone: the sea floor's small things stay above the row of buttons. */
 @media (max-width: 639px) {
   .star-2 { left: 3vw; bottom: calc(62px + var(--lift)); }
   .sole { left: 22vw; }
 }
 
-/* The narrowest phones: "Remonter à la surface" must not cover the counter. */
+/* ---------- Depth signs in the dive ---------- */
+
+.group.zone {
+  display: block;
+  width: fit-content;
+  margin: 0 auto 56px;
+  padding: .2rem 1.3rem .35rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--chalk);
+  border-bottom: 3px dashed #fbf3df80;
+}
+/* The fish being looked for, from the notebook. */
+.thing.sought::before {
+  content: "";
+  position: absolute;
+  inset: -30% -15%;
+  z-index: -1;
+  background: radial-gradient(closest-side, #ffe99cbb, #ffe99c00);
+}
+
+/* ---------- Mon carnet ---------- */
+
+#carnet {
+  width: min(40rem, calc(100vw - 20px));
+  max-height: calc(100% - 24px);
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  color: var(--ink);
+  background: var(--chalk);
+  border: 3px solid var(--ink);
+  border-radius: 28px 18px 30px 16px / 18px 28px 16px 30px;
+}
+#carnet::backdrop { background: #0c2a40b3; }
+#carnet-page { padding: 0 14px 18px; text-align: center; }
+.carnet-top {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 0 8px;
+  background: var(--chalk);
+}
+.carnet-top h2 { margin: 0; font-size: 1.5rem; color: #a8323c; }
+#carnet-count { margin: 0 0 12px; font-weight: 600; line-height: 1.4; }
+#carnet-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 10px; }
+#carnet button { font: 700 1rem/1.35 "Playpen Sans Arabic", "Comic Sans MS", cursive; cursor: pointer; touch-action: manipulation; }
+#carnet-close, #carnet-party { min-height: 44px; padding: .3rem 1.1rem; color: var(--chalk); background: #1f5a74; border: 2px solid var(--ink); border-radius: 22px 18px 24px 16px; }
+#carnet-party { margin-top: 14px; }
+#carnet-party[hidden] { display: none; }
+.entry { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 2px; min-height: 112px; padding: 8px 6px; color: var(--ink); background: #cfe5e8; border: 2px solid var(--ink); border-radius: 16px 12px 18px 10px; }
+.entry img { width: 100%; height: 54px; object-fit: contain; }
+.entry .french { font-size: .9rem; margin: 0; }
+.entry .arabic { margin: 0; font-size: 1.2rem; color: #a8323c; }
+.entry.unknown { justify-content: center; background: none; border-style: dashed; }
+.entry.unknown img { filter: brightness(0); opacity: .22; }
+.entry .where { font-size: .78rem; font-weight: 600; }
+#carnet button:focus-visible { outline: 4px dashed #a8323c; outline-offset: 1px; }
+
+/* The narrowest phones: the food bag alone says it (its name is still read aloud). */
 @media (max-width: 359px) {
-  #surface { font-size: .76rem; padding: .3rem .5rem; gap: .25rem; }
-  #surface svg { width: 14px; }
+  .corner { left: 8px; right: 8px; }
+  #food span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  #food { min-width: 46px; justify-content: center; }
 }

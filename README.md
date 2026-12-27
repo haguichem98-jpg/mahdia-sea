@@ -51,6 +51,7 @@ Add one of these to the end of the site address:
 | `game-le-pecheur.js` | The game « Le pêcheur » |
 | `game-marche.js` | The game « Au marché de Mahdia » |
 | `food.js` | The bag of food on the main page |
+| `carnet.js` | "Mon carnet", the notebook behind the fish counter |
 | `catch.js` | The big catch, when the cat gets its fish |
 | `sounds.js` | The sounds, all made in code |
 | `drawings/` | One file per thing, and the backgrounds |
