@@ -1,4 +1,4 @@
-# Mahdia Sea
+# La mer de Mahdia
 
 A small chalk drawing of the port of Mahdia, Tunisia, and its sea, with 24 fish to discover.
 Scroll down to dive to the sea floor. Point at things, or tap them, to learn their names in French and Tunisian Arabic.

@@ -184,6 +184,48 @@ function makeSounds(audio, output) {
   return { setDepth, startWaves, gulls, bloop, meow, horn, purr, chime };
 }
 
+/* ---------- iPhone and iPad ---------- */
+
+/*
+  By default an iPhone mutes sounds made in code when its ring/silent switch is
+  on silent. Videos and music are not muted, so we ask to be treated like them.
+*/
+const isApplePhone = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+  (navigator.userAgent.includes("Macintosh") && navigator.maxTouchPoints > 1);
+let silence; // only for iPhones too old to have "audioSession"
+
+// Half a second of nothing, as a WAV file.
+function makeSilence() {
+  const rate = 8000, size = rate / 2;
+  const view = new DataView(new ArrayBuffer(44 + size));
+  const text = (at, word) => [...word].forEach((letter, i) => view.setUint8(at + i, letter.charCodeAt(0)));
+  text(0, "RIFF"); view.setUint32(4, 36 + size, true); text(8, "WAVE");
+  text(12, "fmt "); view.setUint32(16, 16, true); view.setUint16(20, 1, true); view.setUint16(22, 1, true);
+  view.setUint32(24, rate, true); view.setUint32(28, rate, true); view.setUint16(32, 1, true); view.setUint16(34, 8, true);
+  text(36, "data"); view.setUint32(40, size, true);
+  for (let i = 0; i < size; i++) view.setUint8(44 + i, 128);
+  const player = new Audio(URL.createObjectURL(new Blob([view], { type: "audio/wav" })));
+  player.loop = true;
+  return player;
+}
+
+// Starts, or restarts, the sound. Phones only allow this during a tap or a click.
+function wakeSound() {
+  if (navigator.audioSession) navigator.audioSession.type = "playback";
+  else if (isApplePhone) {
+    silence = silence || makeSilence();
+    silence.play().catch(() => {});
+  }
+  if (audio.state !== "running") audio.resume();
+}
+
+function restSound() {
+  audio.suspend();
+  silence?.pause();
+  // Let music from another app carry on as usual.
+  if (navigator.audioSession) navigator.audioSession.type = "auto";
+}
+
 /* ---------- The button and the page ---------- */
 
 const soundButton = document.getElementById("sound");
@@ -220,12 +262,12 @@ function setSound(on) {
   clearTimeout(gullTimer);
   if (on) {
     if (!audio) prepareSound();
-    audio.resume();
+    wakeSound();
     setTimeout(() => soundOn && depthNow() < 0.9 && sounds.gulls(), 1200);
     nextGulls();
   } else {
     // Let it fade before the audio really stops.
-    setTimeout(() => !soundOn && audio.suspend(), 500);
+    setTimeout(() => !soundOn && restSound(), 500);
   }
   volume.gain.setTargetAtTime(on ? 0.8 : 0, audio.currentTime, on ? 0.4 : 0.08);
 }
@@ -233,7 +275,7 @@ function setSound(on) {
 // Called by script.js when something is clicked or tapped.
 function playSoundOf(item) {
   if (!soundOn) return;
-  audio.resume();
+  wakeSound();
   if (item === "cat") sounds.meow();
   else if (item === "chalutier") sounds.horn();
   else if (NAMES[item].fish) sounds.bloop();
@@ -263,6 +305,10 @@ if (window.AudioContext || window.webkitAudioContext) {
   }, { passive: true });
   // Quiet when the visitor goes to another tab or locks the phone.
   document.addEventListener("visibilitychange", () => {
-    if (soundOn) document.hidden ? audio.suspend() : audio.resume();
+    if (soundOn) document.hidden ? restSound() : wakeSound();
   });
+  // After a phone call or a locked screen, the next touch brings the sound back.
+  for (const kind of ["touchend", "click", "keydown"]) {
+    document.addEventListener(kind, () => soundOn && audio.state !== "running" && wakeSound(), { capture: true, passive: true });
+  }
 }

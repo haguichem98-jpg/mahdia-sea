@@ -383,7 +383,7 @@ header p {
 
 /* A small or short phone: a smaller title, so the words stay above the fort. */
 @media (max-aspect-ratio: 1/1) and (max-width: 639px) and (max-height: 700px),
-       (max-aspect-ratio: 1/1) and (max-width: 359px) {
+       (max-aspect-ratio: 1/1) and (max-width: 383px) {
   header { top: max(2.5svh, env(safe-area-inset-top)); width: 66vw; }
   h1 { white-space: nowrap; font-size: 1.6rem; }
   header p { margin-top: .3em; max-width: none; font-size: .82rem; line-height: 1.3; }
@@ -467,7 +467,7 @@ h1:focus { outline: none; }
   gap: 10px;
   pointer-events: none;
 }
-@media (max-width: 639px) {
+@media (max-width: 699px) {
   .corner { right: calc(12px + env(safe-area-inset-right)); justify-content: space-between; gap: 6px; }
   #sound .sound-words { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   #counter, #sound, #play, #food { min-height: 46px; padding-inline: .55rem; gap: .35rem; font-size: .88rem; white-space: nowrap; }
@@ -619,7 +619,7 @@ h1:focus { outline: none; }
 }
 
 /* Phone: the sea floor's small things stay above the row of buttons. */
-@media (max-width: 639px) {
+@media (max-width: 699px) {
   .star-2 { left: 3vw; bottom: calc(62px + var(--lift)); }
   .sole { left: 22vw; }
 }
@@ -688,7 +688,7 @@ h1:focus { outline: none; }
 #carnet button:focus-visible { outline: 4px dashed #a8323c; outline-offset: 1px; }
 
 /* The narrowest phones: the food bag alone says it (its name is still read aloud). */
-@media (max-width: 359px) {
+@media (max-width: 383px) {
   .corner { left: 8px; right: 8px; }
   #food span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   #food { min-width: 46px; justify-content: center; }
@@ -699,4 +699,19 @@ h1:focus { outline: none; }
   #carnet .entry img { height: 34px; }
   #carnet .entry { padding-block: .25rem; }
   #carnet h2 { font-size: 1.15rem; }
+}
+
+/* ---------- Room for the title, "La mer de Mahdia" ---------- */
+
+/* Upright screens: on one line, with a wider sentence under it. */
+@media (max-aspect-ratio: 1/1) {
+  h1 { white-space: nowrap; font-size: min(clamp(1.6rem, 1.1rem + 3.4vmin, 3.6rem), 7.4vw); }
+  header { width: min(66vw, 24rem); }
+  header p { max-width: 22rem; }
+}
+
+/* Wide screens: the sun sits under the title, beside the sentence. */
+@media (min-aspect-ratio: 1/1) {
+  header { width: min(23vw, 22rem); }
+  .sun, .moon { left: 29vw; top: calc(4svh + 5vw); }
 }

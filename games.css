@@ -456,7 +456,7 @@
   #to-sea { font-size: .85rem; padding: .4rem .6rem; }
   #game-score { font-size: 1rem; white-space: nowrap; }
 }
-@media (max-width: 359px) {
+@media (max-width: 383px) {
   .game-bar { padding-inline: 8px; gap: 6px; }
   #to-sea { font-size: .76rem; padding: .3rem .5rem; }
   #to-sea svg { width: 14px; }
