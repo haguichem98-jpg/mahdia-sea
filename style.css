@@ -693,3 +693,10 @@ h1:focus { outline: none; }
   #food span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   #food { min-width: 46px; justify-content: center; }
 }
+
+/* A phone on its side: smaller pages, so that more fish show at once. */
+@media (max-height: 500px) {
+  #carnet .entry img { height: 34px; }
+  #carnet .entry { padding-block: .25rem; }
+  #carnet h2 { font-size: 1.15rem; }
+}

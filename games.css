@@ -210,7 +210,7 @@
     top: calc(-52px);
     translate: -50% 0;
     display: block;
-    width: min(20rem, calc(100vw - 350px));
+    width: min(20rem, calc(100vw - 400px));
     padding: .1rem .5rem;
   }
   .sign:has(.wanted) .ask { font-size: .8rem; }

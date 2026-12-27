@@ -231,7 +231,10 @@
     for (const one of fish) {
       if (!one.w) continue;
       // The button is as wide as the fish or its name, whichever is wider.
-      one.box.style.transform = `translate(${one.x + one.w / 2}px, ${one.y}px) translateX(-50%)`;
+      // A long name must not stick out past the edge of the screen.
+      const half = one.box.offsetWidth / 2;
+      const middle = Math.min(Math.max(one.x + one.w / 2, half + 2), width - half - 2);
+      one.box.style.transform = `translate(${middle}px, ${one.y}px) translateX(-50%)`;
       one.turn.style.transform = one.way > 0 ? "" : "scaleX(-1)";
     }
 
